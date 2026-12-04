@@ -1,6 +1,6 @@
 {
   "name": "@tomgrv/devcontainer-features-ansible",
-  "version": "11.2.0",
+  "version": "11.10.0",
   "description": "Ansible with age and sops for encrypted secrets",
   "files": [
     "install.sh",
