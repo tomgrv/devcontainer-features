@@ -45,6 +45,9 @@ jobs:
 
       - name: Set up Node.js
         uses: tomgrv/actions/setup-node@v5
+        with:
+          # list-packages reads package.json alone; `npm ci --workspaces` fails in a repo without workspaces.
+          bare: 'true'
 
       - name: List packages
         id: list
