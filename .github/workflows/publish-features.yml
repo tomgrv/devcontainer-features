@@ -94,4 +94,6 @@ jobs:
       - name: Hint on publish failure
         if: ${{ failure() && steps.publish.outcome == 'failure' }}
         run: |
-          echo "::error title=npm publish failed for ${{ matrix.package.name }}::Check npm stage + trust, especially on a new package. On npmjs.com open the package settings > Trusted publisher, and register repository ${{ github.repository }}, workflow publish-features.yml. A package that was never published must be created first (initial publish with a token), because trusted publishing can only be configured on an existing package. Then re-run this job."
+          pkg='${{ matrix.package.name }}'
+          repo='${{ github.repository }}'
+          echo "::error title=npm publish failed for ${pkg}::Authentication or authorization to npm was refused (ENEEDAUTH, E401, E403 or E404 in the log above).%0A%0ATrusted publishing (OIDC) must match this run exactly. On https://www.npmjs.com/package/${pkg}/access under Trusted Publisher, check:%0A- repository: ${repo}%0A- workflow filename: publish-features.yml%0A- environment: empty%0A%0AThe package settings page only exists once the package has been published at least once. For a brand new package, publish it once manually (npm publish --access public from its folder), then add the trusted publisher.%0A%0AThen re-run the failed job."
