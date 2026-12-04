@@ -1,0 +1,65 @@
+# @format
+
+name: Terraform
+
+# develop: plan. main: apply, gated by the "production" environment (add required
+# reviewers there). Secrets come from .env.sops, decrypted with the SOPS_AGE_KEY secret.
+
+on:
+  push:
+    branches:
+      - develop
+      - main
+
+concurrency:
+  group: terraform-${{ github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  TF_DIR: .
+  TF_IN_AUTOMATION: 'true'
+  SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
+
+jobs:
+  plan:
+    if: ${{ github.ref_name == 'develop' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Setup sops
+        uses: nhedger/setup-sops@v2
+
+      - name: Init
+        run: sops exec-env .env.sops 'terraform -chdir="$TF_DIR" init -input=false'
+
+      - name: Plan
+        run: sops exec-env .env.sops 'terraform -chdir="$TF_DIR" plan -input=false'
+
+  apply:
+    if: ${{ github.ref_name == 'main' }}
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Setup sops
+        uses: nhedger/setup-sops@v2
+
+      - name: Init
+        run: sops exec-env .env.sops 'terraform -chdir="$TF_DIR" init -input=false'
+
+      - name: Apply
+        run: sops exec-env .env.sops 'terraform -chdir="$TF_DIR" apply -input=false -auto-approve'

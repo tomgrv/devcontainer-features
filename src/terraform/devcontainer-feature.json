@@ -1,0 +1,22 @@
+{
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "hashicorp.terraform"
+      ]
+    }
+  },
+  "description": "Terraform with sops-decrypted secrets, and plan/apply GitHub workflows",
+  "id": "terraform",
+  "dependsOn": {
+    "ghcr.io/devcontainers/features/terraform:1": {},
+    "ghcr.io/tomgrv/devcontainer-features/common-utils:11": {},
+    "ghcr.io/tomgrv/devcontainer-features/sops:11": {}
+  },
+  "name": "Terraform",
+  "options": {},
+  "version": "11.10.0",
+  "postCreateCommand": {
+    "config": "feature-configure terraform"
+  }
+}
