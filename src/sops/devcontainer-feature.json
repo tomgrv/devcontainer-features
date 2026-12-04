@@ -1,0 +1,20 @@
+{
+  "description": "age + sops for encrypted secrets, with a one-time migration of Doppler secrets into .env.sops",
+  "id": "sops",
+  "dependsOn": {
+    "ghcr.io/dopplerhq/devcontainer-features/doppler-cli:1": {},
+    "ghcr.io/tomgrv/devcontainer-features/common-utils:11": {}
+  },
+  "name": "SOPS secrets",
+  "options": {
+    "doppler": {
+      "default": "",
+      "description": "Doppler config name exported as DOPPLER_CONFIG for the one-time migration. Leave empty to let Doppler resolve the config itself.",
+      "type": "string"
+    }
+  },
+  "version": "11.10.0",
+  "postCreateCommand": {
+    "config": "feature-configure sops"
+  }
+}

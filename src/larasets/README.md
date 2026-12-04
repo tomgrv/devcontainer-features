@@ -48,7 +48,7 @@ The following environment variables are set by default (`containerEnv`):
 
 ### Secrets
 
-Encrypt secrets with sops + age into a root `.env.sops` (dotenv format); `secret` decrypts it with `sops exec-env`. The age key comes from `SOPS_AGE_KEY`, `SOPS_AGE_KEY_FILE` or sops' default `~/.config/sops/age/keys.txt`. Migrating from Doppler: `doppler secrets download --no-file --format env | sops encrypt --input-type dotenv --output-type dotenv --filename-override .env.sops /dev/stdin > .env.sops`.
+The `sops` feature (a dependency) installs age + sops and migrates Doppler secrets into `.env.sops` on first start (see its `doppler` option). Encrypt secrets with sops + age into a root `.env.sops` (dotenv format); `secret` decrypts it with `sops exec-env`. The age key comes from `SOPS_AGE_KEY`, `SOPS_AGE_KEY_FILE` or sops' default `~/.config/sops/age/keys.txt`. Doppler is a temporary dependency of `sops`.
 
 ## Customizations
 
