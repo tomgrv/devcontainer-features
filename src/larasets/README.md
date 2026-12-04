@@ -133,6 +133,8 @@ Tests are placed by part so a PR only runs the suites it can impact:
 
 The deployed `validate-pr-php.yml` runs `tomgrv/actions/list-php-parts` to build a matrix and runs one `run-php-tests` job per affected part (`paths: <part>/tests`) (a core/shared change — `app/`, `config/`, `composer.*`, `phpunit.xml`, … — runs everything). Locally, `composer test-changed` does the same, and `php-test-layout` reports tests that break the placement rules.
 
+The deployed `validate-pr-browser.yml` runs the Pest browser tests in `tests/Browser` (skipped when the repository has none) and posts their screenshots in a single PR comment, updated on each push. The images live on the orphan `ci-screenshots` branch so they render inline, and the PR's folder there is cleared when it closes. Fork PRs keep the screenshots as an artifact but get no comment.
+
 ## Contributing
 
 If you have a feature that you would like to add to this repository, please open an issue or submit a pull request.
