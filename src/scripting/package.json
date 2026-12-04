@@ -8,7 +8,8 @@
     "stubs/**/*"
   ],
   "scripts": {
-    "configure-setup": "./configure-setup.sh"
+    "configure-setup": "./configure-setup.sh",
+    "test": "bats tests/"
   },
   "peerDependencies": {
     "@tomgrv/devcontainer-features-common-utils": "*"

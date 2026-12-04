@@ -9,7 +9,8 @@
   ],
   "scripts": {
     "install": "if [ \"$INIT_CWD\" = \"$PWD\" ]; then feature-install -s .; fi",
-    "postinstall": "if [ \"$INIT_CWD\" = \"$PWD\" ]; then feature-configure -s . minikube; fi"
+    "postinstall": "if [ \"$INIT_CWD\" = \"$PWD\" ]; then feature-configure -s . minikube; fi",
+    "test": "bats tests/"
   },
   "dependencies": {},
   "peerDependencies": {
