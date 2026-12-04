@@ -5,7 +5,7 @@ set -e
 cd "$(git rev-parse --show-toplevel)" >/dev/null
 
 #### Execute npm script, in Sail when running, else locally
-#### (`secret` loads Doppler/`.env` secrets and the SSH agent around it)
+#### (`secret` loads sops-age `.env.sops`/`.env` secrets and the SSH agent around it)
 if sail-running; then
     zz-log i "Running npm command in sail container"
     exec secret sail npm run "$@"

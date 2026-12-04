@@ -14,7 +14,7 @@
         "bmewburn.vscode-intelephense-client",
         "christian-kohler.npm-intellisense",
         "davidanson.vscode-markdownlint",
-        "doppler.doppler-vscode",
+        "signageos.signageos-vscode-sops",
         "entexa.tall-stack",
         "formulahendry.auto-close-tag",
         "formulahendry.auto-rename-tag",
@@ -39,17 +39,9 @@
     "ghcr.io/devcontainers/features/php:1": {
       "version": "8.4"
     },
-    "ghcr.io/dopplerhq/devcontainer-features/doppler-cli:1": {},
     "ghcr.io/tomgrv/devcontainer-features/common-utils:11": {}
   },
   "name": "Laravel settings",
-  "options": {
-    "doppler": {
-      "default": "",
-      "description": "Doppler config name to export as DOPPLER_CONFIG for the `dep`/`secret` helpers. Leave empty to let Doppler resolve the config itself.",
-      "type": "string"
-    }
-  },
   "version": "11.10.0",
   "legacyIds": [
     "larasets"
