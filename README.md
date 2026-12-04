@@ -34,6 +34,7 @@ Rebuild the container and they are ready. The id is always
 | [Gateway](./src/gateway/README.md)           | `gateway`      | SSL inspection certs for corporate networks; also installable on the host |
 | [Minikube](./src/minikube/README.md)         | `minikube`     | Local Kubernetes cluster via Minikube                                     |
 | [Scripting](./src/scripting/README.md)       | `scripting`    | Standard root `setup.sh` bootstrapping `zz-use` and the repo entrypoint   |
+| [SOPS](./src/sops/README.md)                 | `sops`         | age + sops secrets, one-time migration from Doppler                       |
 | [AI Coding](./src/ai-coding/README.md)       | `ai-coding`    | Agent-agnostic AI coding skills + Claude Code GitHub Action               |
 
 Each feature has its own README with its options and commands.

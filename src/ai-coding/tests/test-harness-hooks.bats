@@ -86,3 +86,13 @@ teardown() {
     [[ "$output" == *"ci: completed success"* ]]
     [ ! -e pwned ]
 }
+
+@test "startup: ponytail skill is injected at full without harness opt-in" {
+    mkdir -p .agents/skills/ponytail
+    printf -- '---\nname: ponytail\n---\n# Ponytail body\n' >.agents/skills/ponytail/SKILL.md
+    run sh .claude/hooks/harness-startup.sh
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"level: full"* ]]
+    [[ "$output" == *"Ponytail body"* ]]
+    [[ "$output" != *"name: ponytail"* ]]
+}

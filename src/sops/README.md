@@ -1,0 +1,27 @@
+<!-- @format -->
+
+# SOPS secrets
+
+Installs [age](https://github.com/FiloSottile/age) and [sops](https://github.com/getsops/sops), and on container start migrates the project's Doppler secrets into an age-encrypted root `.env.sops` (plus `.sops.yaml`) when that file does not exist yet. The Doppler CLI dependency is temporary and will be removed once every project has migrated.
+
+## Quick Start — devcontainer.json
+
+```json
+"features": {
+    "ghcr.io/tomgrv/devcontainer-features/sops:11": {}
+}
+```
+
+## Quick Install — console
+
+```sh
+npx tomgrv/devcontainer-features -- add sops
+```
+
+## Options
+
+- `doppler` (string, default empty): Doppler config name exported as `DOPPLER_CONFIG` for the migration. Leave empty to let Doppler resolve it.
+
+## Migration
+
+`configure-sops.sh` (run by `feature-configure sops` at `postCreateCommand`) does nothing if `.env.sops` exists, or if `doppler secrets download` fails (not installed or not logged in). Otherwise it uses the age key from `SOPS_AGE_KEY`, `SOPS_AGE_KEY_FILE` or `~/.config/sops/age/keys.txt` (generated if missing: back it up), writes `.sops.yaml` if absent and encrypts the secrets into `.env.sops`. Commit both files.
