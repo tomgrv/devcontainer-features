@@ -26,7 +26,7 @@ sops exec-env .env.sops 'terraform plan'
 
 ## Workflow
 
-`feature-configure terraform` deploys `.github/workflows/terraform.yml`:
+`feature-configure terraform` deploys `.github/workflows/release-terraform.yml`:
 
 - push to `develop`: `terraform plan`
 - push to `main`: `terraform apply`, in the GitHub environment `production`. Add required reviewers to that environment to gate the apply.

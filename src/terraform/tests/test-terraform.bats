@@ -3,7 +3,7 @@
 # stub workflow plans on develop and applies on main behind an environment.
 
 DIR="$(cd "$(dirname "${BATS_TEST_FILENAME}")/.." && pwd)"
-WF="$DIR/stubs/.github/workflows/terraform.yml"
+WF="$DIR/stubs/.github/workflows/release-terraform.yml"
 
 @test "depends on the official terraform feature and on sops" {
     run jq -r '.dependsOn | keys[]' "$DIR/devcontainer-feature.json"

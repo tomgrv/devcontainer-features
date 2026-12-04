@@ -1,6 +1,6 @@
 # @format
 
-name: Terraform
+name: 'Release Terraform'
 
 # develop: plan. main: apply, gated by the "production" environment (add required
 # reviewers there). Secrets come from .env.sops, decrypted with the SOPS_AGE_KEY secret.
@@ -12,7 +12,7 @@ on:
       - main
 
 concurrency:
-  group: terraform-${{ github.ref_name }}
+  group: ${{ github.workflow }}-${{ github.ref_name }}
   cancel-in-progress: false
 
 env:
@@ -21,9 +21,10 @@ env:
   SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
 
 jobs:
-  plan:
+  release-plan:
     if: ${{ github.ref_name == 'develop' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
@@ -42,9 +43,10 @@ jobs:
       - name: Plan
         run: sops exec-env .env.sops 'terraform -chdir="$TF_DIR" plan -input=false'
 
-  apply:
+  release-apply:
     if: ${{ github.ref_name == 'main' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     environment: production
     permissions:
       contents: read
