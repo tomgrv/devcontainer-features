@@ -21,6 +21,8 @@ concurrency:
 jobs:
   validate-pr-title:
     name: Validate PR title
+    # Dependabot titles (chore(deps): ...) can't carry a workspace scope, so they never pass scope-enum
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
