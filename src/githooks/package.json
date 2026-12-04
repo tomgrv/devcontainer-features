@@ -21,15 +21,15 @@
     "test": "bats tests/"
   },
   "dependencies": {
-    "@commitlint/cli": "*",
+    "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "*",
-    "@commitlint/config-workspace-scopes": "*",
-    "@commitlint/cz-commitlint": "*",
-    "commit-and-tag-version": "*",
+    "@commitlint/config-workspace-scopes": "^21.3.0",
+    "@commitlint/cz-commitlint": "^21.3.0",
+    "commit-and-tag-version": "^13.5.0",
     "commitizen": "*",
     "git-precommit-checks": "*",
-    "lint-staged": "*",
-    "prettier": "*",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.1",
     "prettier-plugin-sh": "*"
   },
   "peerDependencies": {
