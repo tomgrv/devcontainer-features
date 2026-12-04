@@ -55,12 +55,14 @@ jobs:
       - name: Set up PHP toolchain
         uses: tomgrv/actions/setup-php@v5
 
+      # setup-node's own install is `npm ci --workspaces`, which skips the root
+      # devDependencies (Playwright is one): install them here instead.
       - name: Set up Node.js
         uses: tomgrv/actions/setup-node@v5
         with:
           node-version: '24'
+          bare: 'true'
 
-      # setup-node leaves out devDependencies, and Playwright is one.
       - name: Install npm dependencies and build front-end assets
         run: |
           npm ci --no-audit --no-fund
@@ -70,9 +72,13 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run browser tests
-        run: |
-          cp .env.example .env
-          vendor/bin/pest tests/Browser --ci
+        uses: tomgrv/actions/run-phptests@v5
+        with:
+          name: browser-tests
+          runner: pest
+          paths: tests/Browser
+          flags: --ci
+          coverage: 'false'
 
       - name: Upload screenshots
         if: ${{ !cancelled() }}
@@ -146,46 +152,51 @@ jobs:
 
           echo "path=${dest}" >> "$GITHUB_OUTPUT"
 
-      - name: Update PR comment
+      - name: Build PR comment
+        id: comment
         if: ${{ github.event.action != 'closed' }}
-        uses: actions/github-script@v9
         env:
           IMAGES_PATH: ${{ steps.push.outputs.path }}
           TESTS_RESULT: ${{ needs.run-browser-tests.result }}
+        run: |
+          set -eu
+          marker='<!-- browser-screenshots -->'
+          # github.com/…/raw/… URLs render for anyone who can read the (private) repository.
+          base="https://github.com/${GITHUB_REPOSITORY}/raw/${SCREENSHOTS_BRANCH}/${IMAGES_PATH}"
+          run="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          if [ "$TESTS_RESULT" = success ]; then status='✅ Browser tests passed'; else status='❌ Browser tests failed'; fi
+
+          # Two screenshots per table row.
+          table='' n=0
+          for f in screenshots/*.png; do
+            [ -e "$f" ] || continue
+            name=$(basename "$f" .png)
+            [ $((n % 2)) = 0 ] && table="${table}<tr>"
+            table="${table}<td align=\"center\" valign=\"top\"><a href=\"${base}/${name}.png\"><img src=\"${base}/${name}.png\" width=\"380\" alt=\"${name}\"></a><br><sub><code>${name}</code></sub></td>"
+            n=$((n + 1))
+            [ $((n % 2)) = 0 ] && table="${table}</tr>"
+          done
+          [ $((n % 2)) = 1 ] && table="${table}</tr>"
+          if [ "$n" -gt 0 ]; then table="<table>${table}</table>"; else table='_No screenshots were captured._'; fi
+
+          {
+            echo 'body<<EOF_BODY'
+            printf '%s\n### 📸 Browser test screenshots\n\n%s on %.7s · [workflow run](%s)\n\n%s\n' "$marker" "$status" "$HEAD_SHA" "$run" "$table"
+            echo 'EOF_BODY'
+            id=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments?per_page=100" \
+              --jq ".[] | select(.user.type == \"Bot\" and (.body | contains(\"${marker}\"))) | .id" | head -n 1)
+            echo "id=${id}"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Update PR comment
+        if: ${{ steps.comment.outputs.id != '' }}
+        env:
+          BODY: ${{ steps.comment.outputs.body }}
+        run: gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${{ steps.comment.outputs.id }}" -f body="$BODY" > /dev/null
+
+      - name: Create PR comment
+        if: ${{ github.event.action != 'closed' && steps.comment.outputs.id == '' }}
+        uses: tomgrv/actions/create-pr-comment@v5
         with:
-          script: |
-            const fs = require('fs');
-            const marker = '<!-- browser-screenshots -->';
-            const { owner, repo } = context.repo;
-            const issue_number = Number(process.env.PR_NUMBER);
-            const sha = process.env.HEAD_SHA;
-            const dir = 'screenshots';
-            const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.png')).sort() : [];
-
-            // github.com/…/raw/… URLs render for anyone who can read the (private) repository.
-            const base = `https://github.com/${owner}/${repo}/raw/${process.env.SCREENSHOTS_BRANCH}/${process.env.IMAGES_PATH}`;
-            const cells = files.map((f) => {
-              const name = f.replace(/\.png$/, '');
-              return `<td align="center" valign="top"><a href="${base}/${f}"><img src="${base}/${f}" width="380" alt="${name}"></a><br><sub><code>${name}</code></sub></td>`;
-            });
-            const rows = [];
-            for (let i = 0; i < cells.length; i += 2) rows.push(`<tr>${cells.slice(i, i + 2).join('')}</tr>`);
-
-            const passed = process.env.TESTS_RESULT === 'success';
-            const run = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
-            const body = [
-              marker,
-              '### 📸 Browser test screenshots',
-              '',
-              `${passed ? '✅ Browser tests passed' : '❌ Browser tests failed'} on ${sha.slice(0, 7)} · [workflow run](${run})`,
-              '',
-              files.length ? `<table>${rows.join('')}</table>` : '_No screenshots were captured._',
-            ].join('\n');
-
-            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number, per_page: 100 });
-            const existing = comments.find((c) => c.user?.type === 'Bot' && c.body?.includes(marker));
-            if (existing) {
-              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
-            } else {
-              await github.rest.issues.createComment({ owner, repo, issue_number, body });
-            }
+          issue-number: ${{ env.PR_NUMBER }}
+          body: ${{ steps.comment.outputs.body }}
