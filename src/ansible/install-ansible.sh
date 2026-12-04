@@ -14,7 +14,9 @@ ANSIBLE_COLLECTIONS_PATH=/usr/share/ansible/collections ansible-galaxy collectio
 ### Install sops (release binary)
 arch=$(dpkg --print-architecture)
 if [ "$SOPS_VERSION" = "latest" ]; then
-    SOPS_VERSION=$(curl --proto '=https' --tlsv1.2 -sSfL -o /dev/null -w '%{url_effective}' https://github.com/getsops/sops/releases/latest | sed 's|.*/||')
+    # No pipe: a failed lookup must abort here (set -e), not fall through to a 404 on ".../download/latest/".
+    latest_url=$(curl --proto '=https' --tlsv1.2 -sSfL -o /dev/null -w '%{url_effective}' https://github.com/getsops/sops/releases/latest)
+    SOPS_VERSION=${latest_url##*/}
 fi
 curl --proto '=https' --tlsv1.2 -sSfL -o /usr/local/bin/sops \
     "https://github.com/getsops/sops/releases/download/${SOPS_VERSION}/sops-${SOPS_VERSION}.linux.${arch}"

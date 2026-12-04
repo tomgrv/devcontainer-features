@@ -11,6 +11,15 @@ Session log for long-running agent work (harness: `.agents/skills/harness`). Rea
 
 ## Session Log
 
+### Session 003
+
+- Date: 2026-12-04
+- Goal: test the `ansible` feature (PR #257 merged without its install script ever running)
+- Completed: `src/ansible/tests/test-install-ansible.bats` (docker, end to end); `install-ansible.sh` now aborts when the sops `latest` lookup fails instead of 404ing on `.../download/latest/`
+- Verification run: `ANSIBLE_TEST_IMAGE=<ubuntu:24.04 + local proxy CA> bats src/ansible/tests/` -> 5/5 ok
+- Known risk or unresolved issue: the `latest` sops lookup and the default `debian:bookworm-slim` image were only exercised in CI (local sandbox blocks github.com/releases/latest and deb.debian.org)
+- Next best step: release `ansible` with the next `develop` -> `main` promotion
+
 ### Session 002
 
 - Date: 2026-10-21
