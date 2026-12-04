@@ -10,7 +10,8 @@
   "scripts": {
     "install": "if [ \"$INIT_CWD\" = \"$PWD\" ]; then feature-install -s .; fi",
     "install-ansible": "./install-ansible.sh",
-    "postinstall": "if [ \"$INIT_CWD\" = \"$PWD\" ]; then feature-configure -s . ansible; fi"
+    "postinstall": "if [ \"$INIT_CWD\" = \"$PWD\" ]; then feature-configure -s . ansible; fi",
+    "test": "bats tests/"
   },
   "peerDependencies": {
     "@tomgrv/devcontainer-features-common-utils": "*"
