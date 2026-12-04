@@ -93,4 +93,5 @@ jobs:
 
       - name: Hint on publish failure
         if: ${{ failure() && steps.publish.outcome == 'failure' }}
-        run: echo "::error title=npm publish failed::Check npm stage + trust, especially on new package (trusted publisher must be configured on npmjs.com for ${{ matrix.package.name }})"
+        run: |
+          echo "::error title=npm publish failed for ${{ matrix.package.name }}::Check npm stage + trust, especially on a new package. On npmjs.com open the package settings > Trusted publisher, and register repository ${{ github.repository }}, workflow publish-features.yml. A package that was never published must be created first (initial publish with a token), because trusted publishing can only be configured on an existing package. Then re-run this job."
