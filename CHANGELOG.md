@@ -1,5 +1,62 @@
 # Changelog
 
+## 11.10.0 (2026-12-04)
+
+*Commits from: v11.9.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v11.9.0' into develop ([58c564f](https://github.com/tomgrv/devcontainer-features/commit/58c564fcc380b100e3cf3f6b0eb58af0902ecb3b))
+### 📦 devcontainer-features-ai-coding changes
+
+#### Other changes
+
+- 📚️ drop config.functions from shell conventions (#242) ([89742a0](https://github.com/tomgrv/devcontainer-features/commit/89742a0591b5aff5626af0b5717a82570f4c6c6b))
+- 📚️ 📝 rewrite root README, add README conventions (#244) ([a340d96](https://github.com/tomgrv/devcontainer-features/commit/a340d9608ff34dc8492d03841a60b5931d67b572))
+
+### 📦 devcontainer-features-ansible changes
+
+#### Features
+
+- ✨ add ansible feature with age and sops (#257) ([610858e](https://github.com/tomgrv/devcontainer-features/commit/610858eaf116a419a558608390dc02736403088a))
+
+#### Other changes
+
+- 🚨 ✅ run install-ansible.sh end to end in docker (#259) ([a998932](https://github.com/tomgrv/devcontainer-features/commit/a99893236d36250db3489b1eef56a493c9b19b57))
+
+### 📦 devcontainer-features-common-utils changes
+
+#### Bug Fixes
+
+- 🐛 bump zod to 4.6.7, body-parser to 2.4.0 (#253) ([ef009d5](https://github.com/tomgrv/devcontainer-features/commit/ef009d5b6d69cd54a9e471a478b6558de721a9b4))
+- 🐛 explain update-features PR creation failure (#258) ([a5cbc43](https://github.com/tomgrv/devcontainer-features/commit/a5cbc431926021f67d0db428b66ac3a3702dd889))
+- 🐛 🔒️ bump cross-spawn to 7.1.2 (#260) ([748d63b](https://github.com/tomgrv/devcontainer-features/commit/748d63b9d9acfb54cf62f8a77c69f63a1b38e142))
+
+#### Other changes
+
+- 📚️ 📝 fix stale README facts and pins (#243) ([54a64ba](https://github.com/tomgrv/devcontainer-features/commit/54a64ba370e159aba15c012268ba413f146ee486))
+
+### 📦 devcontainer-features-githooks changes
+
+#### Bug Fixes
+
+- 🐛 make Trivy SARIF upload non-fatal and show findings in logs (#262) ([2ecb37b](https://github.com/tomgrv/devcontainer-features/commit/2ecb37bddc4c29473827d8f2a74221736e85c614))
+- 🐛 skip PR title check for Dependabot PRs (#263) ([edfc604](https://github.com/tomgrv/devcontainer-features/commit/edfc6048cc79c63eaad70bd930a35c560574ed4a))
+
+### 📦 devcontainer-features-larasets changes
+
+#### Features
+
+- ✨ add validate-pr-browser workflow (#266) ([ad3435d](https://github.com/tomgrv/devcontainer-features/commit/ad3435d7c436c5e88c85c75089012fe2ea817254))
+
+### 📦 devcontainer-features-scripting changes
+
+#### Other changes
+
+- 🚨 ✅ install-test act, gitversion, minikube, scripting (#264) ([8ac4723](https://github.com/tomgrv/devcontainer-features/commit/8ac472311549afba44950184b67e53682815ee38))
+
 ## 11.9.0 (2026-10-23)
 
 *Commits from: v11.8.0..HEAD*
@@ -2709,5 +2766,6 @@ _Commits from: v5.25.0..HEAD_
 
 
 
+
 ---
-*Generated on 2026-10-23 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
+*Generated on 2026-12-04 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*

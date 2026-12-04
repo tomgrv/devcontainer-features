@@ -50,7 +50,7 @@
       "type": "string"
     }
   },
-  "version": "11.2.0",
+  "version": "11.10.0",
   "legacyIds": [
     "larasets"
   ],
