@@ -11,6 +11,24 @@ Session log for long-running agent work (harness: `.agents/skills/harness`). Rea
 
 ## Session Log
 
+### Session 004
+
+- Date: 2026-12-04
+- Goal: every feature has an install test (act, gitversion, minikube, scripting had none and CI only warned)
+- Completed: `src/{act,gitversion,minikube,scripting}/tests/test-install-*.bats` (docker, common-utils then the feature on `mcr.microsoft.com/devcontainers/base:ubuntu`); `tests/feature-tests.bats` fails when a feature lacks a `test` script or `tests/*.bats`
+- Verification run: `FEATURE_TEST_IMAGE=<devcontainers/base:ubuntu + local proxy CA> bats src/{scripting,minikube,gitversion}/tests` -> 8/8 ok; `bats tests/feature-tests.bats` -> ok, and fails naming `act` when its test script is removed
+- Known risk or unresolved issue: act only verified in CI (sandbox blocks github.com/releases/latest). `feature-install` (tomgrv/scripts) logs a failed `install-*.sh` but exits 0, so a broken install still builds; tests catch it through their PATH checks
+- Next best step: make `feature-install` propagate `install-*.sh` failures in tomgrv/scripts
+
+### Session 003
+
+- Date: 2026-12-04
+- Goal: test the `ansible` feature (PR #257 merged without its install script ever running)
+- Completed: `src/ansible/tests/test-install-ansible.bats` (docker, end to end); `install-ansible.sh` now aborts when the sops `latest` lookup fails instead of 404ing on `.../download/latest/`
+- Verification run: `ANSIBLE_TEST_IMAGE=<ubuntu:24.04 + local proxy CA> bats src/ansible/tests/` -> 5/5 ok
+- Known risk or unresolved issue: the `latest` sops lookup and the default `debian:bookworm-slim` image were only exercised in CI (local sandbox blocks github.com/releases/latest and deb.debian.org)
+- Next best step: release `ansible` with the next `develop` -> `main` promotion
+
 ### Session 002
 
 - Date: 2026-10-21

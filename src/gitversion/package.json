@@ -1,6 +1,6 @@
 {
   "name": "@tomgrv/devcontainer-features-gitversion",
-  "version": "11.2.0",
+  "version": "11.10.0",
   "description": "GitVersion integration and version management scripts",
   "files": [
     "install.sh",
@@ -10,7 +10,8 @@
   ],
   "scripts": {
     "install": "if [ \"$INIT_CWD\" = \"$PWD\" ]; then feature-install -s .; fi",
-    "postinstall": "if [ \"$INIT_CWD\" = \"$PWD\" ]; then feature-configure -s . gitversion; fi"
+    "postinstall": "if [ \"$INIT_CWD\" = \"$PWD\" ]; then feature-configure -s . gitversion; fi",
+    "test": "bats tests/"
   },
   "dependencies": {},
   "peerDependencies": {

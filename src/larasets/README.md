@@ -8,7 +8,7 @@ This feature provides a set of settings and utilities for working with Laravel p
 
 ```json
 "features": {
-    "ghcr.io/tomgrv/devcontainer-features/larasets:10": {}
+    "ghcr.io/tomgrv/devcontainer-features/larasets:11": {}
 }
 ```
 
@@ -132,6 +132,8 @@ Tests are placed by part so a PR only runs the suites it can impact:
 - Every part with tests has a `phpunit.xml` testsuite pointing at its `tests` directory.
 
 The deployed `validate-pr-php.yml` runs `tomgrv/actions/list-php-parts` to build a matrix and runs one `run-php-tests` job per affected part (`paths: <part>/tests`) (a core/shared change — `app/`, `config/`, `composer.*`, `phpunit.xml`, … — runs everything). Locally, `composer test-changed` does the same, and `php-test-layout` reports tests that break the placement rules.
+
+The deployed `validate-pr-browser.yml` runs the Pest browser tests in `tests/Browser` (skipped when the repository has none) and posts their screenshots in a single PR comment, updated on each push. The images live on the orphan `ci-screenshots` branch so they render inline, and the PR's folder there is cleared when it closes. Fork PRs keep the screenshots as an artifact but get no comment.
 
 ## Contributing
 

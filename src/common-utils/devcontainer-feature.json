@@ -47,7 +47,7 @@
       "type": "string"
     }
   },
-  "version": "11.5.0",
+  "version": "11.10.0",
   "postCreateCommand": {
     "config": "feature-configure common-utils"
   }

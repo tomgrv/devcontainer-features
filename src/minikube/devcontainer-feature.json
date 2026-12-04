@@ -13,11 +13,11 @@
       "moby": false
     },
     "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {},
-    "ghcr.io/tomgrv/devcontainer-features/common-utils:10": {}
+    "ghcr.io/tomgrv/devcontainer-features/common-utils:11": {}
   },
   "name": "Minikube feature",
   "options": {},
-  "version": "11.2.0",
+  "version": "11.10.0",
   "postCreateCommand": {
     "config": "feature-configure minikube"
   }

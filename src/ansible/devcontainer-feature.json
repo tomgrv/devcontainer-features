@@ -1,0 +1,27 @@
+{
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "redhat.ansible"
+      ]
+    }
+  },
+  "description": "Ansible with age and sops for encrypted secrets",
+  "id": "ansible",
+  "dependsOn": {
+    "ghcr.io/tomgrv/devcontainer-features/common-utils:11": {}
+  },
+  "name": "Ansible feature",
+  "options": {
+    "sopsVersion": {
+      "default": "latest",
+      "description": "The version of sops to install (e.g. v3.9.4)",
+      "type": "string"
+    }
+  },
+  "version": "11.10.0",
+  "postCreateCommand": {
+    "config": "feature-configure ansible",
+    "version": "ansible --version"
+  }
+}
