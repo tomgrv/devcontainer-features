@@ -2,7 +2,7 @@
 
 name: 'Release Terraform'
 
-# develop: plan. main: apply, gated by the "production" environment (add required
+# develop: validate (reviewdog) and plan. main: apply, gated by the "production" environment (add required
 # reviewers there). Secrets come from $TF_DIR/secrets.sops.env, decrypted with the SOPS_AGE_KEY secret.
 
 on:
@@ -27,18 +27,35 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
+      checks: write
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+
+      - name: Setup reviewdog
+        uses: tomgrv/actions/setup-reviewdog@v5
 
       - name: Setup sops
         uses: nhedger/setup-sops@v2
 
       - name: Init
         run: sops exec-env "$TF_DIR/secrets.sops.env" 'terraform -chdir="$TF_DIR" init -input=false'
+
+      - name: Validate
+        run: |
+          # Report each diagnostic with a file position as a reviewdog finding.
+          terraform -chdir="$TF_DIR" validate -json |
+            jq -c --arg dir "$TF_DIR" '.diagnostics[] | select(.range) | {
+              message: (.summary + ": " + (.detail // "")),
+              severity: (if .severity == "error" then "ERROR" else "WARNING" end),
+              location: {path: ($dir + "/" + .range.filename), range: {start: {line: .range.start.line, column: .range.start.column}}}
+            }' |
+            reviewdog -f=rdjsonl -name=terraform-validate -reporter="$REVIEWDOG_REPORTER" -fail-level=error
 
       - name: Plan
         run: sops exec-env "$TF_DIR/secrets.sops.env" 'terraform -chdir="$TF_DIR" plan -input=false'

@@ -28,7 +28,7 @@ tf plan
 
 `feature-configure terraform` deploys `.github/workflows/release-terraform.yml`:
 
-- push to `develop`: `terraform plan`
+- push to `develop`: `terraform validate` (findings reported with reviewdog through `tomgrv/actions/setup-reviewdog`) then `terraform plan`
 - push to `main`: `terraform apply`, in the GitHub environment `production`. Add required reviewers to that environment to gate the apply.
 
 Both run `terraform` in `TF_DIR` (default `terraform`, set at the top of the workflow) under `sops exec-env "$TF_DIR/secrets.sops.env"`, so every variable in that file (`GITHUB_TOKEN`, `TF_VAR_*`, backend credentials…) reaches Terraform. Configure the backend in your Terraform code: state must be remote, as runners are ephemeral.

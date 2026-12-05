@@ -71,3 +71,8 @@ run_tf() {
     run_tf tenant set
     [ ! -e .tenant ]
 }
+
+@test "release-plan reports terraform validate through tomgrv/actions setup-reviewdog" {
+    grep -q 'tomgrv/actions/setup-reviewdog@v5' "$WF"
+    grep -q 'reviewdog -f=rdjsonl' "$WF"
+}
