@@ -1,16 +1,20 @@
 #!/bin/sh
 # tf-tenant init|plan|apply|output [tenant] [args]   terraform for one tenant, via tf
-# tf-tenant set <tenant>                             remember it in $TF_ROOT/.tenant
+# tf-tenant set [tenant]                             remember it in $TF_ROOT/.tenant (no tenant: forget it)
 # Run as `tf tenant ...`, which resolves and exports TF_ROOT.
 set -e
 
-root=${TF_ROOT:-terraform}
+root=${TF_ROOT:-.}
 sub=${1:-}
 [ $# -ge 1 ] && shift
 
 if [ "$sub" = "set" ]; then
-    case "${1:-}" in
-    '' | *[!A-Za-z0-9._-]*) zz-log e "tenant set needs a plain tenant name" && exit 1 ;;
+    if [ -z "${1:-}" ]; then
+        rm -f "$root/.tenant"
+        exit
+    fi
+    case "$1" in
+    *[!A-Za-z0-9._-]*) zz-log e "tenant set needs a plain tenant name" && exit 1 ;;
     esac
     printf '%s\n' "$1" >"$root/.tenant"
     exit

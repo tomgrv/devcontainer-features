@@ -2,7 +2,7 @@
 
 # Terraform
 
-Installs Terraform (via the official `devcontainers/features/terraform` feature) on top of the [`sops`](../sops/README.md) feature, so provider tokens and other secrets live in an age-encrypted `terraform/secrets.sops.env` and never in the repo in clear text.
+Installs Terraform (via the official `devcontainers/features/terraform` feature) on top of the [`sops`](../sops/README.md) feature, so provider tokens and other secrets live in an age-encrypted `secrets.sops.env` in the Terraform directory and never in the repo in clear text.
 
 ## Quick Start — devcontainer.json
 
@@ -37,7 +37,7 @@ Required repository secret: `SOPS_AGE_KEY`, the age private key (the content of 
 
 ## `tf` helper and tenants
 
-`tf` and `tf-tenant` (built on the `zz-args`/`zz-log` helpers from tomgrv/scripts) runs Terraform from `<dir>/secrets.sops.env`-decrypted env: `sops exec-env <dir>/secrets.sops.env "terraform -chdir=<dir> $*"`. `<dir>` is `-p <dir>`, else `package.json` `.config.terraform.path`, else `$TF_ROOT`, else `terraform`. `EDITOR` is set to `code --wait` so `sops edit` works.
+`tf` and `tf-tenant` (built on the `zz-args`/`zz-log` helpers from tomgrv/scripts) runs Terraform from `<dir>/secrets.sops.env`-decrypted env: `sops exec-env <dir>/secrets.sops.env "terraform -chdir=<dir> $*"`. `<dir>` is `-p <dir>`, else `package.json` `.config.terraform.path`, else `$TF_ROOT`, else the current directory. `EDITOR` is set to `code --wait` so `sops edit` works.
 
 | Command                    | Runs                                                                                                                          |
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
@@ -45,4 +45,4 @@ Required repository secret: `SOPS_AGE_KEY`, the age private key (the content of 
 | `tf tenant plan [name]`    | `tf plan -var-file=tenants/common.tfvars -var-file=tenants/<name>/tenant.tfvars -out=tenants/<name>/tenant.tfplan`            |
 | `tf tenant apply [name]`   | `tf apply tenants/<name>/tenant.tfplan`                                                                                       |
 | `tf tenant output [name]`  | `tf output …` (a leading non-flag argument is the tenant, so output names go after `tf tenant set`)                           |
-| `tf tenant set <name>`     | stores the tenant in `<dir>/.tenant` (git-ignored), used when `[name]` is omitted                                             |
+| `tf tenant set [name]`     | stores the tenant in `<dir>/.tenant` (git-ignored), used when `[name]` is omitted; without a name it forgets it                                             |

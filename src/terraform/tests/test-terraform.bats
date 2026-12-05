@@ -46,7 +46,7 @@ run_tf() {
 @test "tf: wraps terraform in the chosen root" {
     command -v zz-args >/dev/null || skip "zz-args not on PATH"
     run run_tf apply -auto-approve
-    [ "$output" = "terraform -chdir=terraform apply -auto-approve" ]
+    [ "$output" = "terraform -chdir=. apply -auto-approve" ]
     TF_ROOT=infra run run_tf -p other plan
     [ "$output" = "terraform -chdir=other plan" ]
     TF_ROOT=infra run run_tf plan
@@ -56,17 +56,19 @@ run_tf() {
 @test "tf tenant: init, plan, apply, output and set" {
     command -v zz-args >/dev/null || skip "zz-args not on PATH"
     run run_tf tenant init acme
-    [ "$output" = "terraform -chdir=terraform init -reconfigure -backend-config=backend.hcl -backend-config=tenants/acme/state.hcl" ]
+    [ "$output" = "terraform -chdir=. init -reconfigure -backend-config=backend.hcl -backend-config=tenants/acme/state.hcl" ]
     run run_tf tenant plan acme
-    [ "$output" = "terraform -chdir=terraform plan -var-file=tenants/common.tfvars -var-file=tenants/acme/tenant.tfvars -out=tenants/acme/tenant.tfplan" ]
+    [ "$output" = "terraform -chdir=. plan -var-file=tenants/common.tfvars -var-file=tenants/acme/tenant.tfvars -out=tenants/acme/tenant.tfplan" ]
     run run_tf tenant apply acme
-    [ "$output" = "terraform -chdir=terraform apply tenants/acme/tenant.tfplan" ]
+    [ "$output" = "terraform -chdir=. apply tenants/acme/tenant.tfplan" ]
     run run_tf tenant output acme -json
-    [ "$output" = "terraform -chdir=terraform output -json" ]
+    [ "$output" = "terraform -chdir=. output -json" ]
     run run_tf tenant apply
     [ "$status" -ne 0 ]
     run_tf tenant set beta
-    [ "$(cat terraform/.tenant)" = beta ]
+    [ "$(cat .tenant)" = beta ]
     run run_tf tenant apply
-    [ "$output" = "terraform -chdir=terraform apply tenants/beta/tenant.tfplan" ]
+    [ "$output" = "terraform -chdir=. apply tenants/beta/tenant.tfplan" ]
+    run_tf tenant set
+    [ ! -e .tenant ]
 }
