@@ -2,7 +2,7 @@
 
 # Ansible
 
-This feature installs [Ansible](https://docs.ansible.com/), [age](https://github.com/FiloSottile/age) and [sops](https://github.com/getsops/sops), plus the `community.sops` collection, so playbooks can use age-encrypted secrets.
+Adds the `community.sops` collection on top of the published [`devcontainers-extra/features/ansible`](https://github.com/devcontainers-extra/features/tree/main/src/ansible) feature and the [`sops`](../sops/README.md) feature (age + sops), so playbooks can use age-encrypted secrets. This feature depends on both and installs neither.
 
 ## Quick Start — devcontainer.json
 
@@ -26,10 +26,8 @@ curl -fsSL https://raw.githubusercontent.com/tomgrv/devcontainer-features/develo
 npm install --save-dev @tomgrv/devcontainer-features-ansible
 ```
 
-## Options
+## Versions
 
-| Options Id  | Description                                   | Type   | Default Value |
-| ----------- | --------------------------------------------- | ------ | ------------- |
-| sopsVersion | The version of sops to install (e.g. v3.9.4). | string | latest        |
+Pin Ansible with the `version` option of the `devcontainers-extra` ansible feature and sops with the `version` option of the [`sops`](../sops/README.md) feature, in your `devcontainer.json`. This feature no longer has a `sopsVersion` option.
 
 Debian/Ubuntu only (`age` comes from apt).

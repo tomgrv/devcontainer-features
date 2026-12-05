@@ -1,17 +1,22 @@
 #!/usr/bin/env bats
-# Runs install-ansible.sh end to end in a throwaway container (as the
-# devcontainer build would) and checks the toolchain it leaves behind.
+# Rebuilds the dependsOn chain in a throwaway container (the sops feature's own
+# installer, then Ansible through pipx as devcontainers-extra/features/ansible does),
+# then runs install-ansible.sh and checks the toolchain it leaves behind.
 # Needs docker; ANSIBLE_TEST_IMAGE overrides the Debian/Ubuntu base image.
 
-FEATURE_DIR="$(cd "$(dirname "${BATS_TEST_FILENAME}")/.." && pwd)"
+SRC_DIR="$(cd "$(dirname "${BATS_TEST_FILENAME}")/../.." && pwd)"
 
 setup_file() {
     command -v docker >/dev/null 2>&1 || skip "docker not available"
     docker info >/dev/null 2>&1 || skip "docker daemon not reachable"
     export CTR="ansible-feature-test-$$"
-    docker run -d --name "$CTR" -v "$FEATURE_DIR:/feature:ro" \
+    docker run -d --name "$CTR" -v "$SRC_DIR:/features:ro" \
         "${ANSIBLE_TEST_IMAGE:-debian:bookworm-slim}" sleep infinity >/dev/null
-    docker exec "$CTR" sh /feature/install-ansible.sh >"$BATS_FILE_TMPDIR/install.log" 2>&1 &&
+    docker exec "$CTR" sh -c '
+        sh /features/sops/install-sops.sh &&
+        apt-get install -y --no-install-recommends pipx &&
+        PIPX_HOME=/opt/pipx PIPX_BIN_DIR=/usr/local/bin pipx install --include-deps ansible &&
+        sh /features/ansible/install-ansible.sh' >"$BATS_FILE_TMPDIR/install.log" 2>&1 &&
         echo 0 >"$BATS_FILE_TMPDIR/status" || echo $? >"$BATS_FILE_TMPDIR/status"
 }
 
@@ -23,14 +28,14 @@ in_ctr() {
     docker exec -w /tmp "$CTR" sh -c "$1"
 }
 
-@test "install-ansible.sh: completes on a bare base image" {
+@test "install-ansible.sh: completes on top of its dependencies" {
     [ "$(cat "$BATS_FILE_TMPDIR/status")" -eq 0 ] || {
         tail -40 "$BATS_FILE_TMPDIR/install.log"
         false
     }
 }
 
-@test "install-ansible.sh: puts ansible, age and sops on PATH" {
+@test "install-ansible.sh: ansible, age and sops are on PATH" {
     run in_ctr 'ansible --version && ansible-playbook --version && age --version && age-keygen --version && sops --version'
     [ "$status" -eq 0 ]
 }
@@ -53,9 +58,9 @@ in_ctr() {
     [[ "$output" == *'"msg": "s3cr3t"'* ]]
 }
 
-@test "install-ansible.sh: re-runs cleanly and honours a pinned sopsVersion" {
-    run docker exec -e SOPSVERSION=v3.9.4 "$CTR" sh /feature/install-ansible.sh
-    [ "$status" -eq 0 ]
-    run in_ctr 'sops --version'
-    [[ "$output" == *"3.9.4"* ]]
+@test "install-ansible.sh: depends on the published ansible feature and on sops, installing neither" {
+    run jq -r '.dependsOn | keys[]' "$BATS_TEST_DIRNAME/../devcontainer-feature.json"
+    [[ "$output" == *"devcontainers-extra/features/ansible:2"* ]]
+    [[ "$output" == *"tomgrv/devcontainer-features/sops:11"* ]]
+    ! grep -qE 'apt-get|pipx|releases/download' "$BATS_TEST_DIRNAME/../install-ansible.sh"
 }
