@@ -37,7 +37,7 @@ Required repository secret: `SOPS_AGE_KEY`, the age private key (the content of 
 
 ## `tf` helper and tenants
 
-`tf` and `tf-tenant` (built on the `zz-args`/`zz-log` helpers from tomgrv/scripts) runs Terraform from `<dir>/secrets.sops.env`-decrypted env: `sops exec-env <dir>/secrets.sops.env "terraform -chdir=<dir> $*"`. `<dir>` is `-p <dir>`, else `package.json` `.config.terraform.path`, else `$TF_ROOT`, else the current directory. `EDITOR` is set to `code --wait` so `sops edit` works.
+`tf` and the `tf-tenant-*` scripts (dispatched with `zz-dispatch`, built on `zz-args`/`zz-log` from tomgrv/scripts) runs Terraform from `<dir>/secrets.sops.env`-decrypted env: `sops exec-env <dir>/secrets.sops.env "terraform -chdir=<dir> $*"`. `<dir>` is `-p <dir>`, else `package.json` `.config.terraform.path`, else `$TF_ROOT`, else the current directory. `EDITOR` is set to `code --wait` so `sops edit` works.
 
 | Command                    | Runs                                                                                                                          |
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |

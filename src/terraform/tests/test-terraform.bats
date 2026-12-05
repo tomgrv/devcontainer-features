@@ -30,7 +30,7 @@ WF="$DIR/stubs/.github/workflows/release-terraform.yml"
     [ "$output" = "code --wait" ]
 }
 
-# tf.sh against stub sops/terraform that just print what they would run.
+# bin/ scripts against stub sops/terraform that just print what they would run.
 # Needs the zz-* suite (zz-args, zz-log) from tomgrv/scripts on PATH.
 run_tf() {
     mkdir -p "$BATS_TEST_TMPDIR/bin" "$BATS_TEST_TMPDIR/repo/terraform"
@@ -38,9 +38,8 @@ run_tf() {
     printf '#!/bin/sh\necho "terraform $*"\n' >"$BATS_TEST_TMPDIR/bin/terraform"
     chmod +x "$BATS_TEST_TMPDIR/bin/"*
     cd "$BATS_TEST_TMPDIR/repo"
-    ln -sf "$DIR/bin/tf.sh" "$BATS_TEST_TMPDIR/bin/tf"
-    ln -sf "$DIR/bin/tf-tenant.sh" "$BATS_TEST_TMPDIR/bin/tf-tenant"
-    PATH="$BATS_TEST_TMPDIR/bin:$PATH" tf "$@"
+    for f in "$DIR"/bin/*.sh; do ln -sf "$f" "$BATS_TEST_TMPDIR/bin/$(basename "$f" .sh)"; done
+    PATH="$BATS_TEST_TMPDIR/bin:$PATH" tf "$@" 2>/dev/null
 }
 
 @test "tf: wraps terraform in the chosen root" {
