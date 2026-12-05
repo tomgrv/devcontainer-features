@@ -1,7 +1,6 @@
 #!/bin/sh
 # tf [-p dir] <terraform args>             terraform under sops exec-env <dir>/secrets.sops.env
-# tf [-p dir] tenant init|plan|apply|output [tenant] [args]
-# tf [-p dir] tenant set <tenant>          remember the tenant in <dir>/.tenant
+# tf [-p dir] tenant ...                  see tf-tenant
 # <dir>: -p, else package.json .config.terraform.path, else $TF_ROOT, else "terraform".
 set -e
 
@@ -25,32 +24,9 @@ tf() {
     sops exec-env "$root/secrets.sops.env" "terraform -chdir=$(quote "$root")$args"
 }
 
-if [ "$1" != "tenant" ]; then
-    tf "$@"
-    exit
+if [ "$1" = "tenant" ]; then
+    shift
+    TF_ROOT=$root exec tf-tenant "$@"
 fi
 
-sub=${2:-}
-[ $# -ge 2 ] && shift 2 || shift
-if [ "$sub" = "set" ]; then
-    case "${1:-}" in
-    '' | *[!A-Za-z0-9._-]*) zz-log e "tenant set needs a plain tenant name" && exit 1 ;;
-    esac
-    printf '%s\n' "$1" >"$root/.tenant"
-    exit
-fi
-
-# First arg is the tenant unless it is a flag; else use the one stored by "tenant set".
-case "${1:-}" in
-'' | -*) t=$(cat "$root/.tenant" 2>/dev/null || true) ;;
-*) t=$1 && shift ;;
-esac
-[ -n "$t" ] || { zz-log e "No tenant given and none set (tf tenant set <name>)" && exit 1; }
-
-case "$sub" in
-init) tf init -reconfigure -backend-config=backend.hcl "-backend-config=tenants/$t/state.hcl" "$@" ;;
-plan) tf plan -var-file=tenants/common.tfvars "-var-file=tenants/$t/tenant.tfvars" "-out=tenants/$t/tenant.tfplan" "$@" ;;
-apply) tf apply "tenants/$t/tenant.tfplan" "$@" ;;
-output) tf output "$@" ;;
-*) zz-log e "Usage: tf tenant init|plan|apply|output|set [tenant] [args]" && exit 1 ;;
-esac
+tf "$@"
