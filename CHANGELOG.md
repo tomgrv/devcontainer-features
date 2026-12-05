@@ -1,5 +1,33 @@
 # Changelog
 
+## 11.11.0 (2026-12-05)
+
+*Commits from: v11.10.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v11.10.0' into develop ([ac77805](https://github.com/tomgrv/devcontainer-features/commit/ac7780587f564c397d22870d8459b881a6fc12bf))
+### 📦 devcontainer-features-githooks changes
+
+#### Other changes
+
+- 👷 🔧 hint to check npm stage and trust on npm publish failure (#268) ([e9aea20](https://github.com/tomgrv/devcontainer-features/commit/e9aea20f7e0170ccde14cd061a83354e17ca685d))
+
+### 📦 devcontainer-features-sops changes
+
+#### Features
+
+- ✨ sops feature replacing doppler, ponytail full by default (#267) ([2c311f4](https://github.com/tomgrv/devcontainer-features/commit/2c311f471f1765b110f71acbc3a372762c0d30a5))
+
+### 📦 devcontainer-features-terraform changes
+
+#### Features
+
+- ✨ Add terraform feature with sops and plan/apply workflow (#269) ([b1df98f](https://github.com/tomgrv/devcontainer-features/commit/b1df98f0e6f7d1cc033cebb2493bbb592fc6f5db))
+- ✨ Run release-terraform per detected tenant (#271) ([f320e57](https://github.com/tomgrv/devcontainer-features/commit/f320e57496cabdb308c45b0b75f3880ea807ec0a))
+
 ## 11.10.0 (2026-12-04)
 
 *Commits from: v11.9.0..HEAD*
@@ -2767,5 +2795,6 @@ _Commits from: v5.25.0..HEAD_
 
 
 
+
 ---
-*Generated on 2026-12-04 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
+*Generated on 2026-12-05 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*

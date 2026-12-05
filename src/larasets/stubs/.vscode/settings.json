@@ -1,12 +1,4 @@
 {
-    "doppler": {
-        "autocomplete": {
-            "enable": null
-        },
-        "hover": {
-            "enable": null
-        }
-    },
     "triggerTaskOnSave": {
         "tasks": {
             "art-cache-config": ["**/config.php", "config/*.php", ".env"],

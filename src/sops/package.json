@@ -1,0 +1,29 @@
+{
+  "name": "@tomgrv/devcontainer-features-sops",
+  "version": "11.11.0",
+  "description": "age + sops for encrypted secrets, with a one-time migration of Doppler secrets into .env.sops",
+  "files": [
+    "configure-*.sh",
+    "install.sh",
+    "install-*.sh"
+  ],
+  "scripts": {
+    "configure-sops": "./configure-sops.sh",
+    "install": "if [ \"$INIT_CWD\" = \"$PWD\" ]; then feature-install -s .; fi",
+    "postinstall": "if [ \"$INIT_CWD\" = \"$PWD\" ]; then feature-configure -s . sops; fi",
+    "test": "bats tests/"
+  },
+  "peerDependencies": {
+    "@tomgrv/devcontainer-features-common-utils": "*"
+  },
+  "peerDependenciesMeta": {
+    "@tomgrv/devcontainer-features-common-utils": {
+      "optional": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tomgrv/devcontainer-features.git",
+    "directory": "src/sops"
+  }
+}
