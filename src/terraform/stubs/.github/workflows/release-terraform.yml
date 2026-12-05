@@ -3,9 +3,9 @@
 name: 'Release Terraform'
 
 # develop: validate (reviewdog) and plan. main: apply, gated by the "production" environment (add required
-# reviewers there). Secrets come from $TF_DIR/secrets.sops.env, decrypted with the SOPS_AGE_KEY secret.
-# Tenants: every $TF_DIR/tenants/<name>/tenant.tfvars found gets its own plan/apply (same arguments as
-# the tf-tenant-* scripts); without any, Terraform runs once on $TF_DIR.
+# reviewers there). Secrets come from $TF_ROOT/secrets.sops.env, decrypted with the SOPS_AGE_KEY secret.
+# Tenants: every $TF_ROOT/tenants/<name>/tenant.tfvars found gets its own plan/apply (same arguments as
+# the tf-tenant-* scripts); without any, Terraform runs once on $TF_ROOT.
 
 on:
   push:
@@ -18,7 +18,6 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  TF_DIR: terraform
   TF_IN_AUTOMATION: 'true'
   SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
 
@@ -29,6 +28,7 @@ jobs:
     permissions:
       contents: read
     outputs:
+      root: ${{ steps.detect.outputs.root }}
       tenants: ${{ steps.detect.outputs.tenants }}
     steps:
       - name: Checkout code
@@ -37,8 +37,10 @@ jobs:
       - name: Detect tenants
         id: detect
         run: |
+          TF_ROOT=$(jq -r '.config.terraform.path // "."' package.json 2>/dev/null || echo .)
+          echo "root=$TF_ROOT" >> "$GITHUB_OUTPUT"
           # [""] (one run, no tenant) when there are none.
-          tenants=$(for f in "$TF_DIR"/tenants/*/tenant.tfvars; do [ -f "$f" ] && basename "$(dirname "$f")"; done | jq -R . | jq -sc 'if length > 0 then . else [""] end')
+          tenants=$(for f in "$TF_ROOT"/tenants/*/tenant.tfvars; do [ -f "$f" ] && basename "$(dirname "$f")"; done | jq -R . | jq -sc 'if length > 0 then . else [""] end')
           echo "tenants=$tenants" >> "$GITHUB_OUTPUT"
 
   release-plan:
@@ -49,6 +51,7 @@ jobs:
       matrix:
         tenant: ${{ fromJSON(needs.release-tenants.outputs.tenants) }}
     env:
+      TF_ROOT: ${{ needs.release-tenants.outputs.root }}
       TENANT: ${{ matrix.tenant }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -82,13 +85,13 @@ jobs:
           fi
 
       - name: Init
-        run: sops exec-env "$TF_DIR/secrets.sops.env" 'terraform -chdir="$TF_DIR" init -input=false $INIT_ARGS'
+        run: sops exec-env "$TF_ROOT/secrets.sops.env" 'terraform -chdir="$TF_ROOT" init -input=false $INIT_ARGS'
 
       - name: Validate
         run: |
           # Report each diagnostic with a file position as a reviewdog finding.
-          terraform -chdir="$TF_DIR" validate -json |
-            jq -c --arg dir "$TF_DIR" '.diagnostics[] | select(.range) | {
+          terraform -chdir="$TF_ROOT" validate -json |
+            jq -c --arg dir "$TF_ROOT" '.diagnostics[] | select(.range) | {
               message: (.summary + ": " + (.detail // "")),
               severity: (if .severity == "error" then "ERROR" else "WARNING" end),
               location: {path: ($dir + "/" + .range.filename), range: {start: {line: .range.start.line, column: .range.start.column}}}
@@ -96,7 +99,7 @@ jobs:
             reviewdog -f=rdjsonl -name=terraform-validate -reporter="$REVIEWDOG_REPORTER" -fail-level=error
 
       - name: Plan
-        run: sops exec-env "$TF_DIR/secrets.sops.env" 'terraform -chdir="$TF_DIR" plan -input=false $PLAN_ARGS'
+        run: sops exec-env "$TF_ROOT/secrets.sops.env" 'terraform -chdir="$TF_ROOT" plan -input=false $PLAN_ARGS'
 
   release-apply:
     needs: release-tenants
@@ -107,6 +110,7 @@ jobs:
       matrix:
         tenant: ${{ fromJSON(needs.release-tenants.outputs.tenants) }}
     env:
+      TF_ROOT: ${{ needs.release-tenants.outputs.root }}
       TENANT: ${{ matrix.tenant }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -135,11 +139,11 @@ jobs:
           fi
 
       - name: Init
-        run: sops exec-env "$TF_DIR/secrets.sops.env" 'terraform -chdir="$TF_DIR" init -input=false $INIT_ARGS'
+        run: sops exec-env "$TF_ROOT/secrets.sops.env" 'terraform -chdir="$TF_ROOT" init -input=false $INIT_ARGS'
 
       - name: Plan tenant
         if: ${{ matrix.tenant != '' }}
-        run: sops exec-env "$TF_DIR/secrets.sops.env" 'terraform -chdir="$TF_DIR" plan -input=false $PLAN_ARGS'
+        run: sops exec-env "$TF_ROOT/secrets.sops.env" 'terraform -chdir="$TF_ROOT" plan -input=false $PLAN_ARGS'
 
       - name: Apply
-        run: sops exec-env "$TF_DIR/secrets.sops.env" 'terraform -chdir="$TF_DIR" apply -input=false $APPLY_ARGS'
+        run: sops exec-env "$TF_ROOT/secrets.sops.env" 'terraform -chdir="$TF_ROOT" apply -input=false $APPLY_ARGS'
