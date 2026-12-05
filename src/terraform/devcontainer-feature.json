@@ -21,11 +21,6 @@
       "default": "latest",
       "description": "The version of Terraform to install (e.g. 1.9.8)",
       "type": "string"
-    },
-    "sopsVersion": {
-      "default": "latest",
-      "description": "The version of sops to install (e.g. v3.9.4). The sops feature this one depends on installs the latest; another version replaces it",
-      "type": "string"
     }
   },
   "version": "11.11.0",

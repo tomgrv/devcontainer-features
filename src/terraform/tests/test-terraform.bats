@@ -11,13 +11,16 @@ WF="$DIR/stubs/.github/workflows/release-terraform.yml"
     [[ "$output" == *"tomgrv/devcontainer-features/sops:11"* ]]
 }
 
-@test "terraform and sops versions are options defaulting to latest" {
-    run jq -r '.options.terraformVersion.default, .options.sopsVersion.default' "$DIR/devcontainer-feature.json"
-    [ "$output" = "$(printf 'latest\nlatest')" ]
-    run jq -r '.options.sopsVersion.default' "$DIR/../sops/devcontainer-feature.json"
+@test "terraform version is an option, sops is only a dependency" {
+    run jq -r '.options | keys | join(",")' "$DIR/devcontainer-feature.json"
+    [ "$output" = "terraformVersion" ]
+    run jq -r '.options.terraformVersion.default' "$DIR/devcontainer-feature.json"
     [ "$output" = "latest" ]
     grep -q 'TERRAFORMVERSION' "$DIR/install-terraform.sh"
-    grep -q 'SOPSVERSION' "$DIR/install-sops.sh" "$DIR/../sops/install-sops.sh"
+    [ ! -e "$DIR/install-sops.sh" ]
+    # the sops feature owns the sops version
+    run jq -r '.options.sopsVersion.default' "$DIR/../sops/devcontainer-feature.json"
+    [ "$output" = "latest" ]
 }
 
 @test "workflow plans on develop and applies on main in an environment" {

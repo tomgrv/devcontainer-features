@@ -21,7 +21,8 @@ npx tomgrv/devcontainer-features -- add terraform
 ## Options
 
 - `terraformVersion` (string, default `latest`): Terraform release to install, e.g. `1.9.8` (checksum verified). Installed by this feature, not by `devcontainers/features/terraform`.
-- `sopsVersion` (string, default `latest`): sops release, e.g. `v3.9.4`. Same option as the [`sops`](../sops/README.md) feature, which this one depends on; options cannot be forwarded to a dependency, so a pinned version is installed over the one `sops` put in place.
+
+sops comes from the [`sops`](../sops/README.md) feature this one depends on and is not reinstalled here: to pin it, set that feature's `sopsVersion` option in your `devcontainer.json`.
 
 ## Usage
 
