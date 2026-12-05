@@ -1,5 +1,20 @@
 # Changelog
 
+## 11.13.0 (2026-12-05)
+
+*Commits from: v11.12.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v11.12.0' into develop ([51b1332](https://github.com/tomgrv/devcontainer-features/commit/51b1332ad0428aa110e8195ba534682effa27516))
+### 📦 devcontainer-features-githooks changes
+
+#### Other changes
+
+- 👷 skip PR checks on drafts and weekly feature sync (#275) ([09e8919](https://github.com/tomgrv/devcontainer-features/commit/09e8919c9d5c8209c9c4789e3b88a04c94b95c4b))
+
 ## 11.12.0 (2026-12-05)
 
 *Commits from: v11.11.0..HEAD*
@@ -2793,6 +2808,7 @@ _Commits from: v5.25.0..HEAD_
 
 - ✨ add githook ([ab4c1fc](https://github.com/tomgrv/devcontainer-features/commit/ab4c1fc5eb4f712ed2009baf9a3cadb11097c7b5))
 - add features ([4b26d9d](https://github.com/tomgrv/devcontainer-features/commit/4b26d9d876caffb15078a6baaabf76d1a2707e6f))
+
 
 
 
