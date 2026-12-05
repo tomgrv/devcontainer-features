@@ -1,10 +1,10 @@
 {
   "name": "@tomgrv/devcontainer-features-ansible",
   "version": "11.10.0",
-  "description": "Ansible with age and sops for encrypted secrets",
+  "description": "Ansible with the community.sops collection, on the sops feature",
   "files": [
     "install.sh",
-    "install-ansible.sh",
+    "install-*.sh",
     "stubs/**/*"
   ],
   "scripts": {

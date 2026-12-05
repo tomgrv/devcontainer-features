@@ -5,11 +5,19 @@
 DIR="$(cd "$(dirname "${BATS_TEST_FILENAME}")/.." && pwd)"
 WF="$DIR/stubs/.github/workflows/release-terraform.yml"
 
-@test "depends on the official terraform feature and on sops" {
+@test "depends on sops" {
     run jq -r '.dependsOn | keys[]' "$DIR/devcontainer-feature.json"
     [ "$status" -eq 0 ]
-    [[ "$output" == *"devcontainers/features/terraform:1"* ]]
     [[ "$output" == *"tomgrv/devcontainer-features/sops:11"* ]]
+}
+
+@test "relies on the published terraform and sops features, installing neither" {
+    run jq -r '.dependsOn | keys[]' "$DIR/devcontainer-feature.json"
+    [[ "$output" == *"devcontainers/features/terraform:1"* ]]
+    [ ! -e "$DIR/install-terraform.sh" ] && [ ! -e "$DIR/install-sops.sh" ]
+    # and sops itself comes from devcontainers-extra
+    run jq -r '.dependsOn | keys[]' "$DIR/../sops/devcontainer-feature.json"
+    [[ "$output" == *"devcontainers-extra/features/sops:1"* ]]
 }
 
 @test "workflow plans on develop and applies on main in an environment" {

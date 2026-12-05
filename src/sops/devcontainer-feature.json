@@ -1,7 +1,10 @@
 {
-  "description": "age + sops for encrypted secrets, with a one-time migration of Doppler secrets into .env.sops",
+  "description": "sops + age on the devcontainers-extra features, with a one-time migration of Doppler secrets into .env.sops",
   "id": "sops",
   "dependsOn": {
+    "ghcr.io/devcontainers-extra/features/age:1": {},
+    "ghcr.io/devcontainers-extra/features/age-keygen:1": {},
+    "ghcr.io/devcontainers-extra/features/sops:1": {},
     "ghcr.io/dopplerhq/devcontainer-features/doppler-cli:1": {},
     "ghcr.io/tomgrv/devcontainer-features/common-utils:11": {}
   },
