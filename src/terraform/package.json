@@ -1,6 +1,6 @@
 {
   "name": "@tomgrv/devcontainer-features-terraform",
-  "version": "11.10.0",
+  "version": "11.11.0",
   "description": "Terraform with sops secrets and plan/apply workflows",
   "files": [
     "bin/*.sh",
