@@ -12,12 +12,22 @@
   "description": "Terraform with sops-decrypted secrets, and plan/apply GitHub workflows",
   "id": "terraform",
   "dependsOn": {
-    "ghcr.io/devcontainers/features/terraform:1": {},
     "ghcr.io/tomgrv/devcontainer-features/common-utils:11": {},
     "ghcr.io/tomgrv/devcontainer-features/sops:11": {}
   },
   "name": "Terraform",
-  "options": {},
+  "options": {
+    "terraformVersion": {
+      "default": "latest",
+      "description": "The version of Terraform to install (e.g. 1.9.8)",
+      "type": "string"
+    },
+    "sopsVersion": {
+      "default": "latest",
+      "description": "The version of sops to install (e.g. v3.9.4). The sops feature this one depends on installs the latest; another version replaces it",
+      "type": "string"
+    }
+  },
   "version": "11.11.0",
   "postCreateCommand": {
     "config": "feature-configure terraform"

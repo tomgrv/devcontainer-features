@@ -11,6 +11,11 @@
       "default": "",
       "description": "Doppler config name exported as DOPPLER_CONFIG for the one-time migration. Leave empty to let Doppler resolve the config itself.",
       "type": "string"
+    },
+    "sopsVersion": {
+      "default": "latest",
+      "description": "The version of sops to install (e.g. v3.9.4)",
+      "type": "string"
     }
   },
   "version": "11.11.0",
