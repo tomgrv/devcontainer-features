@@ -54,3 +54,8 @@ WF="$DIR/stubs/.github/workflows/release-terraform.yml"
     grep -q 'backend-config=$t/state.hcl' "$WF"
     grep -q 'var-file=tenants/common.tfvars -var-file=$t/tenant.tfvars -out=$t/tenant.tfplan' "$WF"
 }
+
+@test "workflow reads the terraform root from package.json config.terraform.root like tf" {
+    grep -q "config.terraform.root" "$WF"
+    ! grep -q "config.terraform.path" "$WF"
+}
