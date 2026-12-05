@@ -16,7 +16,7 @@ WF="$DIR/stubs/.github/workflows/release-terraform.yml"
     [[ "$output" == *"devcontainers/features/terraform:1"* ]]
     [ ! -e "$DIR/install-terraform.sh" ] && [ ! -e "$DIR/install-sops.sh" ]
     # the versions are options of the sops feature
-    run jq -r '.options.sopsVersion.default' "$DIR/../sops/devcontainer-feature.json"
+    run jq -r '.options.version.default' "$DIR/../sops/devcontainer-feature.json"
     [ "$output" = "latest" ]
 }
 

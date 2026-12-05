@@ -20,7 +20,7 @@ npx tomgrv/devcontainer-features -- add sops
 
 ## Options
 
-- `sopsVersion` (string, default `latest`): sops release to install, e.g. `v3.9.4`.
+- `version` (string, default `latest`): sops release to install, e.g. `v3.9.4`.
 - `doppler` (string, default empty): Doppler config name exported as `DOPPLER_CONFIG` for the migration. Leave empty to let Doppler resolve it.
 
 ## Migration

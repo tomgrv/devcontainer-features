@@ -7,7 +7,7 @@ apt-get update -y
 apt-get install -y --no-install-recommends age curl ca-certificates
 
 arch=$(dpkg --print-architecture)
-version="${SOPSVERSION:-latest}"
+version="${VERSION:-latest}"
 if [ "$version" = "latest" ]; then
     # No pipe: a failed lookup must abort here (set -e), not fall through to a 404 on ".../download/latest/".
     latest_url=$(curl --proto '=https' --tlsv1.2 -sSfL -o /dev/null -w '%{url_effective}' https://github.com/getsops/sops/releases/latest)
