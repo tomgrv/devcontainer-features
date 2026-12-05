@@ -37,7 +37,7 @@ jobs:
       - name: Detect tenants
         id: detect
         run: |
-          TF_ROOT=$(jq -r '.config.terraform.path // "."' package.json 2>/dev/null || echo .)
+          TF_ROOT=$(jq -r '.config.terraform.root // "."' package.json 2>/dev/null || echo .)
           echo "root=$TF_ROOT" >> "$GITHUB_OUTPUT"
           # [""] (one run, no tenant) when there are none.
           tenants=$(for f in "$TF_ROOT"/tenants/*/tenant.tfvars; do [ -f "$f" ] && basename "$(dirname "$f")"; done | jq -R . | jq -sc 'if length > 0 then . else [""] end')
