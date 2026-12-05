@@ -31,7 +31,9 @@ tf plan
 - push to `develop`: `terraform validate` (findings reported with reviewdog through `tomgrv/actions/setup-reviewdog`) then `terraform plan`
 - push to `main`: `terraform apply`, in the GitHub environment `production`. Add required reviewers to that environment to gate the apply.
 
-Both run `terraform` in `TF_DIR` (default `terraform`, set at the top of the workflow) under `sops exec-env "$TF_DIR/secrets.sops.env"`, so every variable in that file (`GITHUB_TOKEN`, `TF_VAR_*`, backend credentials…) reaches Terraform. Configure the backend in your Terraform code: state must be remote, as runners are ephemeral.
+**Tenants**: every `$TF_ROOT/tenants/<name>/tenant.tfvars` found makes both jobs run once per tenant (a matrix), with the same arguments as `tf tenant init|plan|apply` (`backend.hcl` + `tenants/<name>/state.hcl`, `tenants/common.tfvars` + `tenants/<name>/tenant.tfvars`). On `main` each tenant is planned then applied from its saved `tenant.tfplan`, one at a time; as the job uses the `production` environment, each tenant waits for its own approval. Without tenants, Terraform runs once on `$TF_ROOT`.
+
+Both run `terraform` in `TF_ROOT` (resolved like `tf`: `package.json` `.config.terraform.path`, else the repository root) under `sops exec-env "$TF_ROOT/secrets.sops.env"`, so every variable in that file (`GITHUB_TOKEN`, `TF_VAR_*`, backend credentials…) reaches Terraform. Configure the backend in your Terraform code: state must be remote, as runners are ephemeral.
 
 Required repository secret: `SOPS_AGE_KEY`, the age private key (the content of `~/.config/sops/age/keys.txt`) matching a recipient in `.sops.yaml`.
 
@@ -46,3 +48,5 @@ Required repository secret: `SOPS_AGE_KEY`, the age private key (the content of 
 | `tf tenant apply [name]`   | `tf apply tenants/<name>/tenant.tfplan`                                                                                       |
 | `tf tenant output [name]`  | `tf output …` (a leading non-flag argument is the tenant, so output names go after `tf tenant set`)                           |
 | `tf tenant set [name]`     | stores the tenant in `<dir>/.tenant` (git-ignored), used when `[name]` is omitted; without a name it forgets it                                             |
+
+`TF_ROOT` is the one variable carrying that directory: `tf` exports it to the `tf-tenant-*` scripts (run them through `tf tenant …`) and the workflow sets it for its jobs. Terraform and GitHub Actions define no standard variable for this (Terraform has the `-chdir` flag, `tomgrv/actions` the `working-directory` input defaulting to the repository root), hence the `.`/repository-root default.
