@@ -76,3 +76,10 @@ run_tf() {
     grep -q 'tomgrv/actions/setup-reviewdog@v5' "$WF"
     grep -q 'reviewdog -f=rdjsonl' "$WF"
 }
+
+@test "workflow runs once per detected tenant with the tf-tenant-* arguments" {
+    grep -q 'tenants/\*/tenant.tfvars' "$WF"
+    grep -q 'fromJSON(needs.release-tenants.outputs.tenants)' "$WF"
+    grep -q 'backend-config=$t/state.hcl' "$WF"
+    grep -q 'var-file=tenants/common.tfvars -var-file=$t/tenant.tfvars -out=$t/tenant.tfplan' "$WF"
+}
