@@ -2,7 +2,7 @@
 
 # SOPS secrets
 
-Installs [age](https://github.com/FiloSottile/age) and [sops](https://github.com/getsops/sops), and on container start migrates the project's Doppler secrets into an age-encrypted root `.env.sops` (plus `.sops.yaml`) when that file does not exist yet. The Doppler CLI dependency is temporary and will be removed once every project has migrated.
+Depends on the published [`devcontainers-extra`](https://github.com/devcontainers-extra/features) `sops`, `age` and `age-keygen` features (nothing is installed here: pin their versions with their own `version` options in your `devcontainer.json`), and on container start migrates the project's Doppler secrets into an age-encrypted root `.env.sops` (plus `.sops.yaml`) when that file does not exist yet. The Doppler CLI dependency is temporary and will be removed once every project has migrated.
 
 ## Quick Start — devcontainer.json
 

@@ -18,6 +18,10 @@ Installs Terraform (via the official `devcontainers/features/terraform` feature)
 npx tomgrv/devcontainer-features -- add terraform
 ```
 
+## Versions
+
+Terraform comes from the published [`devcontainers/features/terraform`](https://github.com/devcontainers/features/tree/main/src/terraform) feature and sops from the [`sops`](../sops/README.md) feature (itself on `devcontainers-extra`); this feature depends on both and installs neither. Pin them with their own options in your `devcontainer.json` (`version` on the terraform feature, `version` on the `devcontainers-extra` sops feature).
+
 ## Usage
 
 ```sh
@@ -33,13 +37,13 @@ tf plan
 
 **Tenants**: every `$TF_ROOT/tenants/<name>/tenant.tfvars` found makes both jobs run once per tenant (a matrix), with the same arguments as `tf tenant init|plan|apply` (`backend.hcl` + `tenants/<name>/state.hcl`, `tenants/common.tfvars` + `tenants/<name>/tenant.tfvars`). On `main` each tenant is planned then applied from its saved `tenant.tfplan`, one at a time; as the job uses the `production` environment, each tenant waits for its own approval. Without tenants, Terraform runs once on `$TF_ROOT`.
 
-Both run `terraform` in `TF_ROOT` (resolved like `tf`: `package.json` `.config.terraform.path`, else the repository root) under `sops exec-env "$TF_ROOT/secrets.sops.env"`, so every variable in that file (`GITHUB_TOKEN`, `TF_VAR_*`, backend credentials…) reaches Terraform. Configure the backend in your Terraform code: state must be remote, as runners are ephemeral.
+Both run `terraform` in `TF_ROOT` (resolved like `tf`: `package.json` `.config.terraform.root`, else the repository root) under `sops exec-env "$TF_ROOT/secrets.sops.env"`, so every variable in that file (`GITHUB_TOKEN`, `TF_VAR_*`, backend credentials…) reaches Terraform. Configure the backend in your Terraform code: state must be remote, as runners are ephemeral.
 
 Required repository secret: `SOPS_AGE_KEY`, the age private key (the content of `~/.config/sops/age/keys.txt`) matching a recipient in `.sops.yaml`.
 
 ## `tf` helper and tenants
 
-`tf` and the `tf-tenant-*` scripts (dispatched with `zz-dispatch`, built on `zz-args`/`zz-log` from tomgrv/scripts) runs Terraform from `<dir>/secrets.sops.env`-decrypted env: `sops exec-env <dir>/secrets.sops.env "terraform -chdir=<dir> $*"`. `<dir>` is `-p <dir>`, else `package.json` `.config.terraform.path`, else `$TF_ROOT`, else the current directory. `EDITOR` is set to `code --wait` so `sops edit` works.
+`tf` and the `tf-tenant-*` scripts live in [`tomgrv/scripts`](https://github.com/tomgrv/scripts) (v6) and are installed with this feature (`install-scripts.sh`, via `zz-use tf`). `tf` runs Terraform from `<dir>/secrets.sops.env`-decrypted env: `sops exec-env <dir>/secrets.sops.env "terraform -chdir=<dir> $*"`. `<dir>` is `-p <dir>`, else `package.json` `.config.terraform.root`, else `$TF_ROOT`, else the current directory. `EDITOR` is set to `code --wait` so `sops edit` works.
 
 | Command                    | Runs                                                                                                                          |
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |

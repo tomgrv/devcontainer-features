@@ -1,7 +1,7 @@
 {
   "name": "@tomgrv/devcontainer-features-sops",
-  "version": "11.11.0",
-  "description": "age + sops for encrypted secrets, with a one-time migration of Doppler secrets into .env.sops",
+  "version": "11.12.0",
+  "description": "sops + age on the devcontainers-extra features, with a one-time migration of Doppler secrets into .env.sops",
   "files": [
     "configure-*.sh",
     "install.sh",

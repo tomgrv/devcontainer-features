@@ -5,11 +5,19 @@
 DIR="$(cd "$(dirname "${BATS_TEST_FILENAME}")/.." && pwd)"
 WF="$DIR/stubs/.github/workflows/release-terraform.yml"
 
-@test "depends on the official terraform feature and on sops" {
+@test "depends on sops" {
     run jq -r '.dependsOn | keys[]' "$DIR/devcontainer-feature.json"
     [ "$status" -eq 0 ]
-    [[ "$output" == *"devcontainers/features/terraform:1"* ]]
     [[ "$output" == *"tomgrv/devcontainer-features/sops:11"* ]]
+}
+
+@test "relies on the published terraform and sops features, installing neither" {
+    run jq -r '.dependsOn | keys[]' "$DIR/devcontainer-feature.json"
+    [[ "$output" == *"devcontainers/features/terraform:1"* ]]
+    [ ! -e "$DIR/install-terraform.sh" ] && [ ! -e "$DIR/install-sops.sh" ]
+    # and sops itself comes from devcontainers-extra
+    run jq -r '.dependsOn | keys[]' "$DIR/../sops/devcontainer-feature.json"
+    [[ "$output" == *"devcontainers-extra/features/sops:1"* ]]
 }
 
 @test "workflow plans on develop and applies on main in an environment" {
@@ -30,46 +38,9 @@ WF="$DIR/stubs/.github/workflows/release-terraform.yml"
     [ "$output" = "code --wait" ]
 }
 
-# bin/ scripts against stub sops/terraform that just print what they would run.
-# Needs the zz-* suite (zz-args, zz-log) from tomgrv/scripts on PATH.
-run_tf() {
-    mkdir -p "$BATS_TEST_TMPDIR/bin" "$BATS_TEST_TMPDIR/repo/terraform"
-    printf '#!/bin/sh\nshift 2; sh -c "$1"\n' >"$BATS_TEST_TMPDIR/bin/sops"
-    printf '#!/bin/sh\necho "terraform $*"\n' >"$BATS_TEST_TMPDIR/bin/terraform"
-    chmod +x "$BATS_TEST_TMPDIR/bin/"*
-    cd "$BATS_TEST_TMPDIR/repo"
-    for f in "$DIR"/bin/*.sh; do ln -sf "$f" "$BATS_TEST_TMPDIR/bin/$(basename "$f" .sh)"; done
-    PATH="$BATS_TEST_TMPDIR/bin:$PATH" tf "$@" 2>/dev/null
-}
-
-@test "tf: wraps terraform in the chosen root" {
-    command -v zz-args >/dev/null || skip "zz-args not on PATH"
-    run run_tf apply -auto-approve
-    [ "$output" = "terraform -chdir=. apply -auto-approve" ]
-    TF_ROOT=infra run run_tf -p other plan
-    [ "$output" = "terraform -chdir=other plan" ]
-    TF_ROOT=infra run run_tf plan
-    [ "$output" = "terraform -chdir=infra plan" ]
-}
-
-@test "tf tenant: init, plan, apply, output and set" {
-    command -v zz-args >/dev/null || skip "zz-args not on PATH"
-    run run_tf tenant init acme
-    [ "$output" = "terraform -chdir=. init -reconfigure -backend-config=backend.hcl -backend-config=tenants/acme/state.hcl" ]
-    run run_tf tenant plan acme
-    [ "$output" = "terraform -chdir=. plan -var-file=tenants/common.tfvars -var-file=tenants/acme/tenant.tfvars -out=tenants/acme/tenant.tfplan" ]
-    run run_tf tenant apply acme
-    [ "$output" = "terraform -chdir=. apply tenants/acme/tenant.tfplan" ]
-    run run_tf tenant output acme -json
-    [ "$output" = "terraform -chdir=. output -json" ]
-    run run_tf tenant apply
-    [ "$status" -ne 0 ]
-    run_tf tenant set beta
-    [ "$(cat .tenant)" = beta ]
-    run run_tf tenant apply
-    [ "$output" = "terraform -chdir=. apply tenants/beta/tenant.tfplan" ]
-    run_tf tenant set
-    [ ! -e .tenant ]
+@test "installs tf from a versioned tomgrv/scripts ref" {
+    grep -qE 'ZZ_ORIGIN_REF:-v[0-9]+' "$DIR/install-scripts.sh"
+    grep -q '^zz-use tf$' "$DIR/install-scripts.sh"
 }
 
 @test "release-plan reports terraform validate through tomgrv/actions setup-reviewdog" {
@@ -82,4 +53,9 @@ run_tf() {
     grep -q 'fromJSON(needs.release-tenants.outputs.tenants)' "$WF"
     grep -q 'backend-config=$t/state.hcl' "$WF"
     grep -q 'var-file=tenants/common.tfvars -var-file=$t/tenant.tfvars -out=$t/tenant.tfplan' "$WF"
+}
+
+@test "workflow reads the terraform root from package.json config.terraform.root like tf" {
+    grep -q "config.terraform.root" "$WF"
+    ! grep -q "config.terraform.path" "$WF"
 }

@@ -28,7 +28,7 @@ Rebuild the container and they are ready. The id is always
 | [GitHooks](./src/githooks/README.md)         | `githooks`     | Commit hooks: commitlint, prettier, lint-staged                           |
 | [GitVersion](./src/gitversion/README.md)     | `gitversion`   | Semantic versioning via GitVersion                                        |
 | [Act](./src/act/README.md)                   | `act`          | Run GitHub Actions locally via nektos/act                                 |
-| [Ansible](./src/ansible/README.md)           | `ansible`      | Ansible with age and sops for encrypted secrets                           |
+| [Ansible](./src/ansible/README.md)           | `ansible`      | Ansible + community.sops on the sops feature                              |
 | [Larasets](./src/larasets/README.md)         | `larasets`     | Laravel-specific development utilities                                    |
 | [Common Utils](./src/common-utils/README.md) | `common-utils` | Shared utilities (`jq`, `dos2unix`, ...) used by other features           |
 | [Gateway](./src/gateway/README.md)           | `gateway`      | SSL inspection certs for corporate networks; also installable on the host |
