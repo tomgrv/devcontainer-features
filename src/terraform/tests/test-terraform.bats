@@ -11,14 +11,11 @@ WF="$DIR/stubs/.github/workflows/release-terraform.yml"
     [[ "$output" == *"tomgrv/devcontainer-features/sops:11"* ]]
 }
 
-@test "terraform version is an option, sops is only a dependency" {
-    run jq -r '.options | keys | join(",")' "$DIR/devcontainer-feature.json"
-    [ "$output" = "terraformVersion" ]
-    run jq -r '.options.terraformVersion.default' "$DIR/devcontainer-feature.json"
-    [ "$output" = "latest" ]
-    grep -q 'TERRAFORMVERSION' "$DIR/install-terraform.sh"
-    [ ! -e "$DIR/install-sops.sh" ]
-    # the sops feature owns the sops version
+@test "relies on the published terraform and sops features, installing neither" {
+    run jq -r '.dependsOn | keys[]' "$DIR/devcontainer-feature.json"
+    [[ "$output" == *"devcontainers/features/terraform:1"* ]]
+    [ ! -e "$DIR/install-terraform.sh" ] && [ ! -e "$DIR/install-sops.sh" ]
+    # the versions are options of the sops feature
     run jq -r '.options.sopsVersion.default' "$DIR/../sops/devcontainer-feature.json"
     [ "$output" = "latest" ]
 }

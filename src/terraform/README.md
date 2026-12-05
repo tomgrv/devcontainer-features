@@ -18,11 +18,9 @@ Installs Terraform (via the official `devcontainers/features/terraform` feature)
 npx tomgrv/devcontainer-features -- add terraform
 ```
 
-## Options
+## Versions
 
-- `terraformVersion` (string, default `latest`): Terraform release to install, e.g. `1.9.8` (checksum verified). Installed by this feature, not by `devcontainers/features/terraform`.
-
-sops comes from the [`sops`](../sops/README.md) feature this one depends on and is not reinstalled here: to pin it, set that feature's `sopsVersion` option in your `devcontainer.json`.
+Terraform comes from the published [`devcontainers/features/terraform`](https://github.com/devcontainers/features/tree/main/src/terraform) feature and sops from the [`sops`](../sops/README.md) feature; this feature depends on both and installs neither. Pin them with their own options in your `devcontainer.json` (`version` on the terraform feature, `sopsVersion` on `sops`).
 
 ## Usage
 
