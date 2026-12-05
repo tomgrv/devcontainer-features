@@ -20,7 +20,7 @@ npx tomgrv/devcontainer-features -- add terraform
 
 ## Versions
 
-Terraform comes from the published [`devcontainers/features/terraform`](https://github.com/devcontainers/features/tree/main/src/terraform) feature and sops from the [`sops`](../sops/README.md) feature; this feature depends on both and installs neither. Pin them with their own options in your `devcontainer.json` (`version` on the terraform feature, `version` on `sops`).
+Terraform comes from the published [`devcontainers/features/terraform`](https://github.com/devcontainers/features/tree/main/src/terraform) feature and sops from the [`sops`](../sops/README.md) feature (itself on `devcontainers-extra`); this feature depends on both and installs neither. Pin them with their own options in your `devcontainer.json` (`version` on the terraform feature, `version` on the `devcontainers-extra` sops feature).
 
 ## Usage
 

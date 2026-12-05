@@ -15,9 +15,9 @@ WF="$DIR/stubs/.github/workflows/release-terraform.yml"
     run jq -r '.dependsOn | keys[]' "$DIR/devcontainer-feature.json"
     [[ "$output" == *"devcontainers/features/terraform:1"* ]]
     [ ! -e "$DIR/install-terraform.sh" ] && [ ! -e "$DIR/install-sops.sh" ]
-    # the versions are options of the sops feature
-    run jq -r '.options.version.default' "$DIR/../sops/devcontainer-feature.json"
-    [ "$output" = "latest" ]
+    # and sops itself comes from devcontainers-extra
+    run jq -r '.dependsOn | keys[]' "$DIR/../sops/devcontainer-feature.json"
+    [[ "$output" == *"devcontainers-extra/features/sops:1"* ]]
 }
 
 @test "workflow plans on develop and applies on main in an environment" {

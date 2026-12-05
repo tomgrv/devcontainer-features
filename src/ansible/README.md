@@ -28,6 +28,4 @@ npm install --save-dev @tomgrv/devcontainer-features-ansible
 
 ## Versions
 
-Pin Ansible with the `version` option of the `devcontainers-extra` ansible feature and sops with the `version` option of the [`sops`](../sops/README.md) feature, in your `devcontainer.json`. This feature no longer has a `sopsVersion` option.
-
-Debian/Ubuntu only (`age` comes from apt).
+Pin Ansible with the `version` option of the `devcontainers-extra` ansible feature and sops with the `version` option of the `devcontainers-extra` sops feature (see the [`sops`](../sops/README.md) feature), in your `devcontainer.json`. The former `sopsVersion` option is gone.

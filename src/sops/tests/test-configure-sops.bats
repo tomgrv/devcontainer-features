@@ -36,3 +36,9 @@ teardown() { rm -rf "$TEST_DIR"; }
     [ "$status" -eq 0 ]
     [ ! -f .env.sops ]
 }
+
+@test "relies on the devcontainers-extra sops, age and age-keygen features, installing nothing" {
+    run jq -r '.dependsOn | keys[]' "$BATS_TEST_DIRNAME/../devcontainer-feature.json"
+    for f in sops age age-keygen; do [[ "$output" == *"devcontainers-extra/features/$f:1"* ]]; done
+    [ ! -e "$BATS_TEST_DIRNAME/../install-sops.sh" ]
+}

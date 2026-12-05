@@ -1,6 +1,6 @@
 #!/usr/bin/env bats
-# Rebuilds the dependsOn chain in a throwaway container (the sops feature's own
-# installer, then Ansible through pipx as devcontainers-extra/features/ansible does),
+# Stands in for the dependsOn chain in a throwaway container (age + sops binaries as
+# the devcontainers-extra features install them, Ansible through pipx),
 # then runs install-ansible.sh and checks the toolchain it leaves behind.
 # Needs docker; ANSIBLE_TEST_IMAGE overrides the Debian/Ubuntu base image.
 
@@ -13,7 +13,9 @@ setup_file() {
     docker run -d --name "$CTR" -v "$SRC_DIR:/features:ro" \
         "${ANSIBLE_TEST_IMAGE:-debian:bookworm-slim}" sleep infinity >/dev/null
     docker exec "$CTR" sh -c '
-        sh /features/sops/install-sops.sh &&
+        apt-get update -y && apt-get install -y --no-install-recommends age curl ca-certificates &&
+        curl -sSfL -o /usr/local/bin/sops "https://github.com/getsops/sops/releases/download/v3.9.4/sops-v3.9.4.linux.$(dpkg --print-architecture)" &&
+        chmod +x /usr/local/bin/sops &&
         apt-get install -y --no-install-recommends pipx &&
         PIPX_HOME=/opt/pipx PIPX_BIN_DIR=/usr/local/bin pipx install --include-deps ansible &&
         sh /features/ansible/install-ansible.sh' >"$BATS_FILE_TMPDIR/install.log" 2>&1 &&
