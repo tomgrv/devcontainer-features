@@ -1,6 +1,6 @@
 {
   "name": "@tomgrv/devcontainer-features-ansible",
-  "version": "11.10.0",
+  "version": "11.12.0",
   "description": "Ansible with the community.sops collection, on the sops feature",
   "files": [
     "install.sh",

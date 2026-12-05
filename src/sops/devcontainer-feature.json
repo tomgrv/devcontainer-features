@@ -16,7 +16,7 @@
       "type": "string"
     }
   },
-  "version": "11.11.0",
+  "version": "11.12.0",
   "postCreateCommand": {
     "config": "feature-configure sops"
   }

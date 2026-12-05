@@ -1,5 +1,27 @@
 # Changelog
 
+## 11.12.0 (2026-12-05)
+
+*Commits from: v11.11.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v11.11.0' into develop ([e38ea88](https://github.com/tomgrv/devcontainer-features/commit/e38ea884e2aae5f0bdaa9421e7eea90711e93729))
+### 📦 devcontainer-features-sops changes
+
+#### Other changes
+
+- ♻️ Rely on published features (#273) ([300553e](https://github.com/tomgrv/devcontainer-features/commit/300553ede463f946b7eea1725ea00112be99f146))
+
+### 📦 devcontainer-features-terraform changes
+
+#### Other changes
+
+- ♻️ Install tf from tomgrv/scripts (#272) ([93f0a30](https://github.com/tomgrv/devcontainer-features/commit/93f0a30013bc18f39fd00c4fac80426be171afb4))
+- ♻️ Read config.terraform.root (#274) ([156d911](https://github.com/tomgrv/devcontainer-features/commit/156d911b7477e34a38a95e1374f3d7d991bf8364))
+
 ## 11.11.0 (2026-12-05)
 
 *Commits from: v11.10.0..HEAD*
@@ -2771,6 +2793,7 @@ _Commits from: v5.25.0..HEAD_
 
 - ✨ add githook ([ab4c1fc](https://github.com/tomgrv/devcontainer-features/commit/ab4c1fc5eb4f712ed2009baf9a3cadb11097c7b5))
 - add features ([4b26d9d](https://github.com/tomgrv/devcontainer-features/commit/4b26d9d876caffb15078a6baaabf76d1a2707e6f))
+
 
 
 
