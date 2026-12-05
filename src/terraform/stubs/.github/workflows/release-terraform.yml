@@ -3,7 +3,7 @@
 name: 'Release Terraform'
 
 # develop: plan. main: apply, gated by the "production" environment (add required
-# reviewers there). Secrets come from .env.sops, decrypted with the SOPS_AGE_KEY secret.
+# reviewers there). Secrets come from $TF_DIR/secrets.sops.env, decrypted with the SOPS_AGE_KEY secret.
 
 on:
   push:
@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  TF_DIR: .
+  TF_DIR: terraform
   TF_IN_AUTOMATION: 'true'
   SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
 
@@ -38,10 +38,10 @@ jobs:
         uses: nhedger/setup-sops@v2
 
       - name: Init
-        run: sops exec-env .env.sops 'terraform -chdir="$TF_DIR" init -input=false'
+        run: sops exec-env "$TF_DIR/secrets.sops.env" 'terraform -chdir="$TF_DIR" init -input=false'
 
       - name: Plan
-        run: sops exec-env .env.sops 'terraform -chdir="$TF_DIR" plan -input=false'
+        run: sops exec-env "$TF_DIR/secrets.sops.env" 'terraform -chdir="$TF_DIR" plan -input=false'
 
   release-apply:
     if: ${{ github.ref_name == 'main' }}
@@ -61,7 +61,7 @@ jobs:
         uses: nhedger/setup-sops@v2
 
       - name: Init
-        run: sops exec-env .env.sops 'terraform -chdir="$TF_DIR" init -input=false'
+        run: sops exec-env "$TF_DIR/secrets.sops.env" 'terraform -chdir="$TF_DIR" init -input=false'
 
       - name: Apply
-        run: sops exec-env .env.sops 'terraform -chdir="$TF_DIR" apply -input=false -auto-approve'
+        run: sops exec-env "$TF_DIR/secrets.sops.env" 'terraform -chdir="$TF_DIR" apply -input=false -auto-approve'

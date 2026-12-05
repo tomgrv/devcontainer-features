@@ -1,4 +1,7 @@
 {
+  "containerEnv": {
+    "EDITOR": "code --wait"
+  },
   "customizations": {
     "vscode": {
       "extensions": [

@@ -22,5 +22,46 @@ WF="$DIR/stubs/.github/workflows/release-terraform.yml"
 
 @test "workflow decrypts secrets with sops using SOPS_AGE_KEY" {
     grep -q 'secrets.SOPS_AGE_KEY' "$WF"
-    grep -q 'sops exec-env .env.sops' "$WF"
+    grep -q 'sops exec-env .*secrets.sops.env' "$WF"
+}
+
+@test "sets EDITOR for sops edit" {
+    run jq -r '.containerEnv.EDITOR' "$DIR/devcontainer-feature.json"
+    [ "$output" = "code --wait" ]
+}
+
+# tf.sh against stub sops/terraform that just print what they would run.
+tf() {
+    mkdir -p "$BATS_TEST_TMPDIR/bin" "$BATS_TEST_TMPDIR/repo/terraform"
+    printf '#!/bin/sh\nshift 2; sh -c "$1"\n' >"$BATS_TEST_TMPDIR/bin/sops"
+    printf '#!/bin/sh\necho "terraform $*"\n' >"$BATS_TEST_TMPDIR/bin/terraform"
+    chmod +x "$BATS_TEST_TMPDIR/bin/"*
+    cd "$BATS_TEST_TMPDIR/repo"
+    PATH="$BATS_TEST_TMPDIR/bin:$PATH" sh "$DIR/bin/tf.sh" "$@"
+}
+
+@test "tf: wraps terraform in the chosen root" {
+    run tf apply -auto-approve
+    [ "$output" = "terraform -chdir=terraform apply -auto-approve" ]
+    TF_ROOT=infra run tf -p other plan
+    [ "$output" = "terraform -chdir=other plan" ]
+    TF_ROOT=infra run tf plan
+    [ "$output" = "terraform -chdir=infra plan" ]
+}
+
+@test "tf tenant: init, plan, apply, output and set" {
+    run tf tenant init acme
+    [ "$output" = "terraform -chdir=terraform init -reconfigure -backend-config=backend.hcl -backend-config=tenants/acme/state.hcl" ]
+    run tf tenant plan acme
+    [ "$output" = "terraform -chdir=terraform plan -var-file=tenants/common.tfvars -var-file=tenants/acme/tenant.tfvars -out=tenants/acme/tenant.tfplan" ]
+    run tf tenant apply acme
+    [ "$output" = "terraform -chdir=terraform apply tenants/acme/tenant.tfplan" ]
+    run tf tenant output acme -json
+    [ "$output" = "terraform -chdir=terraform output -json" ]
+    run tf tenant apply
+    [ "$status" -ne 0 ]
+    tf tenant set beta
+    [ "$(cat terraform/.tenant)" = beta ]
+    run tf tenant apply
+    [ "$output" = "terraform -chdir=terraform apply tenants/beta/tenant.tfplan" ]
 }
