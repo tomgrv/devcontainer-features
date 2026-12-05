@@ -31,6 +31,7 @@ WF="$DIR/stubs/.github/workflows/release-terraform.yml"
 }
 
 # tf.sh against stub sops/terraform that just print what they would run.
+# Needs the zz-* suite (zz-args, zz-log) from tomgrv/scripts on PATH.
 tf() {
     mkdir -p "$BATS_TEST_TMPDIR/bin" "$BATS_TEST_TMPDIR/repo/terraform"
     printf '#!/bin/sh\nshift 2; sh -c "$1"\n' >"$BATS_TEST_TMPDIR/bin/sops"
@@ -41,6 +42,7 @@ tf() {
 }
 
 @test "tf: wraps terraform in the chosen root" {
+    command -v zz-args >/dev/null || skip "zz-args not on PATH"
     run tf apply -auto-approve
     [ "$output" = "terraform -chdir=terraform apply -auto-approve" ]
     TF_ROOT=infra run tf -p other plan
@@ -50,6 +52,7 @@ tf() {
 }
 
 @test "tf tenant: init, plan, apply, output and set" {
+    command -v zz-args >/dev/null || skip "zz-args not on PATH"
     run tf tenant init acme
     [ "$output" = "terraform -chdir=terraform init -reconfigure -backend-config=backend.hcl -backend-config=tenants/acme/state.hcl" ]
     run tf tenant plan acme

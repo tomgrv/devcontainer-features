@@ -5,14 +5,16 @@
 # <dir>: -p, else package.json .config.terraform.path, else $TF_ROOT, else "terraform".
 set -e
 
+eval $(
+    zz-args "Terraform under sops exec-env, with tenant helpers" $0 "$@" <<-help
+        p   path    root    Terraform directory (default: package.json .config.terraform.path, \$TF_ROOT, then 'terraform')
+        #   args    args    terraform arguments, or: tenant init|plan|apply|output [tenant] / tenant set <tenant>
+help
+)
+
 cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 
-if [ "$1" = "-p" ]; then
-    root=$2
-    shift 2
-else
-    root=$(jq -r '.config.terraform.path // empty' package.json 2>/dev/null || true)
-fi
+[ -n "$root" ] || root=$(jq -r '.config.terraform.path // empty' package.json 2>/dev/null || true)
 root=${root:-${TF_ROOT:-terraform}}
 
 quote() { printf "'%s'" "$(printf %s "$1" | sed "s/'/'\\\\''/g")"; }
@@ -32,7 +34,7 @@ sub=${2:-}
 [ $# -ge 2 ] && shift 2 || shift
 if [ "$sub" = "set" ]; then
     case "${1:-}" in
-    '' | *[!A-Za-z0-9._-]*) echo "tf: tenant set needs a plain tenant name" >&2 && exit 1 ;;
+    '' | *[!A-Za-z0-9._-]*) zz-log e "tenant set needs a plain tenant name" && exit 1 ;;
     esac
     printf '%s\n' "$1" >"$root/.tenant"
     exit
@@ -43,12 +45,12 @@ case "${1:-}" in
 '' | -*) t=$(cat "$root/.tenant" 2>/dev/null || true) ;;
 *) t=$1 && shift ;;
 esac
-[ -n "$t" ] || { echo "tf: no tenant given and none set (tf tenant set <name>)" >&2 && exit 1; }
+[ -n "$t" ] || { zz-log e "No tenant given and none set (tf tenant set <name>)" && exit 1; }
 
 case "$sub" in
 init) tf init -reconfigure -backend-config=backend.hcl "-backend-config=tenants/$t/state.hcl" "$@" ;;
 plan) tf plan -var-file=tenants/common.tfvars "-var-file=tenants/$t/tenant.tfvars" "-out=tenants/$t/tenant.tfplan" "$@" ;;
 apply) tf apply "tenants/$t/tenant.tfplan" "$@" ;;
 output) tf output "$@" ;;
-*) echo "usage: tf tenant init|plan|apply|output|set [tenant] [args]" >&2 && exit 1 ;;
+*) zz-log e "Usage: tf tenant init|plan|apply|output|set [tenant] [args]" && exit 1 ;;
 esac
