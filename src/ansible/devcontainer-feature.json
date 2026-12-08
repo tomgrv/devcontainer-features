@@ -1,0 +1,23 @@
+{
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "redhat.ansible"
+      ]
+    }
+  },
+  "description": "Ansible with the community.sops collection, on the sops feature",
+  "id": "ansible",
+  "dependsOn": {
+    "ghcr.io/devcontainers-extra/features/ansible:2": {},
+    "ghcr.io/tomgrv/devcontainer-features/common-utils:11": {},
+    "ghcr.io/tomgrv/devcontainer-features/sops:11": {}
+  },
+  "name": "Ansible feature",
+  "options": {},
+  "version": "11.12.0",
+  "postCreateCommand": {
+    "config": "feature-configure ansible",
+    "version": "ansible --version"
+  }
+}

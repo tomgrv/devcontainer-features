@@ -128,10 +128,14 @@ Consumer repos get these deployed workflows under `.github/workflows/`:
       It runs on every push and pull request except markdown-only changes, and
       a newer run on the same ref cancels the one still in progress.
 - `update-features.yml` — deployed with the repository's root `stubs/` by
-  `npx tomgrv/devcontainer-features -- init`, not by this feature. Weekly (and
+  `npx tomgrv/devcontainer-features -- init`, not by this feature. Nightly (and
   on demand) it runs `npm exec -- tomgrv/devcontainer-features update -a` and
   opens a pull request when the installed features changed. Runs are queued,
-  never overlapped.
+  never overlapped. Opening the pull request needs either the repository
+  setting "Allow GitHub Actions to create and approve pull requests" or an
+  `UPDATE_FEATURES_TOKEN` secret (which also lets it push `.github/workflows`
+  changes); when neither is there, the run fails with an error naming both
+  fixes and a link to the pushed `chore/update-features` branch.
 
 ## Install internals
 

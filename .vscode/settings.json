@@ -5,8 +5,6 @@
         "github/awesome-copilot",
         "github/copilot-plugins"
     ],
-    "doppler.autocomplete.enable": true,
-    "doppler.hover.enable": true,
     "triggerTaskOnSave": {
         "tasks": null
     },

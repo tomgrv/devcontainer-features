@@ -6,10 +6,37 @@ Session log for long-running agent work (harness: `.agents/skills/harness`). Rea
 
 - Standard startup: `SessionStart` hook (prints this state and the forge CI status; deps come from the devcontainer features)
 - Standard verification: CI on the forge (`Tests green` in `.github/workflows/test-workspaces.yaml` runs every workspace); locally `bats -r tests src`
-- Highest-priority actionable feature: `release-001` (`ci-001` is blocked on repo secrets)
+- Active feature: `gov-001` (governance structure, in review). Highest-priority actionable feature otherwise: `release-001` (`ci-001` is blocked on repo secrets)
 - Current blocker: `KLICKSPLIT_CLIENT_ID` / `KLICKSPLIT_APP_KEY` not set, so `configure-github` cannot make `Tests green` required on `develop`
 
 ## Session Log
+
+### Session 005
+
+- Date: 2026-12-07
+- Goal: deploy the master-prompt governance structure through `ai-coding` (`gov-001`)
+- Completed: generic `.governance/`, `docs/decisions/`, `governance.instructions.md` as `ai-coding` stubs (root symlinks); local `agent/` docs; decision record 0001
+- Verification run: see PR description
+- Known risk or unresolved issue: strategy, organisation, security, KPIs, authority and Chief of Staff are Missing; the shared governance repository is undecided
+- Next best step: the owner answers the clarification list, then mark reviewed documents in `.governance/agent-context.yaml`
+
+### Session 004
+
+- Date: 2026-12-04
+- Goal: every feature has an install test (act, gitversion, minikube, scripting had none and CI only warned)
+- Completed: `src/{act,gitversion,minikube,scripting}/tests/test-install-*.bats` (docker, common-utils then the feature on `mcr.microsoft.com/devcontainers/base:ubuntu`); `tests/feature-tests.bats` fails when a feature lacks a `test` script or `tests/*.bats`
+- Verification run: `FEATURE_TEST_IMAGE=<devcontainers/base:ubuntu + local proxy CA> bats src/{scripting,minikube,gitversion}/tests` -> 8/8 ok; `bats tests/feature-tests.bats` -> ok, and fails naming `act` when its test script is removed
+- Known risk or unresolved issue: act only verified in CI (sandbox blocks github.com/releases/latest). `feature-install` (tomgrv/scripts) logs a failed `install-*.sh` but exits 0, so a broken install still builds; tests catch it through their PATH checks
+- Next best step: make `feature-install` propagate `install-*.sh` failures in tomgrv/scripts
+
+### Session 003
+
+- Date: 2026-12-04
+- Goal: test the `ansible` feature (PR #257 merged without its install script ever running)
+- Completed: `src/ansible/tests/test-install-ansible.bats` (docker, end to end); `install-ansible.sh` now aborts when the sops `latest` lookup fails instead of 404ing on `.../download/latest/`
+- Verification run: `ANSIBLE_TEST_IMAGE=<ubuntu:24.04 + local proxy CA> bats src/ansible/tests/` -> 5/5 ok
+- Known risk or unresolved issue: the `latest` sops lookup and the default `debian:bookworm-slim` image were only exercised in CI (local sandbox blocks github.com/releases/latest and deb.debian.org)
+- Next best step: release `ansible` with the next `develop` -> `main` promotion
 
 ### Session 002
 

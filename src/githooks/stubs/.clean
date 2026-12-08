@@ -13,3 +13,5 @@ KEY package.json ["devDependencies","git-hook-postmerge"]
 KEY package.json ["devDependencies","git-hook-precommit"]
 KEY package.json ["devDependencies","git-hook-preparecommitmsg"]
 KEY package.json ["devDependencies","git-hook-prepush"]
+# Trivy steps reworked (table scan + non-fatal SARIF upload): drop the old steps so the merge writes the new ones.
+KEY .github/workflows/validate-pr-vulnerabilities.yml ["jobs","validate-pr-vulnerabilities","steps"]

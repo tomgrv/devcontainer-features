@@ -4,7 +4,7 @@ name: 'Update Features'
 
 on:
   schedule:
-    - cron: '0 3 * * *'
+    - cron: '0 3 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -61,6 +61,7 @@ jobs:
           fi
 
       - name: Create pull request
+        id: create-pr
         if: ${{ steps.changes.outputs.has-changes == 'true' }}
         uses: tomgrv/actions/create-pr@v5
         with:
@@ -75,3 +76,20 @@ jobs:
 
             Command run:
             - npm exec --yes -- tomgrv/devcontainer-features update -a
+
+      - name: Explain pull request failure
+        if: ${{ failure() && steps.create-pr.outcome == 'failure' }}
+        env:
+          HAS_TOKEN: ${{ secrets.UPDATE_FEATURES_TOKEN != '' }}
+        run: |
+          # The update branch is pushed before the PR is opened, so point at it.
+          repo="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          if [ "$HAS_TOKEN" = true ]; then
+            msg="UPDATE_FEATURES_TOKEN could not open the pull request. Check it is still valid and has the Contents, Pull requests and Workflows write permissions on this repository."
+          else
+            msg="GITHUB_TOKEN could not open the pull request. Enable Settings > Actions > General > Workflow permissions > 'Allow GitHub Actions to create and approve pull requests' ($repo/settings/actions), or set the UPDATE_FEATURES_TOKEN secret."
+          fi
+          msg="$msg The update is on branch chore/update-features: $repo/compare/chore/update-features?expand=1"
+          echo "::error title=Pull request not created::$msg"
+          echo "### Pull request not created" >> "$GITHUB_STEP_SUMMARY"
+          echo "$msg" >> "$GITHUB_STEP_SUMMARY"

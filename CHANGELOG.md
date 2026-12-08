@@ -1,5 +1,127 @@
 # Changelog
 
+## 11.13.0 (2026-12-05)
+
+*Commits from: v11.12.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v11.12.0' into develop ([51b1332](https://github.com/tomgrv/devcontainer-features/commit/51b1332ad0428aa110e8195ba534682effa27516))
+### 📦 devcontainer-features-githooks changes
+
+#### Other changes
+
+- 👷 skip PR checks on drafts and weekly feature sync (#275) ([09e8919](https://github.com/tomgrv/devcontainer-features/commit/09e8919c9d5c8209c9c4789e3b88a04c94b95c4b))
+
+## 11.12.0 (2026-12-05)
+
+*Commits from: v11.11.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v11.11.0' into develop ([e38ea88](https://github.com/tomgrv/devcontainer-features/commit/e38ea884e2aae5f0bdaa9421e7eea90711e93729))
+### 📦 devcontainer-features-sops changes
+
+#### Other changes
+
+- ♻️ Rely on published features (#273) ([300553e](https://github.com/tomgrv/devcontainer-features/commit/300553ede463f946b7eea1725ea00112be99f146))
+
+### 📦 devcontainer-features-terraform changes
+
+#### Other changes
+
+- ♻️ Install tf from tomgrv/scripts (#272) ([93f0a30](https://github.com/tomgrv/devcontainer-features/commit/93f0a30013bc18f39fd00c4fac80426be171afb4))
+- ♻️ Read config.terraform.root (#274) ([156d911](https://github.com/tomgrv/devcontainer-features/commit/156d911b7477e34a38a95e1374f3d7d991bf8364))
+
+## 11.11.0 (2026-12-05)
+
+*Commits from: v11.10.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v11.10.0' into develop ([ac77805](https://github.com/tomgrv/devcontainer-features/commit/ac7780587f564c397d22870d8459b881a6fc12bf))
+### 📦 devcontainer-features-githooks changes
+
+#### Other changes
+
+- 👷 🔧 hint to check npm stage and trust on npm publish failure (#268) ([e9aea20](https://github.com/tomgrv/devcontainer-features/commit/e9aea20f7e0170ccde14cd061a83354e17ca685d))
+
+### 📦 devcontainer-features-sops changes
+
+#### Features
+
+- ✨ sops feature replacing doppler, ponytail full by default (#267) ([2c311f4](https://github.com/tomgrv/devcontainer-features/commit/2c311f471f1765b110f71acbc3a372762c0d30a5))
+
+### 📦 devcontainer-features-terraform changes
+
+#### Features
+
+- ✨ Add terraform feature with sops and plan/apply workflow (#269) ([b1df98f](https://github.com/tomgrv/devcontainer-features/commit/b1df98f0e6f7d1cc033cebb2493bbb592fc6f5db))
+- ✨ Run release-terraform per detected tenant (#271) ([f320e57](https://github.com/tomgrv/devcontainer-features/commit/f320e57496cabdb308c45b0b75f3880ea807ec0a))
+
+## 11.10.0 (2026-12-04)
+
+*Commits from: v11.9.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v11.9.0' into develop ([58c564f](https://github.com/tomgrv/devcontainer-features/commit/58c564fcc380b100e3cf3f6b0eb58af0902ecb3b))
+### 📦 devcontainer-features-ai-coding changes
+
+#### Other changes
+
+- 📚️ drop config.functions from shell conventions (#242) ([89742a0](https://github.com/tomgrv/devcontainer-features/commit/89742a0591b5aff5626af0b5717a82570f4c6c6b))
+- 📚️ 📝 rewrite root README, add README conventions (#244) ([a340d96](https://github.com/tomgrv/devcontainer-features/commit/a340d9608ff34dc8492d03841a60b5931d67b572))
+
+### 📦 devcontainer-features-ansible changes
+
+#### Features
+
+- ✨ add ansible feature with age and sops (#257) ([610858e](https://github.com/tomgrv/devcontainer-features/commit/610858eaf116a419a558608390dc02736403088a))
+
+#### Other changes
+
+- 🚨 ✅ run install-ansible.sh end to end in docker (#259) ([a998932](https://github.com/tomgrv/devcontainer-features/commit/a99893236d36250db3489b1eef56a493c9b19b57))
+
+### 📦 devcontainer-features-common-utils changes
+
+#### Bug Fixes
+
+- 🐛 bump zod to 4.6.7, body-parser to 2.4.0 (#253) ([ef009d5](https://github.com/tomgrv/devcontainer-features/commit/ef009d5b6d69cd54a9e471a478b6558de721a9b4))
+- 🐛 explain update-features PR creation failure (#258) ([a5cbc43](https://github.com/tomgrv/devcontainer-features/commit/a5cbc431926021f67d0db428b66ac3a3702dd889))
+- 🐛 🔒️ bump cross-spawn to 7.1.2 (#260) ([748d63b](https://github.com/tomgrv/devcontainer-features/commit/748d63b9d9acfb54cf62f8a77c69f63a1b38e142))
+
+#### Other changes
+
+- 📚️ 📝 fix stale README facts and pins (#243) ([54a64ba](https://github.com/tomgrv/devcontainer-features/commit/54a64ba370e159aba15c012268ba413f146ee486))
+
+### 📦 devcontainer-features-githooks changes
+
+#### Bug Fixes
+
+- 🐛 make Trivy SARIF upload non-fatal and show findings in logs (#262) ([2ecb37b](https://github.com/tomgrv/devcontainer-features/commit/2ecb37bddc4c29473827d8f2a74221736e85c614))
+- 🐛 skip PR title check for Dependabot PRs (#263) ([edfc604](https://github.com/tomgrv/devcontainer-features/commit/edfc6048cc79c63eaad70bd930a35c560574ed4a))
+
+### 📦 devcontainer-features-larasets changes
+
+#### Features
+
+- ✨ add validate-pr-browser workflow (#266) ([ad3435d](https://github.com/tomgrv/devcontainer-features/commit/ad3435d7c436c5e88c85c75089012fe2ea817254))
+
+### 📦 devcontainer-features-scripting changes
+
+#### Other changes
+
+- 🚨 ✅ install-test act, gitversion, minikube, scripting (#264) ([8ac4723](https://github.com/tomgrv/devcontainer-features/commit/8ac472311549afba44950184b67e53682815ee38))
+
 ## 11.9.0 (2026-10-23)
 
 *Commits from: v11.8.0..HEAD*
@@ -2709,5 +2831,9 @@ _Commits from: v5.25.0..HEAD_
 
 
 
+
+
+
+
 ---
-*Generated on 2026-10-23 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
+*Generated on 2026-12-05 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
