@@ -4,12 +4,12 @@
 
 - Date: 2026-12-07
 - Status: Proposed
-- Kind: Recommendation (agent proposal; Thomas has asked for the deployment but has not approved this design)
-- Owner: Thomas (`tomgrv`)
+- Kind: Recommendation (agent proposal; the owner has asked for the deployment but has not approved this design)
+- Owner: the human owner
 
 ## Context
 
-Thomas asked to deploy the master-prompt structure (`.governance/`, `agent/`, `docs/`) "with ai-coding" across `devcontainer-features`, `devcontainer-template` and `devcontainer-terraform`. The prompt prefers a dedicated governance repository for multi-repo organisations; none exists.
+The owner asked to deploy the master-prompt structure (`.governance/`, `agent/`, `docs/`) "with ai-coding" across `devcontainer-features`, `devcontainer-template` and `devcontainer-terraform`. The prompt prefers a dedicated governance repository for multi-repo organisations; none exists.
 
 ## Options considered
 
@@ -19,7 +19,7 @@ Thomas asked to deploy the master-prompt structure (`.governance/`, `agent/`, `d
 
 ## Chosen option and rationale
 
-Working assumption: option 2. Policies come from the master prompt and are identical everywhere, so stubs keep them in sync. Strategy, organisation and security stay Missing placeholders. `.governance/agent-context.yaml` has `governance_source: null` until Thomas picks a shared repository.
+Working assumption: option 2. Policies come from the master prompt and are identical everywhere, so stubs keep them in sync. Strategy, organisation and security stay Missing placeholders. `.governance/agent-context.yaml` has `governance_source: null` until the owner picks a shared repository.
 
 ## Consequences and trade-offs
 

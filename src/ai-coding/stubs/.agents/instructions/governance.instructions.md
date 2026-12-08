@@ -7,11 +7,12 @@ description: 'Agent governance: discover context, classify its freshness, record
 
 ## Governance Rules
 
-Applies when `.governance/` exists. Master prompt: the project's agent instructions.
+Applies when `.governance/` exists. Master prompts: `.governance/prompts/functional-agent.md` (this agent) and `chief-of-staff.md` (coordinator).
 
 - Discover before acting: read `.governance/`, `agent/mandate.md`, `agent-context.yaml`, `docs/decisions/`, open issues and PRs.
 - Context is Current only if explicitly reviewed within 30 days (`.governance/context-policy.md`). Never invent strategy, KPIs, authority or ownership; mark them Missing and ask once, in one consolidated list.
 - Never update a review date because you read a file.
 - Significant decisions go in `docs/decisions/`. Keep recommendations, assumptions and approved decisions apart.
 - Report as: executive summary, progress with evidence, decisions, risks and blockers, next actions, context health, human intervention (or "No human intervention required.").
+- Published content (commits, PRs, docs) never names the owner or personal details; use role handles such as "the owner". A harness-mandated PR attribution line is the only exception.
 - The repo's own rules (`CLAUDE.md`, other instructions) win on conventions.

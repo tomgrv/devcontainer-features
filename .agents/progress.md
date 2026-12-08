@@ -18,7 +18,7 @@ Session log for long-running agent work (harness: `.agents/skills/harness`). Rea
 - Completed: generic `.governance/`, `docs/decisions/`, `governance.instructions.md` as `ai-coding` stubs (root symlinks); local `agent/` docs; decision record 0001
 - Verification run: see PR description
 - Known risk or unresolved issue: strategy, organisation, security, KPIs, authority and Chief of Staff are Missing; the shared governance repository is undecided
-- Next best step: Thomas answers the clarification list, then mark reviewed documents in `.governance/agent-context.yaml`
+- Next best step: the owner answers the clarification list, then mark reviewed documents in `.governance/agent-context.yaml`
 
 ### Session 004
 

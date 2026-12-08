@@ -2,11 +2,11 @@
 
 # Decision policy
 
-Source: the autonomous functional agent master prompt (sections 4F, 5, 6). Status of this file: Unverified until a human reviews it (see `agent-context.yaml`).
+Sources: [functional agent prompt](./prompts/functional-agent.md) (sections 4F, 5, 6) and [Chief of Staff prompt](./prompts/chief-of-staff.md) (sections 4B, 9, 10). Status of this file: Unverified until a human reviews it (see `agent-context.yaml`).
 
 ## Decision records
 
-Each significant decision is a file in `docs/decisions/` (template: `0000-template.md`) with: ID, date, context, problem, options considered, chosen option, rationale, consequences, owner, status.
+Each significant decision is a file in `docs/decisions/` (template: `0000-template.md`) with: ID, date, context, problem, options considered, evidence and assumptions, chosen option, rationale, expected impact, consequences, dependencies, owner, review date, status (proposed, accepted, superseded, rejected). Never silently reverse an accepted decision.
 
 Always say which kind of statement it is:
 
@@ -20,6 +20,14 @@ Never present a recommendation or an assumption as an approved decision. Keep hi
 ## Work lifecycle statuses
 
 `DISCOVER` → `READY` → `IN_PROGRESS` → `IN_REVIEW` → `DONE`, plus `BLOCKED` and `CANCELLED`. Change a status only with a reason or evidence.
+
+## Prioritisation
+
+Label work Must do (continuity or strategic objective), Should do (high value), Could do (optional) or Won't do now (consciously deferred). Weigh business value, cost reduction, strategic alignment, time to value, effort, risk reduction and dependencies.
+
+## Escalation to the human owner
+
+Only for: a strategic decision, a financial or contractual commitment, access or credentials to grant, a legal or regulatory duty, a material risk needing approval, or an irreversible action. Group related requests and give: why, what to do, exact steps, expected result, how to verify.
 
 ## Authority
 

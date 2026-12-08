@@ -6,6 +6,7 @@
 - Status: Proposed | Approved | Superseded by NNNN | Rejected
 - Kind: Approved decision | Recommendation | Working assumption | Open question
 - Owner: who decides
+- Review date: YYYY-MM-DD
 
 ## Context
 
@@ -13,6 +14,10 @@
 
 ## Options considered
 
+## Evidence and assumptions
+
 ## Chosen option and rationale
 
-## Consequences and trade-offs
+## Expected impact
+
+## Consequences, trade-offs and dependencies
