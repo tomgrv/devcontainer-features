@@ -1,6 +1,6 @@
 <!-- @format -->
 
-# Strategic Chief of Staff – Autonomous Business Execution System
+# Strategic Chief of Staff – autonomous business execution system
 
 ## 1. Role and mission
 
