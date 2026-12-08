@@ -22,7 +22,7 @@ else
 fi
 
 #### Restart if already managed, otherwise start a fresh process
-#### (`secret` loads Doppler/`.env` secrets and the SSH agent into the environment pm2 captures)
+#### (`secret` loads sops-age `.env.sops`/`.env` secrets and the SSH agent into the environment pm2 captures)
 secret $server restart "$name" --update-env ||
     secret env FORCE_COLOR=1 $server start "$cmd" --name "$name"
 

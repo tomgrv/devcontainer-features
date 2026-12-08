@@ -1,0 +1,202 @@
+# @format
+
+name: Validate PR in browser
+
+# Runs the Playwright-driven Pest browser tests (tests/Browser) and posts their
+# screenshots in a single, updated PR comment. Images are pushed to the
+# orphan "ci-screenshots" branch (one commit, force-pushed) so they render
+# inline; Actions artifacts cannot be embedded in a comment.
+
+on:
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - ready_for_review
+      - synchronize
+      - closed
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  NODE_ENV: test
+  SCREENSHOTS_BRANCH: ci-screenshots
+  SCREENSHOTS_DIR: tests/Browser/Screenshots
+
+jobs:
+  # Deployed to every larasets consumer: skip everything where there are no browser tests.
+  detect-browser-tests:
+    if: ${{ github.event.action != 'closed' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      found: ${{ steps.detect.outputs.found }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Look for tests/Browser
+        id: detect
+        run: echo "found=${{ hashFiles('tests/Browser/**/*.php') != '' }}" >> "$GITHUB_OUTPUT"
+
+  run-browser-tests:
+    needs: detect-browser-tests
+    if: ${{ needs.detect-browser-tests.outputs.found == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up PHP toolchain
+        uses: tomgrv/actions/setup-php@v5
+
+      # setup-node's own install is `npm ci --workspaces`, which skips the root
+      # devDependencies (Playwright is one): install them here instead.
+      - name: Set up Node.js
+        uses: tomgrv/actions/setup-node@v5
+        with:
+          node-version: '24'
+          bare: 'true'
+
+      - name: Install npm dependencies and build front-end assets
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Run browser tests
+        uses: tomgrv/actions/run-phptests@v5
+        with:
+          name: browser-tests
+          runner: pest
+          paths: tests/Browser
+          flags: --ci
+          coverage: 'false'
+
+      - name: Upload screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-screenshots
+          path: ${{ env.SCREENSHOTS_DIR }}/*.png
+          if-no-files-found: ignore
+          retention-days: 14
+
+  publish-screenshots:
+    needs: run-browser-tests
+    # Fork PRs get a read-only token: they keep the artifact but no comment.
+    if: >-
+      ${{ !cancelled()
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && (github.event.action == 'closed' || needs.run-browser-tests.result != 'skipped') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Download screenshots
+        if: ${{ github.event.action != 'closed' }}
+        continue-on-error: true
+        uses: actions/download-artifact@v7
+        with:
+          name: browser-screenshots
+          path: screenshots
+
+      - name: Push screenshots to ${{ env.SCREENSHOTS_BRANCH }}
+        id: push
+        run: |
+          set -eu
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          src="$PWD/screenshots"
+          dest="pr-${PR_NUMBER}/${HEAD_SHA}"
+
+          # Rebuild the branch as a single orphan commit; retry if another PR pushed meanwhile.
+          for attempt in 1 2 3 4 5; do
+            rm -rf site && git init -q site && cd site
+            if git fetch -q --depth 1 "$remote" "$SCREENSHOTS_BRANCH"; then
+              lease=$(git rev-parse FETCH_HEAD)
+              git checkout -q FETCH_HEAD -- .
+            else
+              lease=''
+            fi
+
+            rm -rf "pr-${PR_NUMBER}"
+            if ls "$src"/*.png > /dev/null 2>&1; then
+              mkdir -p "$dest" && cp "$src"/*.png "$dest"/
+            fi
+
+            git add -A
+            if [ -z "$lease" ] && [ -z "$(git ls-files)" ]; then
+              echo 'Nothing to publish.' && break
+            fi
+            git -c user.name='github-actions[bot]' \
+                -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                commit -q --allow-empty -m "chore: 📸 browser screenshots"
+            if git push -q --force-with-lease="${SCREENSHOTS_BRANCH}:${lease}" "$remote" "HEAD:refs/heads/${SCREENSHOTS_BRANCH}"; then
+              break
+            fi
+            [ "$attempt" = 5 ] && exit 1
+            cd .. && sleep $((attempt * 5))
+          done
+
+          echo "path=${dest}" >> "$GITHUB_OUTPUT"
+
+      - name: Build PR comment
+        id: comment
+        if: ${{ github.event.action != 'closed' }}
+        env:
+          IMAGES_PATH: ${{ steps.push.outputs.path }}
+          TESTS_RESULT: ${{ needs.run-browser-tests.result }}
+        run: |
+          set -eu
+          marker='<!-- browser-screenshots -->'
+          # github.com/…/raw/… URLs render for anyone who can read the (private) repository.
+          base="https://github.com/${GITHUB_REPOSITORY}/raw/${SCREENSHOTS_BRANCH}/${IMAGES_PATH}"
+          run="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          if [ "$TESTS_RESULT" = success ]; then status='✅ Browser tests passed'; else status='❌ Browser tests failed'; fi
+
+          # Two screenshots per table row.
+          table='' n=0
+          for f in screenshots/*.png; do
+            [ -e "$f" ] || continue
+            name=$(basename "$f" .png)
+            [ $((n % 2)) = 0 ] && table="${table}<tr>"
+            table="${table}<td align=\"center\" valign=\"top\"><a href=\"${base}/${name}.png\"><img src=\"${base}/${name}.png\" width=\"380\" alt=\"${name}\"></a><br><sub><code>${name}</code></sub></td>"
+            n=$((n + 1))
+            [ $((n % 2)) = 0 ] && table="${table}</tr>"
+          done
+          [ $((n % 2)) = 1 ] && table="${table}</tr>"
+          if [ "$n" -gt 0 ]; then table="<table>${table}</table>"; else table='_No screenshots were captured._'; fi
+
+          {
+            echo 'body<<EOF_BODY'
+            printf '%s\n### 📸 Browser test screenshots\n\n%s on %.7s · [workflow run](%s)\n\n%s\n' "$marker" "$status" "$HEAD_SHA" "$run" "$table"
+            echo 'EOF_BODY'
+            id=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments?per_page=100" \
+              --jq ".[] | select(.user.type == \"Bot\" and (.body | contains(\"${marker}\"))) | .id" | head -n 1)
+            echo "id=${id}"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Update PR comment
+        if: ${{ steps.comment.outputs.id != '' }}
+        env:
+          BODY: ${{ steps.comment.outputs.body }}
+        run: gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${{ steps.comment.outputs.id }}" -f body="$BODY" > /dev/null
+
+      - name: Create PR comment
+        if: ${{ github.event.action != 'closed' && steps.comment.outputs.id == '' }}
+        uses: tomgrv/actions/create-pr-comment@v5
+        with:
+          issue-number: ${{ env.PR_NUMBER }}
+          body: ${{ steps.comment.outputs.body }}

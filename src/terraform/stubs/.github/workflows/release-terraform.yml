@@ -1,0 +1,151 @@
+# @format
+
+name: 'Release Terraform'
+
+# develop: validate (reviewdog) and plan. main: apply, gated by the "production" environment (add required
+# reviewers there). Secrets come from $TF_ROOT/secrets.sops.env, decrypted with the SOPS_AGE_KEY secret.
+# Tenants: every $TF_ROOT/tenants/<name>/tenant.tfvars found gets its own plan/apply (same arguments as
+# the tf-tenant-* scripts); without any, Terraform runs once on $TF_ROOT.
+
+on:
+  push:
+    branches:
+      - develop
+      - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  TF_IN_AUTOMATION: 'true'
+  SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
+
+jobs:
+  release-tenants:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      root: ${{ steps.detect.outputs.root }}
+      tenants: ${{ steps.detect.outputs.tenants }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Detect tenants
+        id: detect
+        run: |
+          TF_ROOT=$(jq -r '.config.terraform.root // "."' package.json 2>/dev/null || echo .)
+          echo "root=$TF_ROOT" >> "$GITHUB_OUTPUT"
+          # [""] (one run, no tenant) when there are none.
+          tenants=$(for f in "$TF_ROOT"/tenants/*/tenant.tfvars; do [ -f "$f" ] && basename "$(dirname "$f")"; done | jq -R . | jq -sc 'if length > 0 then . else [""] end')
+          echo "tenants=$tenants" >> "$GITHUB_OUTPUT"
+
+  release-plan:
+    name: ${{ github.ref_name == 'develop' && format('Plan ({0})', matrix.tenant || 'default') || 'Plan' }}
+    needs: release-tenants
+    if: ${{ github.ref_name == 'develop' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        tenant: ${{ fromJSON(needs.release-tenants.outputs.tenants) }}
+    env:
+      TF_ROOT: ${{ needs.release-tenants.outputs.root }}
+      TENANT: ${{ matrix.tenant }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      checks: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+
+      - name: Setup reviewdog
+        uses: tomgrv/actions/setup-reviewdog@v5
+
+      - name: Setup sops
+        uses: nhedger/setup-sops@v2
+
+      - name: Resolve tenant arguments
+        run: |
+          if [ -n "$TENANT" ]; then
+            t="tenants/$TENANT"
+            echo "INIT_ARGS=-reconfigure -backend-config=backend.hcl -backend-config=$t/state.hcl" >> "$GITHUB_ENV"
+            echo "PLAN_ARGS=-var-file=tenants/common.tfvars -var-file=$t/tenant.tfvars -out=$t/tenant.tfplan" >> "$GITHUB_ENV"
+            echo "APPLY_ARGS=$t/tenant.tfplan" >> "$GITHUB_ENV"
+          else
+            echo "APPLY_ARGS=-auto-approve" >> "$GITHUB_ENV"
+          fi
+
+      - name: Init
+        run: sops exec-env "$TF_ROOT/secrets.sops.env" 'terraform -chdir="$TF_ROOT" init -input=false $INIT_ARGS'
+
+      - name: Validate
+        run: |
+          # Report each diagnostic with a file position as a reviewdog finding.
+          terraform -chdir="$TF_ROOT" validate -json |
+            jq -c --arg dir "$TF_ROOT" '.diagnostics[] | select(.range) | {
+              message: (.summary + ": " + (.detail // "")),
+              severity: (if .severity == "error" then "ERROR" else "WARNING" end),
+              location: {path: ($dir + "/" + .range.filename), range: {start: {line: .range.start.line, column: .range.start.column}}}
+            }' |
+            reviewdog -f=rdjsonl -name=terraform-validate -reporter="$REVIEWDOG_REPORTER" -fail-level=error
+
+      - name: Plan
+        run: sops exec-env "$TF_ROOT/secrets.sops.env" 'terraform -chdir="$TF_ROOT" plan -input=false $PLAN_ARGS'
+
+  release-apply:
+    name: ${{ github.ref_name == 'main' && format('Apply ({0})', matrix.tenant || 'default') || 'Apply' }}
+    needs: release-tenants
+    if: ${{ github.ref_name == 'main' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        tenant: ${{ fromJSON(needs.release-tenants.outputs.tenants) }}
+    env:
+      TF_ROOT: ${{ needs.release-tenants.outputs.root }}
+      TENANT: ${{ matrix.tenant }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Setup sops
+        uses: nhedger/setup-sops@v2
+
+      - name: Resolve tenant arguments
+        run: |
+          if [ -n "$TENANT" ]; then
+            t="tenants/$TENANT"
+            echo "INIT_ARGS=-reconfigure -backend-config=backend.hcl -backend-config=$t/state.hcl" >> "$GITHUB_ENV"
+            echo "PLAN_ARGS=-var-file=tenants/common.tfvars -var-file=$t/tenant.tfvars -out=$t/tenant.tfplan" >> "$GITHUB_ENV"
+            echo "APPLY_ARGS=$t/tenant.tfplan" >> "$GITHUB_ENV"
+          else
+            echo "APPLY_ARGS=-auto-approve" >> "$GITHUB_ENV"
+          fi
+
+      - name: Init
+        run: sops exec-env "$TF_ROOT/secrets.sops.env" 'terraform -chdir="$TF_ROOT" init -input=false $INIT_ARGS'
+
+      - name: Plan tenant
+        if: ${{ matrix.tenant != '' }}
+        run: sops exec-env "$TF_ROOT/secrets.sops.env" 'terraform -chdir="$TF_ROOT" plan -input=false $PLAN_ARGS'
+
+      - name: Apply
+        run: sops exec-env "$TF_ROOT/secrets.sops.env" 'terraform -chdir="$TF_ROOT" apply -input=false $APPLY_ARGS'
