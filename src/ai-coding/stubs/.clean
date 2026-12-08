@@ -1,3 +1,4 @@
+DEL .mcp.json
 DEL .github/workflows/claude.yml
 # yaml-merge keeps an existing scalar, so drop the old ungated `if` and let the merge write the new one.
 KEY .github/workflows/review-deepseek.yml ["jobs","deepseek-review","if"]
