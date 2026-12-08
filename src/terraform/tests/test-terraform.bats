@@ -28,6 +28,11 @@ WF="$DIR/stubs/.github/workflows/release-terraform.yml"
     grep -q 'environment: production' "$WF"
 }
 
+@test "skipped release matrix jobs use static names and active jobs keep tenant names" {
+    grep -q "name:.*github.ref_name == 'develop'.*matrix.tenant.*'Plan'" "$WF"
+    grep -q "name:.*github.ref_name == 'main'.*matrix.tenant.*'Apply'" "$WF"
+}
+
 @test "workflow decrypts secrets with sops using SOPS_AGE_KEY" {
     grep -q 'secrets.SOPS_AGE_KEY' "$WF"
     grep -q 'sops exec-env .*secrets.sops.env' "$WF"

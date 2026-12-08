@@ -44,6 +44,7 @@ jobs:
           echo "tenants=$tenants" >> "$GITHUB_OUTPUT"
 
   release-plan:
+    name: ${{ github.ref_name == 'develop' && format('Plan ({0})', matrix.tenant || 'default') || 'Plan' }}
     needs: release-tenants
     if: ${{ github.ref_name == 'develop' }}
     strategy:
@@ -102,6 +103,7 @@ jobs:
         run: sops exec-env "$TF_ROOT/secrets.sops.env" 'terraform -chdir="$TF_ROOT" plan -input=false $PLAN_ARGS'
 
   release-apply:
+    name: ${{ github.ref_name == 'main' && format('Apply ({0})', matrix.tenant || 'default') || 'Apply' }}
     needs: release-tenants
     if: ${{ github.ref_name == 'main' }}
     strategy:
