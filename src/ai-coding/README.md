@@ -45,6 +45,10 @@ npm install --save-dev @tomgrv/devcontainer-features-ai-coding
     - `.claude/hooks/harness-startup.sh` (`SessionStart`) — is the harness startup: prints the progress log head, next unfinished feature, repo rule files and recent commits, and shows the branch's CI status from the dev forge (GitHub `gh`, GitLab `glab`, Azure DevOps `az`; nothing repo-controlled is executed, dependencies come from the devcontainer features' own install).
     - `.claude/hooks/harness-stop.sh` (`Stop`) — blocks once when there is uncommitted work but `.agents/progress.md` was not updated; never loops.
     - `.claude/agents/harness-evaluator.md` — skeptical verifier subagent (fresh context) to run before marking a feature `passing`.
+- Agent governance (after the autonomous functional agent master prompt) — opt-in structure for repos worked on by agents:
+    - `.governance/` — `context-policy.md` (30-day freshness, classifications), `decision-policy.md`, `engineering-standards.md`, `agent-context.yaml` (review manifest, all unreviewed), `organisation.md` (from the Chief of Staff prompt, unverified), `strategy.md`/`security-policy.md` as **Missing** placeholders a human fills in, and `prompts/` holding the Chief of Staff and functional-agent master prompts.
+    - `docs/decisions/` — decision-record README and `0000-template.md`.
+    - `.agents/instructions/governance.instructions.md` — short always-on rules. Per-repo `agent/` documents (mandate, roadmap, architecture, dependencies, KPIs, procedures) are written locally, not shipped.
 - `CLAUDE.md` — orientation file for Claude Code.
 - `.agents/README.md` — documents the `.agents/` layout.
 
