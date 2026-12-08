@@ -1,0 +1,1 @@
+../src/ai-coding/stubs/.governance/context-policy.md
