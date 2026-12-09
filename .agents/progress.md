@@ -6,10 +6,19 @@ Session log for long-running agent work (harness: `.agents/skills/harness`). Rea
 
 - Standard startup: `SessionStart` hook (prints this state and the forge CI status; deps come from the devcontainer features)
 - Standard verification: CI on the forge (`Tests green` in `.github/workflows/test-workspaces.yaml` runs every workspace); locally `bats -r tests src`
-- Highest-priority actionable feature: `release-001` (`ci-001` is blocked on repo secrets)
+- Active feature: `gov-001` (governance structure, in review). Highest-priority actionable feature otherwise: `release-001` (`ci-001` is blocked on repo secrets)
 - Current blocker: `KLICKSPLIT_CLIENT_ID` / `KLICKSPLIT_APP_KEY` not set, so `configure-github` cannot make `Tests green` required on `develop`
 
 ## Session Log
+
+### Session 005
+
+- Date: 2026-12-07
+- Goal: deploy the master-prompt governance structure through `ai-coding` (`gov-001`)
+- Completed: generic `.governance/`, `docs/decisions/`, `governance.instructions.md` as `ai-coding` stubs (root symlinks); local `agent/` docs; decision record 0001
+- Verification run: see PR description
+- Known risk or unresolved issue: strategy, organisation, security, KPIs, authority and Chief of Staff are Missing; the shared governance repository is undecided
+- Next best step: the owner answers the clarification list, then mark reviewed documents in `.governance/agent-context.yaml`
 
 ### Session 004
 

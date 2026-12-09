@@ -18,7 +18,7 @@ generic core is kept in each repo's `UPGRADING.md`; only section 0 differs.
   `src/common-utils/install.sh`, `.husky/install.sh` and its stub, the
   `install-*.sh` scripts, and the generated `.husky/<hook>` shims) defaults
   `ZZ_ORIGIN_REF` to the `tomgrv/scripts` major this release was built against
-  (today `v2`) and downloads `setup.sh` from that same ref, never `main`.
+  (today `v6`) and downloads `setup.sh` from that same ref, never `main`.
   Unpinned, a rename on `main` breaks installs of every past release (v8 failed
   with `zz_use: not found`, v9 with `resolve-context` not found). Bump the pin
   in all of these together with `scripts-ref`, in the release that adopts the

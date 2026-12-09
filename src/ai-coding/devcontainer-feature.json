@@ -2,7 +2,9 @@
   "customizations": {
     "vscode": {
       "extensions": [
-        "Anthropic.claude-code"
+        "Anthropic.claude-code",
+        "Finch13.ponytail-dietrichgebert-sync",
+        "google.google-antigravity"
       ],
       "settings": {}
     }
@@ -13,7 +15,7 @@
     "ghcr.io/tomgrv/devcontainer-features/common-utils:11": {}
   },
   "name": "AI Coding",
-  "version": "11.11.0",
+  "version": "11.14.0",
   "postCreateCommand": {
     "config": "feature-configure ai-coding"
   }
