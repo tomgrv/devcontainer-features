@@ -92,6 +92,18 @@ conflicts on JSON/YAML files by recursively merging objects and
 deduping/unioning arrays (via [`json-merge`/`yaml-merge`](https://github.com/tomgrv/scripts))
 instead of falling back to a line-based 3-way merge.
 
+## Diff Drivers
+
+`.gitattributes` also sets `diff=` drivers: built-in hunk-header drivers for
+common languages (`markdown`, `php`, `python`, `ruby`, `golang`, `rust`, `bash`,
+`css`, `html`), lockfiles as `-diff` (collapsed in `git diff`), and
+`.env.sops diff=sops`. `configure-diffdrivers.sh` registers the latter so
+`git diff` shows decrypted values (needs `sops` and your age key):
+
+```
+git config diff.sops.textconv 'sops decrypt --input-type dotenv --output-type dotenv'
+```
+
 ## Release Flow (CI)
 
 Consumer repos get one deployed workflow under `.github/workflows/`:
