@@ -1,9 +1,5 @@
 {
-    "agents": [
-        "universal",
-        "claude-code",
-        "github-copilot"
-    ],
+    "agents": ["universal", "claude-code", "github-copilot"],
     "skills": [
         {
             "package": "JuliusBrussee/caveman",
@@ -16,6 +12,11 @@
         {
             "package": "tomgrv/devcontainer-features/.agents/skills/harness",
             "global": false
+        },
+        {
+            "package": "https://github.com/strands-agents/agent-sop/tree/skills-dist",
+            "global": false,
+            "skills": ["codebase-summary", "code-task-generator"]
         }
     ]
 }
