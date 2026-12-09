@@ -18,5 +18,13 @@
     "version": "11.11.0",
     "postCreateCommand": {
         "config": "feature-configure ai-coding"
+    },
+    "options": {
+        "repoType": {
+            "type": "string",
+            "enum": ["functional", "harness"],
+            "default": "functional",
+            "description": "Repository role: 'functional' (delivers within a mandate, reports to the hub) or 'harness' (governance hub / Chief of Staff). Selects the deployed agent structure."
+        }
     }
 }

@@ -14,6 +14,23 @@ Other features can opt into skills too: `dependsOn` this feature, ship a `stubs/
 }
 ```
 
+## Repository type: `repoType`
+
+| Option     | Values                    | Default      |
+| ---------- | ------------------------- | ------------ |
+| `repoType` | `functional` \| `harness` | `functional` |
+
+```json
+"ghcr.io/tomgrv/devcontainer-features/ai-coding:11": { "repoType": "harness" }
+```
+
+- **`functional`** — a repo that delivers within a mandate. Seeds `agent/` (mandate, roadmap, architecture, dependencies, kpis, operating-procedures, learnings), the `functional-agent` Claude subagent and `repo-type.instructions.md`. Governance comes from the hub named in `.governance/agent-context.yaml` (`governance_source.repository`).
+- **`harness`** — the governance hub, home of the Strategic Chief of Staff. Seeds `agent/mandate.md` + `learnings.md`, `.governance/registry.yaml` (who owns which repo), `.governance/priorities.md`, the `chief-of-staff` subagent and `repo-type.instructions.md`.
+
+Shared by both: the policies in `.governance/`, `.governance/improvement-policy.md`, and the `Cross-agent request` / `Learning` issue templates. How they coordinate: functional repos ask each other (and the hub) through `cross-agent` issues, escalate conflicts to the Chief of Staff, and promote shared lessons as `learning` issues; the hub triages them and accepts changes into the shared stubs by pull request. How the structure improves itself: capture in `agent/learnings.md`, change by `self-improvement` PR, scope/authority/security changes need the owner ([policy](stubs/.governance/improvement-policy.md)).
+
+Mechanics: `install-repotype.sh` persists the option (devcontainer env `REPOTYPE`, or `REPOTYPE=harness npx tomgrv/devcontainer-features -- add ai-coding`) and `configure-repotype.sh` seeds `config/types/{common,<type>}/` into the repo, copy-if-absent so edits are never overwritten, and sets `repo_type` in the manifest. It never sets a review date. Switching type later removes nothing: delete the old type's seeded files by hand.
+
 ## Quick Install — console
 
 ```sh
