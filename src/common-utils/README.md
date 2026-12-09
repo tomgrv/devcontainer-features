@@ -148,6 +148,10 @@ Consumer repos get these deployed workflows under `.github/workflows/`:
     3. First writable directory found in `$PATH` (excluding `node_modules/.bin`)
     4. `<feature-target>/bin`
 
+## Seeds
+
+`bin/feature-seed.sh` (on `PATH` as `feature-seed`) is the generic counterpart of `stubs/` for starter files: `feature-seed <feature> [-l layer,...]` copies `config/seeds/<layer>/` of an installed feature into the current directory, **copy-if-absent** (never merged or overwritten, so the repo owns the file afterwards). Layers let a feature pick a variant, e.g. from an option. Call it from a `configure-*.sh` (see `ai-coding`'s `repoType`).
+
 ## Additional utilities
 
 Installed from [`tomgrv/scripts`](https://github.com/tomgrv/scripts); each has its own README with usage and options.

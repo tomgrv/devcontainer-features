@@ -1,9 +1,8 @@
 #!/bin/sh
 
-### Deploy the repo-type specific structure and agents (config/types/common +
-### config/types/<type>) into the repository, and record the type in the
-### context manifest. Seeds are copy-if-absent: once deployed, the repo owns
-### them (humans and agents edit them), so a re-run never overwrites.
+### Deploy the repo-type specific structure and agents (config/seeds/common +
+### config/seeds/<type>, via common-utils' feature-seed: copy-if-absent, so the
+### repo owns them afterwards) and record the type in the context manifest.
 ### Type: $REPOTYPE, else the value install-repotype.sh persisted, else functional.
 repo_root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
 cd "$repo_root" || exit 0
@@ -20,14 +19,7 @@ harness | functional) ;;
 esac
 
 zz-log i "Deploying {Purple $type} repository structure..."
-for layer in common "$type"; do
-    dir="$source/config/types/$layer"
-    [ -d "$dir" ] || continue
-    (cd "$dir" && find . -type f | sed 's|^\./||') | while read -r file; do
-        [ -e "$file" ] && continue
-        mkdir -p "$(dirname "$file")" && cp -p "$dir/$file" "$file" && zz-log - "Seeded {U $file}"
-    done
-done
+feature-seed -s "$source" -l "common,$type" ai-coding || exit 1
 
 ### Record the type and the type's documents in the manifest (never touches review fields).
 manifest=.governance/agent-context.yaml
