@@ -56,6 +56,7 @@ The feature also includes the following VS Code customizations:
     - `gruntfuggly.todo-tree`
     - `foxundermoon.shell-format`
     - `richie5um2.vscode-sort-json`
+    - `signageos.signageos-vscode-sops` (edit sops-encrypted files in place; the `sops` feature generates the `.sops.yaml` it reads)
 
 - Settings:
     - `editor.formatOnSave`: `true`
@@ -64,6 +65,7 @@ The feature also includes the following VS Code customizations:
     - `editor.indentSize`: `"tabSize"`
     - `editor.detectIndentation`: `true`
     - `editor.tabSize`: `4`
+    - `files.associations`: `.env.sops` as `dotenv`
 
 ## Functional Coverage
 

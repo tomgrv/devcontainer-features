@@ -13,7 +13,8 @@
         "Tyriar.sort-lines",
         "luggage66.AWK",
         "AngelLuisAlmaraz.project-colorize",
-        "esbenp.prettier-vscode"
+        "esbenp.prettier-vscode",
+        "signageos.signageos-vscode-sops"
       ],
       "settings": {
         "editor.formatOnSave": true,
@@ -30,7 +31,10 @@
         ],
         "editor.indentSize": "tabSize",
         "editor.detectIndentation": true,
-        "editor.tabSize": 4
+        "editor.tabSize": 4,
+        "files.associations": {
+          ".env.sops": "dotenv"
+        }
       }
     }
   },
