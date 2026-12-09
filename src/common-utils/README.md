@@ -150,7 +150,7 @@ Consumer repos get these deployed workflows under `.github/workflows/`:
 
 ## Seeds
 
-`bin/feature-seed.sh` (on `PATH` as `feature-seed`) is the generic counterpart of `stubs/` for starter files: `feature-seed <feature> [-l layer,...]` copies `config/seeds/<layer>/` of an installed feature into the current directory, **copy-if-absent** (never merged or overwritten, so the repo owns the file afterwards). Layers let a feature pick a variant, e.g. from an option. Call it from a `configure-*.sh` (see `ai-coding`'s `repoType`).
+`bin/feature-seed.sh` (on `PATH` as `feature-seed`) is the generic counterpart of `stubs/` for starter files: `feature-seed <feature> [-l layer,...]` copies `seeds/<layer>/` of an installed feature into the current directory, **copy-if-absent** (never merged or overwritten, so the repo owns the file afterwards). Layers let a feature pick a variant, e.g. from an option. Call it from a `configure-*.sh`, and `feature-seed -i -s "$source" -t "$target" <feature>` from an `install-*.sh` (until `feature-install` copies `seeds/` itself) (see `ai-coding`'s `repoType`).
 
 ## Additional utilities
 

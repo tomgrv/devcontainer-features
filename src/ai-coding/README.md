@@ -29,7 +29,7 @@ Other features can opt into skills too: `dependsOn` this feature, ship a `stubs/
 
 Shared by both: the policies in `.governance/`, `.governance/improvement-policy.md`, and the `Cross-agent request` / `Learning` issue templates. How they coordinate: functional repos ask each other (and the hub) through `cross-agent` issues, escalate conflicts to the Chief of Staff, and promote shared lessons as `learning` issues; the hub triages them and accepts changes into the shared stubs by pull request. How the structure improves itself: capture in `agent/learnings.md`, change by `self-improvement` PR, scope/authority/security changes need the owner ([policy](stubs/.governance/improvement-policy.md)).
 
-Mechanics: `install-repotype.sh` persists the option (devcontainer env `REPOTYPE`, or `REPOTYPE=harness npx tomgrv/devcontainer-features -- add ai-coding`) and `configure-repotype.sh` seeds `config/seeds/{common,<type>}/` into the repo with common-utils' `feature-seed` (copy-if-absent, so edits are never overwritten), and sets `repo_type` in the manifest. It never sets a review date. Switching type later removes nothing: delete the old type's seeded files by hand.
+Mechanics: `install-repotype.sh` persists the option (devcontainer env `REPOTYPE`, or `REPOTYPE=harness npx tomgrv/devcontainer-features -- add ai-coding`) and `configure-repotype.sh` seeds `seeds/{common,<type>}/` into the repo with common-utils' `feature-seed` (copy-if-absent, so edits are never overwritten), and sets `repo_type` in the manifest. It never sets a review date. Switching type later removes nothing: delete the old type's seeded files by hand.
 
 ## Quick Install — console
 

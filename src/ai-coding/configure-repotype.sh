@@ -1,7 +1,7 @@
 #!/bin/sh
 
-### Deploy the repo-type specific structure and agents (config/seeds/common +
-### config/seeds/<type>, via common-utils' feature-seed: copy-if-absent, so the
+### Deploy the repo-type specific structure and agents (seeds/common +
+### seeds/<type>, via common-utils' feature-seed: copy-if-absent, so the
 ### repo owns them afterwards) and record the type in the context manifest.
 ### Type: $REPOTYPE, else the value install-repotype.sh persisted, else functional.
 repo_root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0

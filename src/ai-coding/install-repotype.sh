@@ -7,6 +7,9 @@ eval $(
     zz-context "$@"
 )
 
+### feature-install does not copy seeds/ yet: bridge it here.
+feature-seed -i -s "$source" -t "$target" ai-coding
+
 type=${REPOTYPE:-functional}
 case "$type" in
 harness | functional) ;;

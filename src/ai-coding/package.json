@@ -7,6 +7,7 @@
     "config/**/*",
     "install.sh",
     "install-*.sh",
+    "seeds/**/*",
     "stubs/**/*"
   ],
   "repository": {

@@ -15,7 +15,7 @@ Session log for long-running agent work (harness: `.agents/skills/harness`). Rea
 
 - Date: 2026-12-09
 - Goal: `ai-coding` repoType option (`gov-002`)
-- Completed: option `repoType` (harness|functional), `install-repotype.sh` / `configure-repotype.sh`, seeds under `config/types/`, `improvement-policy.md`, cross-agent and learning issue templates, startup hook prints the type, bats `test-repo-type.bats`
+- Completed: option `repoType` (harness|functional), `install-repotype.sh` / `configure-repotype.sh`, seeds under `seeds/` (generic `feature-seed` in common-utils), `improvement-policy.md`, cross-agent and learning issue templates, startup hook prints the type, bats `test-repo-type.bats`
 - Verification run: `bats src/ai-coding/tests` with mikefarah yq: all pass locally
 - Known risk or unresolved issue: end-to-end `feature-configure` with the real zz-* suite only exercised in CI; improvement-policy authority table is a recommendation until the owner approves
 - Next best step: owner picks the hub repository and states ownership so the registry and mandates can be filled
