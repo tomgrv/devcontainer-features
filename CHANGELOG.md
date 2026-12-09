@@ -1,5 +1,52 @@
 # Changelog
 
+## 11.14.0 (2026-12-09)
+
+*Commits from: v11.13.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v11.13.0' into develop ([d6f8c47](https://github.com/tomgrv/devcontainer-features/commit/d6f8c47b67e76542f70ba322f2f00d21b7083ec5))
+- ♻️ migrate MCP configuration ([9b82794](https://github.com/tomgrv/devcontainer-features/commit/9b82794edb12ed0d31b9fa148eb12a0f89363fe6))
+### 📦 devcontainer-features-ai-coding changes
+
+#### Features
+
+- ✨ ship agent governance structure (#278) ([c14d21b](https://github.com/tomgrv/devcontainer-features/commit/c14d21b180375a1ff57a18117dc56866e6e55217))
+
+### 📦 devcontainer-features-common-utils changes
+
+#### Features
+
+- ✨ Add vscode-sops extension (#281) ([d771f30](https://github.com/tomgrv/devcontainer-features/commit/d771f30b8d9ca5d9ad2c469e3ada33efc2241634))
+
+### 📦 devcontainer-features-githooks changes
+
+#### Features
+
+- ✨ ⚙️ Configure squash-only merge and disable issues (#247) ([db1b3bc](https://github.com/tomgrv/devcontainer-features/commit/db1b3bc35e1135c2881bb5d84bb7b294c75e0678))
+
+### 📦 devcontainer-features-gitutils changes
+
+#### Features
+
+- ✨ Add git diff attributes and sops diff driver (#282) ([3f06045](https://github.com/tomgrv/devcontainer-features/commit/3f0604577b320efb6cbadbe35a8266c8ada2c99f))
+
+### 📦 devcontainer-features-terraform changes
+
+#### Bug Fixes
+
+- 🐛 Static names for skipped release jobs (#277) ([7302b70](https://github.com/tomgrv/devcontainer-features/commit/7302b70007214976f8c84fec7da3127b2ccb532e))
+- 🐛 honour legacy config.terraform.path in release workflow (#279) ([a7059b2](https://github.com/tomgrv/devcontainer-features/commit/a7059b2a186d0cfaf55d7aedb28af57dc267ebd5))
+
+### 📦 scripts-pin changes
+
+#### Bug Fixes
+
+- pin installers to tomgrv/scripts v6, fix scripting setup.sh (#276) ([bebac4e](https://github.com/tomgrv/devcontainer-features/commit/bebac4e275df6a664bc63351ee8d22cc365c8edd))
+
 ## 11.13.0 (2026-12-05)
 
 *Commits from: v11.12.0..HEAD*
@@ -2835,5 +2882,6 @@ _Commits from: v5.25.0..HEAD_
 
 
 
+
 ---
-*Generated on 2026-12-05 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
+*Generated on 2026-12-09 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
