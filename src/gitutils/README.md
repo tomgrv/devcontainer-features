@@ -94,14 +94,13 @@ instead of falling back to a line-based 3-way merge.
 
 ## Diff Drivers
 
-`.gitattributes` also sets `diff=` drivers: built-in hunk-header drivers for
-common languages (`markdown`, `php`, `python`, `ruby`, `golang`, `rust`, `bash`,
-`css`, `html`), lockfiles as `-diff` (collapsed in `git diff`), and
-`.env.sops diff=sops`. `configure-diffdrivers.sh` registers the latter so
-`git diff` shows decrypted values (needs `sops` and your age key):
+`.gitattributes` marks `.env.sops` with `diff=sopsdiffer`, and
+`configure-diffdrivers.sh` registers the driver, as described in the
+[sops docs](https://getsops.io/docs/usage/common-operations/), so `git diff`
+shows decrypted values (needs `sops` and your age key):
 
 ```
-git config diff.sops.textconv 'sops decrypt --input-type dotenv --output-type dotenv'
+git config diff.sopsdiffer.textconv 'sops decrypt --input-type dotenv --output-type dotenv'
 ```
 
 ## Release Flow (CI)

@@ -18,12 +18,12 @@ teardown() {
     rm -rf "$TEST_DIR"
 }
 
-@test "configure-diffdrivers.sh: registers diff.sops.textconv" {
+@test "configure-diffdrivers.sh: registers diff.sopsdiffer.textconv" {
     run env PATH="$TEST_DIR/bin:$PATH" sh "$FEATURE_DIR/configure-diffdrivers.sh"
     [ "$status" -eq 0 ]
-    [[ "$(git config diff.sops.textconv)" == "sops decrypt"* ]]
+    [[ "$(git config diff.sopsdiffer.textconv)" == "sops decrypt"* ]]
 }
 
-@test "stubs gitattributes: .env.sops uses the sops diff driver" {
-    grep -qx '.env.sops diff=sops' "$FEATURE_DIR/stubs/..gitattributes"
+@test "stubs gitattributes: .env.sops uses the sopsdiffer diff driver" {
+    grep -qx '.env.sops diff=sopsdiffer' "$FEATURE_DIR/stubs/..gitattributes"
 }
