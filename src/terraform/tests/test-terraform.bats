@@ -62,5 +62,9 @@ WF="$DIR/stubs/.github/workflows/release-terraform.yml"
 
 @test "workflow reads the terraform root from package.json config.terraform.root like tf" {
     grep -q "config.terraform.root" "$WF"
-    ! grep -q "config.terraform.path" "$WF"
+}
+
+@test "workflow still reads the legacy config.terraform.path like tf, with a warning" {
+    grep -q "config.terraform.path" "$WF"
+    grep -q "::warning::" "$WF"
 }
