@@ -37,7 +37,11 @@ jobs:
       - name: Detect tenants
         id: detect
         run: |
-          TF_ROOT=$(jq -r '.config.terraform.root // "."' package.json 2>/dev/null || echo .)
+          # Same keys as tf (tomgrv/scripts zz-key): .path is the legacy name of .root.
+          # shortcut: inline jq, no deprecation warning from zz-key; switch to zz-key once scripts v6.3 is released.
+          TF_ROOT=$(jq -r '.config.terraform.root // .config.terraform.path // "."' package.json 2>/dev/null || echo .)
+          jq -e '.config.terraform.root == null and .config.terraform.path != null' package.json >/dev/null 2>&1 \
+            && echo "::warning::package.json config.terraform.path is deprecated, use config.terraform.root"
           echo "root=$TF_ROOT" >> "$GITHUB_OUTPUT"
           # [""] (one run, no tenant) when there are none.
           tenants=$(for f in "$TF_ROOT"/tenants/*/tenant.tfvars; do [ -f "$f" ] && basename "$(dirname "$f")"; done | jq -R . | jq -sc 'if length > 0 then . else [""] end')
