@@ -18,7 +18,7 @@
       "type": "string"
     }
   },
-  "version": "11.10.0",
+  "version": "11.14.0",
   "postCreateCommand": {
     "config": "feature-configure gitversion"
   }
