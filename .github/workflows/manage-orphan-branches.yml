@@ -22,6 +22,7 @@ concurrency:
 
 jobs:
   prefix-orphan-branches:
+    name: Prefix orphan branches
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

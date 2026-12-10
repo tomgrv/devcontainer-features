@@ -28,6 +28,7 @@ concurrency:
 
 jobs:
   publish-devcontainer:
+    name: Publish features
     if: ${{ (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -49,6 +50,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   detect-npm-packages:
+    name: Detect npm packages
     if: ${{ (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -69,6 +71,7 @@ jobs:
           filter: '.private == false and (.path | test("(^|/)src/")) and (.registry.npmjs.published | not)'
 
   publish-npm-packages:
+    name: Publish npm packages
     needs: detect-npm-packages
     if: ${{ needs.detect-npm-packages.outputs.matrix != '[]' }}
     runs-on: ubuntu-latest

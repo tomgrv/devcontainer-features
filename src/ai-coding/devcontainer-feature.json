@@ -1,12 +1,31 @@
 {
-  "customizations": {
-    "vscode": {
-      "extensions": [
-        "Anthropic.claude-code",
-        "Finch13.ponytail-dietrichgebert-sync",
-        "google.google-antigravity"
-      ],
-      "settings": {}
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "Anthropic.claude-code",
+                "Finch13.ponytail-dietrichgebert-sync",
+                "google.google-antigravity"
+            ],
+            "settings": {}
+        }
+    },
+    "description": "Agent-agnostic AI coding skills (.github/skills) plus the Claude Code GitHub Action for @claude mentions.",
+    "id": "ai-coding",
+    "dependsOn": {
+        "ghcr.io/tomgrv/devcontainer-features/common-utils:11": {}
+    },
+    "name": "AI Coding",
+    "version": "11.11.0",
+    "postCreateCommand": {
+        "config": "feature-configure ai-coding"
+    },
+    "options": {
+        "repoType": {
+            "type": "string",
+            "enum": ["functional", "harness"],
+            "default": "functional",
+            "description": "Repository role: 'functional' (delivers within a mandate, reports to the hub) or 'harness' (governance hub / Chief of Staff). Selects the deployed agent structure."
+        }
     }
   },
   "description": "Agent-agnostic AI coding skills (.github/skills) plus the Claude Code GitHub Action for @claude mentions.",

@@ -27,6 +27,10 @@ This repo dogfoods the `ai-coding` harness (`.agents/skills/harness`). State liv
 - **PR base**: always `develop`, not `main`.
 - **CI workflow naming**: any workflow that runs code tests (bats or otherwise) is named `test-<scope>.yaml` under `.github/workflows/` (e.g. `test-common-utils.yaml`). Non-test workflows (`validate-*`, `check-*` for non-test checks, `manage-*`, `publish-*`, `release-*`, `update-*`) keep their existing prefixes.
 
+## Workflow Naming
+
+Every workflow and every job has a `name:`. Workflow: Title Case, two to four words, verb or scope first (`Validate PR Lock`, `Test Workspaces`). Job: sentence case, says what it does (`Scan for secrets`). `Release Prod` (matched by `workflow_run`) and `Tests green` (the required check) are referenced by name: change them together with their references. A renamed workflow `name` needs a `KEY <file> ["name"]` line in the feature's `.clean`, since yaml-merge keeps the consumer's existing value.
+
 ## Feature Pattern
 
 Each feature follows this structure (use `src/scripting/` as the minimal reference — just the standard entrypoints plus `stubs/`; `src/githooks/` or `src/larasets/` for a fuller example with all four optional subdirectories):
@@ -61,6 +65,11 @@ src/<feature>/
                                 # KEY .github/workflows/x.yml ["jobs","a","if"]; a path step
                                 # may be {"name":"..."} to select a list item.
                                 # Never deployed as a stub itself.
+  seeds/                       # optional: starter files the repo owns afterwards, deployed
+                                # by feature-configure copy-if-absent (never merged/overwritten)
+  stubs-<variant>/ seeds-<variant>/
+                                # optional: same as stubs/ and seeds/, for one variant (e.g. an option's
+                                # value). install.sh passes it: `feature-install -v <variant> $0`
   config/                      # optional: data files a script reads at runtime
                                 # (JSON Schemas, alias/config maps, dependency manifests)
                                 # — never deployed to consumers, never merged

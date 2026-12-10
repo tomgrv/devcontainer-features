@@ -1,0 +1,2 @@
+# Workflow renamed for readable checks: drop the old name so the merge writes the new one.
+KEY .github/workflows/validate-pr-docker.yml ["name"]
