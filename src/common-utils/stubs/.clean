@@ -4,3 +4,5 @@ KEY .github/workflows/test-workspaces.yaml ["on","push","paths"]
 KEY .github/workflows/test-workspaces.yaml ["on","pull_request","paths"]
 # Tests run on pull requests only. yaml-merge keeps existing keys, so drop the push trigger from existing copies.
 KEY .github/workflows/test-workspaces.yaml ["on","push"]
+# Workflow renamed for readable checks: drop the old name so the merge writes the new one.
+KEY .github/workflows/test-workspaces.yaml ["name"]

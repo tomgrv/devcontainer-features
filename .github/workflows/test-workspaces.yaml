@@ -1,6 +1,6 @@
 # @format
 
-name: Test workspaces
+name: Test Workspaces
 
 # A draft pull request only runs the workspaces its changes impact (the ones
 # owning a changed file, and what depends on them - see
@@ -20,6 +20,7 @@ concurrency:
 
 jobs:
   list-packages:
+    name: List workspaces
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -49,6 +50,7 @@ jobs:
           filter: ${{ steps.scope.outputs.filter }}
 
   test:
+    name: Test ${{ matrix.package.name }}
     needs: list-packages
     if: needs.list-packages.outputs.packages != '[]'
     runs-on: ubuntu-latest
@@ -71,6 +73,7 @@ jobs:
           workspace: ${{ matrix.package.path }}
 
   repo-tests:
+    name: Test repository
     # Repo-wide tests are not workspace-scoped: skipped on drafts, run on ready.
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest

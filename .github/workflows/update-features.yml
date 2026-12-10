@@ -17,6 +17,7 @@ concurrency:
 
 jobs:
   update-features:
+    name: Update features
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
