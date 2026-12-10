@@ -1,30 +1,22 @@
 #!/usr/bin/env bats
-# Covers install-repotype.sh and configure-repotype.sh: the repoType option is
-# persisted at install, then configure seeds the harness/functional structure
-# (copy-if-absent) and records the type in the context manifest.
-# Needs the zz-* suite (zz-args, zz-colors) and mikefarah's yq on PATH; zz-log and zz-context are shimmed.
+# Covers the repoType option end to end: install.sh passes it to feature-install -v, feature-configure
+# deploys seeds/ + seeds-<type>/ (copy-if-absent), configure-repotype.sh records the type in the manifest.
+# Needs the zz-* suite, feature-install/feature-configure with variant support (tomgrv/scripts) and mikefarah yq.
 
 FEATURE_DIR="$(cd "$(dirname "${BATS_TEST_FILENAME}")/.." && pwd)"
 
 setup() {
+    command -v feature-install >/dev/null && feature-install -h 2>&1 | grep -q variant || skip "feature-install without variant support"
     TEST_DIR=$(mktemp -d)
     ORIG_DIR="$PWD"
-    SRC="$TEST_DIR/share" # stands in for /usr/local/share/ai-coding
-    command -v zz-args >/dev/null || skip "zz-args not installed"
-    mkdir -p "$SRC" "$TEST_DIR/bin" "$TEST_DIR/repo"
-    ln -s "$FEATURE_DIR/../common-utils/bin/feature-variant.sh" "$TEST_DIR/bin/feature-variant"
-    cp -a "$FEATURE_DIR"/seeds "$FEATURE_DIR"/seeds-* "$SRC/"
-    cat >"$TEST_DIR/bin/zz-log" <<'SH'
-#!/bin/sh
-shift
-echo "$*" >&2
-SH
-    printf '#!/bin/sh\necho source=%s\necho target=%s\n' "$SRC" "$SRC" >"$TEST_DIR/bin/zz-context"
-    chmod +x "$TEST_DIR/bin/"*
-    export PATH="$TEST_DIR/bin:$PATH" source="$SRC"
+    SRC="$TEST_DIR/src" # the feature as devcontainers unpacks it, minus stubs and the skills script
+    TARGET="$TEST_DIR/share" # stands in for /usr/local/share/ai-coding
+    mkdir -p "$SRC" "$TEST_DIR/repo"
+    cp -a "$FEATURE_DIR"/seeds "$FEATURE_DIR"/seeds-* "$FEATURE_DIR"/configure-repotype.sh "$SRC/"
     unset REPOTYPE
     cd "$TEST_DIR/repo"
     git init -q
+    git config user.email t@t && git config user.name t
     mkdir .governance
     cp "$FEATURE_DIR/stubs/.governance/agent-context.yaml" .governance/
 }
@@ -34,22 +26,18 @@ teardown() {
     rm -rf "$TEST_DIR"
 }
 
-@test "install: persists the option, defaults to functional" {
-    run sh "$FEATURE_DIR/install-repotype.sh"
-    [ "$status" -eq 0 ]
-    [ "$(cat "$SRC/repo-type")" = functional ]
-    REPOTYPE=harness run sh "$FEATURE_DIR/install-repotype.sh"
-    [ "$(cat "$SRC/repo-type")" = harness ]
+# install <type> then configure, as devcontainer build and postCreate do
+deploy() {
+    feature-install -s "$SRC" -t "$TARGET" -v "$1" "$SRC/install.sh" >/dev/null &&
+        feature-configure -s "$TARGET" ai-coding >/dev/null
 }
 
-@test "install: rejects an unknown type" {
-    REPOTYPE=nope run sh "$FEATURE_DIR/install-repotype.sh"
-    [ "$status" -ne 0 ]
-    [ ! -e "$SRC/repo-type" ]
+@test "install.sh passes repoType (default functional) to feature-install" {
+    grep -q 'feature-install -v "${REPOTYPE:-functional}"' "$FEATURE_DIR/install.sh"
 }
 
-@test "configure: functional seeds agent docs and agent, not hub files" {
-    run sh "$FEATURE_DIR/configure-repotype.sh"
+@test "functional seeds agent docs and agent, not hub files" {
+    run deploy functional
     [ "$status" -eq 0 ]
     for f in agent/mandate.md agent/roadmap.md agent/kpis.md agent/learnings.md .claude/agents/functional-agent.md .agents/instructions/repo-type.instructions.md; do
         [ -f "$f" ]
@@ -58,9 +46,8 @@ teardown() {
     [ "$(yq .repo_type .governance/agent-context.yaml)" = functional ]
 }
 
-@test "configure: harness seeds registry, priorities and chief of staff, listed in the manifest" {
-    echo harness >"$SRC/repo-type"
-    run sh "$FEATURE_DIR/configure-repotype.sh"
+@test "harness seeds registry, priorities and chief of staff, listed in the manifest" {
+    run deploy harness
     [ "$status" -eq 0 ]
     for f in .governance/registry.yaml .governance/priorities.md .claude/agents/chief-of-staff.md agent/learnings.md; do
         [ -f "$f" ]
@@ -73,34 +60,27 @@ teardown() {
     [ "$(yq '.agents | length' .governance/registry.yaml)" = 0 ]
 }
 
-@test "configure: REPOTYPE wins over the persisted type" {
-    echo functional >"$SRC/repo-type"
-    REPOTYPE=harness run sh "$FEATURE_DIR/configure-repotype.sh"
-    [ -f .governance/registry.yaml ]
+@test "unknown type fails at install without touching the repo" {
+    run feature-install -s "$SRC" -t "$TARGET" -v nope "$SRC/install.sh"
+    [ "$status" -ne 0 ]
+    [ ! -e agent ]
 }
 
-@test "configure: idempotent, never overwrites edits or review fields, no duplicate manifest entries" {
-    sh "$FEATURE_DIR/configure-repotype.sh"
+@test "idempotent: never overwrites edits or review fields, no duplicate manifest entries" {
+    deploy functional
     echo "# mine" >>agent/mandate.md
     yq -i '(.documents[] | select(.path == "agent/learnings.md") | .last_reviewed) = "2026-12-01"' .governance/agent-context.yaml
-    run sh "$FEATURE_DIR/configure-repotype.sh"
+    run feature-configure -s "$TARGET" ai-coding
     [ "$status" -eq 0 ]
     grep -q '^# mine' agent/mandate.md
     [ "$(yq '[.documents[] | select(.path == "agent/learnings.md")] | length' .governance/agent-context.yaml)" = 1 ]
     [ "$(yq '.documents[] | select(.path == "agent/learnings.md") | .last_reviewed' .governance/agent-context.yaml)" = 2026-12-01 ]
 }
 
-@test "configure: unknown type fails without touching the repo" {
-    REPOTYPE=nope run sh "$FEATURE_DIR/configure-repotype.sh"
-    [ "$status" -ne 0 ]
-    [ ! -e agent ]
-}
-
 @test "startup hook prints the repo type" {
-    sh "$FEATURE_DIR/configure-repotype.sh"
+    deploy functional
     mkdir -p .claude/hooks
     cp "$FEATURE_DIR"/stubs/.claude/hooks/harness-startup.sh .claude/hooks/
-    git config user.email t@t && git config user.name t
     echo x >seed && git add seed && git commit -qm seed
     run sh .claude/hooks/harness-startup.sh
     [[ "$output" == *"Repository type: functional"* ]]

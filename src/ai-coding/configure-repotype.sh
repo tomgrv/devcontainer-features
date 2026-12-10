@@ -1,14 +1,12 @@
 #!/bin/sh
 
-### Deploy the repo-type specific structure and agents (seeds/ +
-### seeds-<type>/, via common-utils' feature-variant: copy-if-absent, so the
-### repo owns them afterwards) and record the type in the context manifest.
-### Type: $REPOTYPE, else the value install-repotype.sh persisted, else functional.
+### Record the repo type (the variant feature-install saved) and the type's documents in the
+### context manifest. The seeds-<type>/ files themselves are deployed by feature-configure.
 repo_root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
 cd "$repo_root" || exit 0
 
 source=${source:-/usr/local/share/ai-coding}
-type=${REPOTYPE:-$(cat "$source/repo-type" 2>/dev/null)}
+type=$(cat "$source/variant" 2>/dev/null)
 type=${type:-functional}
 case "$type" in
 harness | functional) ;;
@@ -18,10 +16,7 @@ harness | functional) ;;
     ;;
 esac
 
-zz-log i "Deploying {Purple $type} repository structure..."
-feature-variant -s "$source" -v "$type" ai-coding || exit 1
-
-### Record the type and the type's documents in the manifest (never touches review fields).
+### Never touches review fields.
 manifest=.governance/agent-context.yaml
 [ -f "$manifest" ] || exit 0
 if ! yq --version 2>&1 | grep -q mikefarah; then

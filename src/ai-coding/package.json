@@ -6,7 +6,6 @@
     "configure-*.sh",
     "config/**/*",
     "install.sh",
-    "install-*.sh",
     "seeds/**/*",
     "seeds-*/**/*",
     "stubs/**/*"
