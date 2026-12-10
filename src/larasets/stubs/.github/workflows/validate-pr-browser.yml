@@ -1,6 +1,6 @@
 # @format
 
-name: Validate PR in browser
+name: Validate PR Browser
 
 # Runs the Playwright-driven Pest browser tests (tests/Browser) and posts their
 # screenshots in a single, updated PR comment. Images are pushed to the
@@ -28,6 +28,7 @@ env:
 jobs:
   # Deployed to every larasets consumer: skip everything where there are no browser tests.
   detect-browser-tests:
+    name: Detect browser tests
     if: ${{ github.event.action != 'closed' }}
     runs-on: ubuntu-latest
     permissions:
@@ -43,6 +44,7 @@ jobs:
         run: echo "found=${{ hashFiles('tests/Browser/**/*.php') != '' }}" >> "$GITHUB_OUTPUT"
 
   run-browser-tests:
+    name: Run browser tests
     needs: detect-browser-tests
     if: ${{ needs.detect-browser-tests.outputs.found == 'true' }}
     runs-on: ubuntu-latest
@@ -90,6 +92,7 @@ jobs:
           retention-days: 14
 
   publish-screenshots:
+    name: Publish screenshots
     needs: run-browser-tests
     # Fork PRs get a read-only token: they keep the artifact but no comment.
     if: >-

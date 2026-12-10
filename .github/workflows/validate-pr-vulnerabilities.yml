@@ -1,6 +1,6 @@
 # @format
 
-name: Validate PR is not introducing vulnerabilities
+name: Validate PR Vulnerabilities
 
 on:
   pull_request:
@@ -17,6 +17,7 @@ concurrency:
 
 jobs:
   validate-pr-vulnerabilities:
+    name: Scan for vulnerabilities
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
