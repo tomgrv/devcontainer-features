@@ -47,3 +47,12 @@ setup() {
     }
   done
 }
+
+@test "every installer defaults ZZ_ORIGIN_REF to the same ref" {
+  refs=$(echo "$FILES" | xargs -r grep -hoE 'ZZ_ORIGIN_REF:-v[0-9]+' | sort -u)
+  [ "$(echo "$refs" | wc -l)" -eq 1 ] || {
+    echo "Pins disagree, bump them together (UPGRADING.md §0):"
+    echo "$refs"
+    return 1
+  }
+}

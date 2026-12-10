@@ -28,6 +28,11 @@ WF="$DIR/stubs/.github/workflows/release-terraform.yml"
     grep -q 'environment: production' "$WF"
 }
 
+@test "skipped release matrix jobs use static names and active jobs keep tenant names" {
+    grep -q "name:.*github.ref_name == 'develop'.*matrix.tenant.*'Plan'" "$WF"
+    grep -q "name:.*github.ref_name == 'main'.*matrix.tenant.*'Apply'" "$WF"
+}
+
 @test "workflow decrypts secrets with sops using SOPS_AGE_KEY" {
     grep -q 'secrets.SOPS_AGE_KEY' "$WF"
     grep -q 'sops exec-env .*secrets.sops.env' "$WF"
@@ -55,7 +60,7 @@ WF="$DIR/stubs/.github/workflows/release-terraform.yml"
     grep -q 'var-file=tenants/common.tfvars -var-file=$t/tenant.tfvars -out=$t/tenant.tfplan' "$WF"
 }
 
-@test "workflow reads the terraform root from package.json config.terraform.root like tf" {
-    grep -q "config.terraform.root" "$WF"
-    ! grep -q "config.terraform.path" "$WF"
+@test "workflow reads the terraform root like tf: zz-key config.terraform.root, then the legacy path" {
+    grep -q "zz-key package.json config.terraform.root config.terraform.path" "$WF"
+    grep -q "setup-scripts@v5" "$WF"
 }

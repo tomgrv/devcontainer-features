@@ -7,6 +7,6 @@
 
 ### Resolve scripts from the tomgrv/scripts major this release was built against
 ### (same pin as common-utils), not main. Override with ZZ_ORIGIN_REF.
-export ZZ_ORIGIN_REF="${ZZ_ORIGIN_REF:-v3}"
+export ZZ_ORIGIN_REF="${ZZ_ORIGIN_REF:-v6}"
 
 zz-use php-list-changed

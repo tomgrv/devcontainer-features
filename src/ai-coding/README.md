@@ -14,6 +14,23 @@ Other features can opt into skills too: `dependsOn` this feature, ship a `stubs/
 }
 ```
 
+## Repository type: `repoType`
+
+| Option     | Values                    | Default      |
+| ---------- | ------------------------- | ------------ |
+| `repoType` | `functional` \| `harness` | `functional` |
+
+```json
+"ghcr.io/tomgrv/devcontainer-features/ai-coding:11": { "repoType": "harness" }
+```
+
+- **`functional`** — a repo that delivers within a mandate. Seeds `agent/` (mandate, roadmap, architecture, dependencies, kpis, operating-procedures, learnings), the `functional-agent` Claude subagent and `repo-type.instructions.md`. Governance comes from the hub named in `.governance/agent-context.yaml` (`governance_source.repository`).
+- **`harness`** — the governance hub, home of the Strategic Chief of Staff. Seeds `agent/mandate.md` + `learnings.md`, `.governance/registry.yaml` (who owns which repo), `.governance/priorities.md`, the `chief-of-staff` subagent and `repo-type.instructions.md`.
+
+Shared by both: the policies in `.governance/`, `.governance/improvement-policy.md`, and the `Cross-agent request` / `Learning` issue templates. How they coordinate: functional repos ask each other (and the hub) through `cross-agent` issues, escalate conflicts to the Chief of Staff, and promote shared lessons as `learning` issues; the hub triages them and accepts changes into the shared stubs by pull request. How the structure improves itself: capture in `agent/learnings.md`, change by `self-improvement` PR, scope/authority/security changes need the owner ([policy](stubs/.governance/improvement-policy.md)).
+
+Mechanics: `install.sh` runs `feature-install -v <repoType>` (devcontainer option, or `REPOTYPE=harness npx tomgrv/devcontainer-features -- add ai-coding`), which saves the variant; `feature-configure` then seeds `seeds/` + `seeds-<type>/` (copy-if-absent, so edits are never overwritten) and deploys `stubs-<type>/`; `configure-repotype.sh` sets `repo_type` in the manifest. It never sets a review date. Switching type later removes nothing: delete the old type's seeded files by hand. Needs `tomgrv/scripts` with variant support in `feature-install`/`feature-configure`.
+
 ## Quick Install — console
 
 ```sh
@@ -38,13 +55,17 @@ npm install --save-dev @tomgrv/devcontainer-features-ai-coding
 - `ai-coding.json` (repo root) — the dedicated manifest listing everything installed: `skills` (names under `.agents/skills/`), `agents` (`npx skills` target ids — `claude-code`, `github-copilot`), and `plugins` (Claude Code plugin-marketplace entries — name, marketplace, git URL). Add or drop a skill/agent/plugin here, not in the scripts. Other features that `dependsOn` `ai-coding` can ship their own `stubs/ai-coding.json` fragment — `feature-configure`'s generic JSON-stub merge unions it into this same root file.
 - `.claude/hooks/configure-skills.sh` — the `npx skills` wrapper. `configure-skills.sh sync` reads root `ai-coding.json` and, for each skill, runs `npx skills add tomgrv/devcontainer-features/.agents/skills/<name> -a <agent> ... -y` for every listed agent, then merges each declared plugin into `.claude/settings.json`'s `enabledPlugins`/`extraKnownMarketplaces` (the settings file Claude Code reads to enable plugins). Runs on devcontainer `postCreate` (`configure-skills.sh`) and on every Claude Code `SessionStart` — so it also covers claude.ai/code web/cloud sessions, which never run devcontainer `postCreate`.
 - `.claude/settings.json` — seeds `ai-coding.json`'s `plugins` (`caveman`, `ponytail`) via `enabledPlugins`/`extraKnownMarketplaces`; kept in sync by `configure-skills.sh sync` as plugins are added/removed.
-- `.mcp.json` / `.vscode/mcp.json` — [Context7](https://github.com/upstash/context7) MCP server (up-to-date library docs; add `use context7` to a prompt) and the [Memory](https://github.com/modelcontextprotocol/servers/tree/main/src/memory) knowledge-graph server (cross-session project notes). Merged with other features' MCP entries (e.g. `larasets` adds `laravel-boost`). Needs Node.js.
+- `.vscode/mcp.json` — [Context7](https://github.com/upstash/context7) MCP server (up-to-date library docs; add `use context7` to a prompt) and the [Memory](https://github.com/modelcontextprotocol/servers/tree/main/src/memory) knowledge-graph server (cross-session project notes). Merged with other features' MCP entries (e.g. `larasets` adds `laravel-boost`). Needs Node.js.
 - Harness engineering (after [Learn Harness Engineering](https://github.com/walkinglabs/learn-harness-engineering)) — opt-in long-running-agent harness; inert until a repo has `.agents/progress.md` or `.agents/features.json` at its root:
     - `.agents/skills/harness/` — init (`.agents/features.json`, `.agents/progress.md`, from `templates/`) and the fixed session start / end loop. Run `/harness` to initialize.
     - `.agents/instructions/harness.instructions.md` — short always-on rules: durable state in files, one feature at a time, evidence-gated `passing`, handoff before stopping.
     - `.claude/hooks/harness-startup.sh` (`SessionStart`) — is the harness startup: prints the progress log head, next unfinished feature, repo rule files and recent commits, and shows the branch's CI status from the dev forge (GitHub `gh`, GitLab `glab`, Azure DevOps `az`; nothing repo-controlled is executed, dependencies come from the devcontainer features' own install).
     - `.claude/hooks/harness-stop.sh` (`Stop`) — blocks once when there is uncommitted work but `.agents/progress.md` was not updated; never loops.
     - `.claude/agents/harness-evaluator.md` — skeptical verifier subagent (fresh context) to run before marking a feature `passing`.
+- Agent governance (after the autonomous functional agent master prompt) — opt-in structure for repos worked on by agents:
+    - `.governance/` — `context-policy.md` (30-day freshness, classifications), `decision-policy.md`, `engineering-standards.md`, `agent-context.yaml` (review manifest, all unreviewed), `organisation.md` (from the Chief of Staff prompt, unverified), `strategy.md`/`security-policy.md` as **Missing** placeholders a human fills in, and `prompts/` holding the Chief of Staff and functional-agent master prompts.
+    - `docs/decisions/` — decision-record README and `0000-template.md`.
+    - `.agents/instructions/governance.instructions.md` — short always-on rules. Per-repo `agent/` documents (mandate, roadmap, architecture, dependencies, KPIs, procedures) are written locally, not shipped.
 - `CLAUDE.md` — orientation file for Claude Code.
 - `.agents/README.md` — documents the `.agents/` layout.
 

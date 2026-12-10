@@ -94,8 +94,7 @@ The following hooks are provided:
 
 Consumer repos get these deployed workflows under `.github/workflows/`. Each has a job timeout and a `concurrency` group: PR checks cancel superseded runs, scheduled jobs queue.
 
-- `validate-pr-format.yml` — checks the PR title (commitlint + devmoji) and the PR source branch.
-- `validate-pr-secret.yml` — scans the PR for secrets with gitleaks on open, reopen and every push; skipped when `GITLEAKS_LICENSE` is not set.
+- `validate-pr.yml` — one job, one checkout: checks the PR title (commitlint + devmoji) and the PR source branch, then scans the PR for secrets with gitleaks (skipped when `GITLEAKS_LICENSE` is not set). Every step runs even if an earlier one failed. Replaces the former `validate-pr-format.yml` and `validate-pr-secret.yml`.
 - `validate-pr-vulnerabilities.yml` — scans the PR with [Trivy](https://github.com/aquasecurity/trivy-action) (dependencies, IaC misconfigurations, secrets) when the PR is marked ready for review, and fails on fixable HIGH/CRITICAL findings, which it lists in the job log and run summary. It then uploads a SARIF report to the Security tab; that upload is non-fatal, so private repos without GitHub Advanced Security stay green when the scan is clean. The action is pinned to a commit.
 - `update-labels.yml` — weekly sync of `.github/labels.json` to the repository labels (needs only `issues: write`).
 - `clean-branches.yml` — weekly deletion of branches whose pull request is closed.

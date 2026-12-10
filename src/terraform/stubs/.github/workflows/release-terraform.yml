@@ -23,6 +23,7 @@ env:
 
 jobs:
   release-tenants:
+    name: List tenants
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -34,16 +35,24 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
+      - name: Setup zz-key
+        uses: tomgrv/actions/setup-scripts@v5
+        with:
+          scripts: zz-key
+
       - name: Detect tenants
         id: detect
         run: |
-          TF_ROOT=$(jq -r '.config.terraform.root // "."' package.json 2>/dev/null || echo .)
+          # Same keys as tf; zz-key warns (annotation) when the legacy .path answers.
+          TF_ROOT=$(zz-key package.json config.terraform.root config.terraform.path || true)
+          TF_ROOT=${TF_ROOT:-.}
           echo "root=$TF_ROOT" >> "$GITHUB_OUTPUT"
           # [""] (one run, no tenant) when there are none.
           tenants=$(for f in "$TF_ROOT"/tenants/*/tenant.tfvars; do [ -f "$f" ] && basename "$(dirname "$f")"; done | jq -R . | jq -sc 'if length > 0 then . else [""] end')
           echo "tenants=$tenants" >> "$GITHUB_OUTPUT"
 
   release-plan:
+    name: ${{ github.ref_name == 'develop' && format('Plan ({0})', matrix.tenant || 'default') || 'Plan' }}
     needs: release-tenants
     if: ${{ github.ref_name == 'develop' }}
     strategy:
@@ -102,6 +111,7 @@ jobs:
         run: sops exec-env "$TF_ROOT/secrets.sops.env" 'terraform -chdir="$TF_ROOT" plan -input=false $PLAN_ARGS'
 
   release-apply:
+    name: ${{ github.ref_name == 'main' && format('Apply ({0})', matrix.tenant || 'default') || 'Apply' }}
     needs: release-tenants
     if: ${{ github.ref_name == 'main' }}
     strategy:

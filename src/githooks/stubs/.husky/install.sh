@@ -27,7 +27,7 @@ fi
     ### Pinned to the tomgrv/scripts major this release was built against, so a
     ### later breaking rename on main cannot break installs of this release.
     ### Exported so every zz-use below resolves from the same ref. Override with ZZ_ORIGIN_REF.
-    export ZZ_ORIGIN_REF="${ZZ_ORIGIN_REF:-v3}"
+    export ZZ_ORIGIN_REF="${ZZ_ORIGIN_REF:-v6}"
     if ! command -v zz-use >/dev/null 2>&1; then
         _zz_setup_tmp=$(mktemp) || exit 0
         if curl -fsSL "${ZZ_SCRIPTS_SETUP_URL:-https://raw.githubusercontent.com/tomgrv/scripts/$ZZ_ORIGIN_REF/setup.sh}" -o "$_zz_setup_tmp" &&
@@ -50,6 +50,16 @@ fi
     if ! command -v json-normalize >/dev/null 2>&1; then
         zz-use json "json-*" >&2 ||
             echo ".husky/install.sh: zz-use json failed" >&2
+    fi
+
+    ### Fresh clones (cloud sessions) have no node_modules, so the prettier
+    ### plugins named in package.json cannot be resolved and lint-staged's
+    ### prettier task fails. git-hook-installplugins cannot fix it: it reads
+    ### `npm list` UNMET DEPENDENCY lines as "installed". Scripts stay off so
+    ### this cannot recurse into `prepare`.
+    if [ -f package.json ] && [ ! -d node_modules ]; then
+        npm install --ignore-scripts --no-save --no-audit --no-fund >&2 ||
+            echo ".husky/install.sh: npm install failed" >&2
     fi
 
     ### husky from node_modules/.bin in an npm script, npx otherwise
