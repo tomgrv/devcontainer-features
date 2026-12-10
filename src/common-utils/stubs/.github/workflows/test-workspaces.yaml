@@ -50,7 +50,7 @@ jobs:
           filter: ${{ steps.scope.outputs.filter }}
 
   test:
-    name: Test ${{ matrix.package.path }}
+    name: Test ${{ matrix.package.name }}
     needs: list-packages
     if: needs.list-packages.outputs.packages != '[]'
     runs-on: ubuntu-latest
