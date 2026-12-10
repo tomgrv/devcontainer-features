@@ -3,9 +3,11 @@
   "version": "11.14.0",
   "description": "Agent-agnostic AI coding skills plus the Claude Code GitHub Action",
   "files": [
-    "configure-skills.sh",
+    "configure-*.sh",
     "config/**/*",
     "install.sh",
+    "seeds/**/*",
+    "seeds-*/**/*",
     "stubs/**/*"
   ],
   "repository": {
