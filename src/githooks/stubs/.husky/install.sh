@@ -52,6 +52,16 @@ fi
             echo ".husky/install.sh: zz-use json failed" >&2
     fi
 
+    ### Fresh clones (cloud sessions) have no node_modules, so the prettier
+    ### plugins named in package.json cannot be resolved and lint-staged's
+    ### prettier task fails. git-hook-installplugins cannot fix it: it reads
+    ### `npm list` UNMET DEPENDENCY lines as "installed". Scripts stay off so
+    ### this cannot recurse into `prepare`.
+    if [ -f package.json ] && [ ! -d node_modules ]; then
+        npm install --ignore-scripts --no-save --no-audit --no-fund >&2 ||
+            echo ".husky/install.sh: npm install failed" >&2
+    fi
+
     ### husky from node_modules/.bin in an npm script, npx otherwise
     if [ "$(git config core.hooksPath)" != ".husky/_" ]; then
         if command -v husky >/dev/null 2>&1; then husky; else npx --yes husky; fi >&2 ||
