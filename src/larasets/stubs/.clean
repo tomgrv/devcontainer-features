@@ -1,1 +1,6 @@
 DEL .mcp.json
+# Workflows and a job renamed for readable checks: drop the old names so the merge writes the new ones.
+KEY .github/workflows/validate-pr-browser.yml ["name"]
+KEY .github/workflows/validate-pr-php.yml ["name"]
+KEY .github/workflows/validate-pr-php.yml ["jobs","run-php-tests","name"]
+KEY .github/workflows/validate-pr-security.yml ["name"]

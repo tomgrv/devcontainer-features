@@ -1,6 +1,6 @@
 # @format
 
-name: Validate PR on security side
+name: Validate PR Security
 
 on:
   pull_request:
@@ -16,6 +16,7 @@ env:
 
 jobs:
   security-audit:
+    name: Audit dependencies
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
