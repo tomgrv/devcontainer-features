@@ -61,10 +61,15 @@ src/<feature>/
                                 # KEY .github/workflows/x.yml ["jobs","a","if"]; a path step
                                 # may be {"name":"..."} to select a list item.
                                 # Never deployed as a stub itself.
-  seeds/<layer>/               # optional: starter files the repo owns afterwards, deployed
-                                # copy-if-absent (never merged/overwritten) by `feature-seed <feature> -l <layers>`
-                                # (common-utils), called from a configure-*.sh; copied next to
-                                # stubs by `feature-seed -i` from an install-*.sh
+  seeds/                       # optional: starter files the repo owns afterwards, deployed
+                                # copy-if-absent (never merged/overwritten) by `feature-variant <feature>`
+                                # (common-utils), called from a configure-*.sh
+  stubs-<variant>/ seeds-<variant>/
+                                # optional: same, for one variant (e.g. an option's value), deployed
+                                # by `feature-variant <feature> -v <variant>`; stubs-<variant> goes
+                                # through feature-configure (same merge/.clean rules as stubs/).
+                                # An install-*.sh runs `feature-variant -i` to copy seeds*/stubs-*/
+                                # next to the installed stubs (feature-install does not yet)
   config/                      # optional: data files a script reads at runtime
                                 # (JSON Schemas, alias/config maps, dependency manifests)
                                 # — never deployed to consumers, never merged

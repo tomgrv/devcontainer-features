@@ -8,6 +8,7 @@
     "install.sh",
     "install-*.sh",
     "seeds/**/*",
+    "seeds-*/**/*",
     "stubs/**/*"
   ],
   "repository": {

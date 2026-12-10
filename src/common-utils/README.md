@@ -148,9 +148,9 @@ Consumer repos get these deployed workflows under `.github/workflows/`:
     3. First writable directory found in `$PATH` (excluding `node_modules/.bin`)
     4. `<feature-target>/bin`
 
-## Seeds
+## Seeds and variants
 
-`bin/feature-seed.sh` (on `PATH` as `feature-seed`) is the generic counterpart of `stubs/` for starter files: `feature-seed <feature> [-l layer,...]` copies `seeds/<layer>/` of an installed feature into the current directory, **copy-if-absent** (never merged or overwritten, so the repo owns the file afterwards). Layers let a feature pick a variant, e.g. from an option. Call it from a `configure-*.sh`, and `feature-seed -i -s "$source" -t "$target" <feature>` from an `install-*.sh` (until `feature-install` copies `seeds/` itself) (see `ai-coding`'s `repoType`).
+Feature-root convention: `stubs/` and `seeds/` are the defaults; `stubs-<name>/` and `seeds-<name>/` belong to one variant (e.g. an option's value). `feature-configure` deploys `stubs/`; `bin/feature-variant.sh` (on `PATH` as `feature-variant`) deploys the rest: `feature-variant <feature> [-v a,b]` copies `seeds/` and each `seeds-<variant>/` **copy-if-absent** (never merged or overwritten, so the repo owns the file afterwards), and deploys each `stubs-<variant>/` through `feature-configure` (same merge and `.clean` rules as `stubs/`). Call it from a `configure-*.sh`, and `feature-variant -i -s "$source" -t "$target" <feature>` from an `install-*.sh` to copy those folders next to the installed stubs (until `feature-install` does it itself). See `ai-coding`'s `repoType`.
 
 ## Additional utilities
 

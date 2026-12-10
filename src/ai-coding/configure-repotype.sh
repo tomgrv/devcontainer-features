@@ -1,7 +1,7 @@
 #!/bin/sh
 
-### Deploy the repo-type specific structure and agents (seeds/common +
-### seeds/<type>, via common-utils' feature-seed: copy-if-absent, so the
+### Deploy the repo-type specific structure and agents (seeds/ +
+### seeds-<type>/, via common-utils' feature-variant: copy-if-absent, so the
 ### repo owns them afterwards) and record the type in the context manifest.
 ### Type: $REPOTYPE, else the value install-repotype.sh persisted, else functional.
 repo_root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
@@ -19,7 +19,7 @@ harness | functional) ;;
 esac
 
 zz-log i "Deploying {Purple $type} repository structure..."
-feature-seed -s "$source" -l "common,$type" ai-coding || exit 1
+feature-variant -s "$source" -v "$type" ai-coding || exit 1
 
 ### Record the type and the type's documents in the manifest (never touches review fields).
 manifest=.governance/agent-context.yaml

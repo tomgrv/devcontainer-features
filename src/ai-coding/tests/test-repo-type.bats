@@ -12,8 +12,8 @@ setup() {
     SRC="$TEST_DIR/share" # stands in for /usr/local/share/ai-coding
     command -v zz-args >/dev/null || skip "zz-args not installed"
     mkdir -p "$SRC" "$TEST_DIR/bin" "$TEST_DIR/repo"
-    ln -s "$FEATURE_DIR/../common-utils/bin/feature-seed.sh" "$TEST_DIR/bin/feature-seed"
-    cp -a "$FEATURE_DIR/seeds" "$SRC/"
+    ln -s "$FEATURE_DIR/../common-utils/bin/feature-variant.sh" "$TEST_DIR/bin/feature-variant"
+    cp -a "$FEATURE_DIR"/seeds "$FEATURE_DIR"/seeds-* "$SRC/"
     cat >"$TEST_DIR/bin/zz-log" <<'SH'
 #!/bin/sh
 shift
