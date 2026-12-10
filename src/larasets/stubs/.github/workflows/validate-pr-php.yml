@@ -16,7 +16,7 @@ env:
 
 jobs:
   validate-php-code:
-    name: Validate PHP code
+    name: Validate PHP code and audit dependencies
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -45,6 +45,25 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: app/Filament
+
+      # The dependency audits share this job's checkout and PHP toolchain instead of paying for a second runner.
+      - name: Set up Node.js
+        if: ${{ !cancelled() }}
+        uses: tomgrv/actions/setup-node@v5
+        with:
+          node-version: '24'
+
+      - name: Run npm security audit
+        if: ${{ !cancelled() }}
+        uses: tomgrv/actions/check-security-npm@v5
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Run composer security audit
+        if: ${{ !cancelled() }}
+        uses: tomgrv/actions/check-security-composer@v5
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
 
   detect-php-parts:
     name: Detect PHP parts

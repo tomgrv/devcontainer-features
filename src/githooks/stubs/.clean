@@ -1,5 +1,8 @@
 DEL .github/workflows/merge-dependabot.yml
 DEL .github/workflows/validate-pr-source.yml
+# validate-pr-format and validate-pr-secret merged into validate-pr.yml (one runner for the cheap checks).
+DEL .github/workflows/validate-pr-format.yml
+DEL .github/workflows/validate-pr-secret.yml
 # lint-staged keys replaced by lockfile-aware ones in _lint-staged.package.json
 KEY package.json ["lint-staged","!(*schema).json"]
 KEY package.json ["lint-staged","!(templates/**/*|.agents/**).{js,jsx,ts,tsx,md,html,css,vue,yaml,yml,json}"]
@@ -16,5 +19,4 @@ KEY package.json ["devDependencies","git-hook-prepush"]
 # Trivy steps reworked (table scan + non-fatal SARIF upload): drop the old steps so the merge writes the new ones.
 KEY .github/workflows/validate-pr-vulnerabilities.yml ["jobs","validate-pr-vulnerabilities","steps"]
 # Workflows renamed for readable checks: drop the old names so the merge writes the new ones.
-KEY .github/workflows/validate-pr-secret.yml ["name"]
 KEY .github/workflows/validate-pr-vulnerabilities.yml ["name"]

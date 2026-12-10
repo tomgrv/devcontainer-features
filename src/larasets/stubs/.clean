@@ -3,4 +3,5 @@ DEL .mcp.json
 KEY .github/workflows/validate-pr-browser.yml ["name"]
 KEY .github/workflows/validate-pr-php.yml ["name"]
 KEY .github/workflows/validate-pr-php.yml ["jobs","run-php-tests","name"]
-KEY .github/workflows/validate-pr-security.yml ["name"]
+# validate-pr-security merged into validate-pr-php (one runner and one toolchain setup).
+DEL .github/workflows/validate-pr-security.yml
