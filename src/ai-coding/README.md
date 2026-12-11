@@ -63,7 +63,7 @@ npm install --save-dev @tomgrv/devcontainer-features-ai-coding
     - `.claude/hooks/harness-stop.sh` (`Stop`) — blocks once when there is uncommitted work but `.agents/progress.md` was not updated; never loops.
     - `.claude/agents/evaluator.md` — skeptical verifier subagent (fresh context) to run before marking a feature `passing`.
     - `.claude/agents/reviewer.md` — read-only code reviewer for a diff or PR: bugs, security, missing tests, repo-rule breaches.
-    - `.claude/agents/releaser.md` — prepares releases and runs the release flow only when a human asked for that release.
+    - `.claude/agents/releaser.md` — detects a coherent batch of unreleased commits on develop and releases it via the repo's release workflow, falling back to a gitflow release from develop to main.
 - Agent governance (after the autonomous functional agent master prompt) — opt-in structure for repos worked on by agents:
     - `.governance/` — `context-policy.md` (30-day freshness, classifications), `decision-policy.md`, `engineering-standards.md`, `agent-context.yaml` (review manifest, all unreviewed), `organisation.md` (from the Chief of Staff prompt, unverified), `strategy.md`/`security-policy.md` as **Missing** placeholders a human fills in, and `prompts/` holding the Chief of Staff and functional-agent master prompts.
     - `docs/decisions/` — decision-record README and `0000-template.md`.
