@@ -35,3 +35,10 @@ FEATURE_DIR="$(cd "$(dirname "${BATS_TEST_FILENAME}")/.." && pwd)"
         grep -q "\`$(basename "$f" .md)\`" "$FEATURE_DIR/stubs/.agents/instructions/team.instructions.md"
     done
 }
+
+@test "reviewer ships a workflow that runs on ready PRs, evaluator is not triggered by it" {
+    w="$FEATURE_DIR/seeds-reviewer/.github/workflows/review-pr.yml"
+    grep -q 'ready_for_review' "$w"
+    grep -q 'reviewer.md' "$w"
+    ! grep -q 'evaluator' "$w"
+}

@@ -28,7 +28,7 @@ The option value is the persona name; each name selects the `seeds-<persona>/` a
 
 - **`engineer`** — a repo that delivers within a mandate. Seeds `agent/` (mandate, roadmap, architecture, dependencies, kpis, operating-procedures, learnings), the `engineer` Claude subagent and `persona-engineer.instructions.md`. Governance comes from the hub named in `.governance/agent-context.yaml` (`governance_source.repository`).
 - **`chief-of-staff`** — the governance hub, home of the Strategic Chief of Staff. Seeds `.governance/mandate.md`, `agent/learnings.md`, `.governance/registry.yaml` (the managed repositories it can distribute work to, each with its personas; the chief opens a `cross-agent` issue in the repository whose scope fits, or escalates to the owner when none or two fit), `.governance/priorities.md`, the `chief-of-staff` subagent and `persona-engineer.instructions.md`.
-- **`reviewer`** — seeds its subagent only; combine it with `engineer`.
+- **`reviewer`** — seeds its subagent and `.github/workflows/review-pr.yml` (runs it on every PR that is opened ready or leaves draft; needs the `ANTHROPIC_API_KEY` secret); combine it with `engineer`. Static review of the diff and CI; never runs the feature.
 - **`releaser`** — seeds its subagent only; belongs in the hub (`chief-of-staff,releaser`) so it sees every managed repository; in a single repository without a registry it releases that repository.
 
 Shared by all: the policies in `.governance/`, `.governance/improvement-policy.md`, and the `Cross-agent request` / `Learning` issue templates. How they coordinate: engineer repos ask each other (and the hub) through `cross-agent` issues, escalate conflicts to the Chief of Staff, and promote shared lessons as `learning` issues; the hub triages them and accepts changes into the shared stubs by pull request. How the structure improves itself: capture in `agent/learnings.md`, change by `self-improvement` PR, scope/authority/security changes need the owner ([policy](stubs/.governance/improvement-policy.md)).
@@ -89,7 +89,7 @@ Skills already work with DeepSeek and any other file-reading coding assistant wi
 
 ## Team workflow
 
-How work moves through the personas. The hub's chief of staff distributes work to the repositories in `registry.yaml`; the engineer there is triggered directly by the issue (an `@claude` first line, no queue, no claim step) and delivers a PR that closes it; the reviewer and evaluator gate it, each failed gate sending it back to the engineer. The releaser sits in the hub with a view over every managed repository and triggers the release of the coherent ones in `release_after` order; the release steps themselves run in the managed repository.
+How work moves through the personas. The hub's chief of staff distributes work to the repositories in `registry.yaml`; the engineer there is triggered directly by the issue (an `@claude` first line, no queue, no claim step) and delivers a PR that closes it; the reviewer (started by the `Review PR` workflow when the PR is ready for review) and, only when needed, the evaluator gate it, each failed gate sending it back to the engineer. The releaser sits in the hub with a view over every managed repository and triggers the release of the coherent ones in `release_after` order; the release steps themselves run in the managed repository.
 
 ```mermaid
 flowchart TD
@@ -107,11 +107,12 @@ flowchart TD
     cos ==>|issue with @claude trigger<br/>repo whose scope fits| eng
     subgraph repo[Managed repository]
         eng[engineer<br/>sonnet]
-        eng -->|PR: Closes issue| rev[reviewer<br/>sonnet]
+        eng -->|PR ready for review<br/>workflow trigger| rev[reviewer<br/>sonnet]
         rev -->|blocking findings| eng
-        rev -->|no blockers| ev[evaluator<br/>sonnet]
+        rev -->|runtime proof needed| ev[evaluator<br/>sonnet]
         ev -->|FAIL, gaps| eng
-        ev -->|PASS with evidence| merged[Merged on develop]
+        rev -->|no blockers, no runtime proof needed| merged[Merged on develop]
+        ev -->|PASS with evidence| merged
         wf{Release workflow<br/>in this repo?}
         wf -->|yes| run[gh workflow run, dry run first]
         wf -->|no| flow[PR develop to main,<br/>merge when checks pass]
@@ -123,6 +124,17 @@ flowchart TD
     rel -.->|not coherent: waits, reports| cos
     eng -.->|learning issue| cos
 ```
+
+## Reviewer or evaluator
+
+|          | reviewer                                  | evaluator                                                                                     |
+| -------- | ----------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Question | is the change sound?                      | does it actually work?                                                                        |
+| Method   | reads the diff, the code around it and CI | runs the feature's verification, tries to break it                                            |
+| Runs     | on every ready PR, by workflow            | only when a feature is claimed `passing`, the reviewer asks, or the issue needs runtime proof |
+| Output   | findings, blocking or optional            | `PASS` or `FAIL` with commands and output                                                     |
+
+The reviewer is cheap and always on; the evaluator is costly and runs only when static review cannot settle the claim.
 
 ## Persona names
 
