@@ -89,7 +89,7 @@ Skills already work with DeepSeek and any other file-reading coding assistant wi
 
 ## Team workflow
 
-How work moves through the personas. The hub's chief of staff distributes work to the repositories in `registry.yaml`; the engineer there is triggered directly by the issue (an `@claude` first line, no queue, no claim step) and delivers a PR that closes it; the reviewer (started by the `Review PR` workflow when the PR is ready for review) and, only when needed, the evaluator gate it, each failed gate sending it back to the engineer. The releaser sits in the hub with a view over every managed repository and triggers the release of the coherent ones in `release_after` order; the release steps themselves run in the managed repository.
+How work moves through the personas. The hub's chief of staff distributes work to the repositories in `registry.yaml`; the engineer there is triggered directly by the issue (an `@claude` first line, no queue, no claim step) and delivers a PR that closes it; the reviewer (started by the `Review PR` workflow when the PR is ready for review) gates it, a failed gate sending it back to the engineer. The releaser sits in the hub with a view over every managed repository and releases the coherent ones in `release_after` order. The release steps run in the managed repository, and the evaluator is the gate before promotion: it passes the develop to main PR, or the beta before `git release-prod`.
 
 ```mermaid
 flowchart TD
@@ -109,32 +109,30 @@ flowchart TD
         eng[engineer<br/>sonnet]
         eng -->|PR ready for review<br/>workflow trigger| rev[reviewer<br/>sonnet]
         rev -->|blocking findings| eng
-        rev -->|runtime proof needed| ev[evaluator<br/>sonnet]
-        ev -->|FAIL, gaps| eng
-        rev -->|no blockers, no runtime proof needed| merged[Merged on develop]
-        ev -->|PASS with evidence| merged
-        wf{Release workflow<br/>in this repo?}
-        wf -->|yes| run[gh workflow run, dry run first]
-        wf -->|no| flow[PR develop to main,<br/>merge when checks pass]
-        run --> done([Released and verified on the forge])
-        flow --> done
+        rev -->|no blockers| merged[Merged on develop]
+        cand[Release candidate:<br/>develop to main PR,<br/>or git release-beta]
+        cand --> ev[evaluator<br/>sonnet, release gate]
+        ev -->|PASS with evidence| promote[Promote: merge PR,<br/>or git release-prod]
+        promote --> done([Released and verified on the forge])
     end
     merged -->|survey: unreleased commits, CI| rel
-    rel ==>|coherent batch: trigger| wf
-    rel -.->|not coherent: waits, reports| cos
+    rel ==>|coherent batch: open candidate| cand
+    ev -->|FAIL, gaps| rel
+    rel -.->|not coherent or FAIL: waits, reports| cos
     eng -.->|learning issue| cos
 ```
 
 ## Reviewer or evaluator
 
-|          | reviewer                                  | evaluator                                                                                     |
-| -------- | ----------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Question | is the change sound?                      | does it actually work?                                                                        |
-| Method   | reads the diff, the code around it and CI | runs the feature's verification, tries to break it                                            |
-| Runs     | on every ready PR, by workflow            | only when a feature is claimed `passing`, the reviewer asks, or the issue needs runtime proof |
-| Output   | findings, blocking or optional            | `PASS` or `FAIL` with commands and output                                                     |
+|            | reviewer                                  | evaluator                                                                                                 |
+| ---------- | ----------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Question   | is the change sound?                      | does the release actually work?                                                                           |
+| Method     | reads the diff, the code around it and CI | runs the shipped features' verification, tries to break it                                                |
+| Runs       | on every ready PR, by workflow            | as the release gate: on the develop to main PR, or after `git release-beta` and before `git release-prod` |
+| Started by | the `Review PR` workflow                  | the releaser, with an `@claude` comment on the release candidate                                          |
+| Output     | findings, blocking or optional            | `PASS` or `FAIL` with commands and output                                                                 |
 
-The reviewer is cheap and always on; the evaluator is costly and runs only when static review cannot settle the claim.
+The reviewer is cheap and always on; the evaluator is costly and runs once per release, so nothing reaches `main` unverified.
 
 ## Persona names
 
