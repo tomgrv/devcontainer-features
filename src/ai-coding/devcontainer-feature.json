@@ -25,12 +25,6 @@
             "default": "engineer",
             "proposals": ["engineer", "chief-of-staff", "reviewer", "releaser"],
             "description": "Persona name(s), comma separated: 'engineer' (delivers within a mandate), 'chief-of-staff' (governance hub), 'reviewer', 'releaser'. Selects the deployed agents, seeds and structure."
-        },
-        "repoType": {
-            "type": "string",
-            "enum": ["functional", "harness"],
-            "default": "functional",
-            "description": "Deprecated, use persona. 'functional' = engineer, 'harness' = chief-of-staff."
         }
     }
 }

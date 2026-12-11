@@ -13,7 +13,7 @@ setup() {
     TARGET="$TEST_DIR/share" # stands in for /usr/local/share/ai-coding
     mkdir -p "$SRC" "$TEST_DIR/repo"
     cp -a "$FEATURE_DIR"/seeds "$FEATURE_DIR"/seeds-* "$FEATURE_DIR"/configure-persona.sh "$SRC/"
-    unset REPOTYPE
+    unset PERSONA
     cd "$TEST_DIR/repo"
     git init -q
     git config user.email t@t && git config user.name t
@@ -32,14 +32,8 @@ deploy() {
         feature-configure -s "$TARGET" ai-coding >/dev/null
 }
 
-@test "install.sh passes the persona to feature-install, repoType is a deprecated alias" {
-    grep -q 'feature-install -v "$persona"' "$FEATURE_DIR/install.sh"
-    run env -u PERSONA -u REPOTYPE sh -c "sed 's/^feature-install/echo/' '$FEATURE_DIR/install.sh' | sh"
-    [[ "$output" == "-v engineer"* ]]
-    run env REPOTYPE=harness sh -c "sed 's/^feature-install/echo/' '$FEATURE_DIR/install.sh' | sh"
-    [[ "$output" == "-v chief-of-staff"* ]]
-    run env REPOTYPE=harness PERSONA=reviewer sh -c "sed 's/^feature-install/echo/' '$FEATURE_DIR/install.sh' | sh"
-    [[ "$output" == "-v reviewer"* ]]
+@test "install.sh passes the persona (default engineer) to feature-install" {
+    grep -q 'feature-install -v "${PERSONA:-engineer}"' "$FEATURE_DIR/install.sh"
 }
 
 @test "engineer seeds agent docs and agent, not hub files" {
@@ -100,8 +94,8 @@ deploy() {
     [ "$(yq .persona .governance/agent-context.yaml)" = engineer,reviewer ]
 }
 
-@test "option is declared as persona with an engineer default, repoType kept as alias" {
-    run jq -r '"\(.options.persona.default) \(.options.repoType.default)"' "$FEATURE_DIR/devcontainer-feature.json"
+@test "option is declared as persona with an engineer default" {
+    run jq -r '.options.persona.default' "$FEATURE_DIR/devcontainer-feature.json"
     [ "$status" -eq 0 ]
-    [ "$output" = "engineer functional" ]
+    [ "$output" = engineer ]
 }
