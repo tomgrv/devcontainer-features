@@ -26,9 +26,9 @@ Other features can opt into skills too: `dependsOn` this feature, ship a `stubs/
 
 The option value is the persona name; each name selects the `seeds-<persona>/` and `stubs-<persona>/` folders. A repo can combine personas, for example `engineer,reviewer` or `chief-of-staff,engineer`: every persona seeds files under its own name, so combining never collides.
 
-- **`engineer`** — a repo that delivers within a mandate. Seeds `agent/` (mandate, roadmap, architecture, dependencies, kpis, operating-procedures, learnings), the `engineer` Claude subagent and `persona-engineer.instructions.md`. Governance comes from the hub named in `.governance/agent-context.yaml` (`governance_source.repository`).
+- **`engineer`** — a repo that delivers within a mandate; also seeds `.github/workflows/agent-issue.yml`, the trusted-author gate that starts it from an issue. Seeds `agent/` (mandate, roadmap, architecture, dependencies, kpis, operating-procedures, learnings), the `engineer` Claude subagent and `persona-engineer.instructions.md`. Governance comes from the hub named in `.governance/agent-context.yaml` (`governance_source.repository`).
 - **`chief-of-staff`** — the governance hub, home of the Strategic Chief of Staff. Seeds `.governance/mandate.md`, `agent/learnings.md`, `.governance/registry.yaml` (the managed repositories it can distribute work to, each with its personas; the chief opens a `cross-agent` issue in the repository whose scope fits, or escalates to the owner when none or two fit), `.governance/priorities.md`, the `chief-of-staff` subagent and `persona-engineer.instructions.md`.
-- **`reviewer`** — seeds its subagent and `.github/workflows/review-pr.yml` (runs it on every PR that is opened ready or leaves draft; needs the `ANTHROPIC_API_KEY` secret); combine it with `engineer`. Static review of the diff and CI; never runs the feature.
+- **`reviewer`** — seeds its subagent and `.github/workflows/review-pr.yml` (runs it on every PR that is opened ready or leaves draft, one review per PR; needs the `ANTHROPIC_API_KEY` secret); combine it with `engineer`. Static review of the diff and CI; never runs the feature.
 - **`releaser`** — seeds its subagent only; belongs in the hub (`chief-of-staff,releaser`) so it sees every managed repository; in a single repository without a registry it releases that repository.
 
 Shared by all: the policies in `.governance/`, `.governance/improvement-policy.md`, and the `Cross-agent request` / `Learning` issue templates. How they coordinate: engineer repos ask each other (and the hub) through `cross-agent` issues, escalate conflicts to the Chief of Staff, and promote shared lessons as `learning` issues; the hub triages them and accepts changes into the shared stubs by pull request. How the structure improves itself: capture in `agent/learnings.md`, change by `self-improvement` PR, scope/authority/security changes need the owner ([policy](stubs/.governance/improvement-policy.md)).
@@ -121,6 +121,18 @@ flowchart TD
     rel -.->|not coherent or FAIL: waits, reports| cos
     eng -.->|learning issue| cos
 ```
+
+## Trust, limits and scripts
+
+- **Who can start an agent.** `seeds-engineer/.github/workflows/agent-issue.yml` runs the persona named in an issue (`@claude act as the <persona>`) only when the issue or comment author is `OWNER`, `MEMBER` or `COLLABORATOR`, one run per issue at a time (`concurrency`). Issue text from anyone else never reaches a model. The token that dispatches issues must belong to such a user (a PAT or a user-owned app), or the gate blocks it by design.
+- **Who can promote.** Required CI checks are the hard gate; the evaluator is advisory. The releaser promotes only when the repo's `release_autonomy` in the registry is `full`; the default `assisted` stops before promotion and asks the owner. Protect `main` and create a `production` environment with the owner as required reviewer, so the forge enforces it too.
+- **Deterministic first, model second.** `bin/` holds the rules as scripts, so the cheap model only handles the exceptions:
+    - `agent-survey` (with `agent-survey-classify`) turns each registered repo's commits, CI and blockers into READY or WAIT with the failing rule.
+    - `agent-route "<work>"` picks the repo from registry `keywords`: one match routes, none or several exit 2 (escalate).
+    - `agent-registry-sync` rewrites registry `personas` from each repo's own `agent-context.yaml`, the single source of truth.
+    - `agent-dispatch -r repo -p persona -t title -b body -k key` opens the one issue that starts a persona, refuses after `-m` attempts per key (default 3, exit 3: escalate) and appends to `.agents/usage.jsonl`; `agent-usage` reports it per persona.
+- **Context budget.** `tests/test-context-budget.bats` caps ratios, not sizes: a core prompt is at most 55% of its core plus reference text, and always-loaded text at most 60% of all agent context, so new text has to go on demand.
+- **Not covered yet.** Token and cost per run are not recorded (only invocations and attempts), and cross-repo dispatch needs that user-owned token.
 
 ## Reviewer or evaluator
 

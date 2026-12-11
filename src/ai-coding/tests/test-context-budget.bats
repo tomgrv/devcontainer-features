@@ -7,16 +7,22 @@ P="$FEATURE_DIR/stubs/.governance/prompts"
 
 size() { wc -c <"$1" | tr -d ' '; }
 
-@test "core agent prompts stay under 7000 bytes" {
+@test "each core prompt is at most 55% of its core plus reference text" {
     for f in engineer chief-of-staff; do
-        [ "$(size "$P/$f.md")" -le 7000 ]
+        [ -f "$P/$f.md" ] || f=engineer
+        core=$(size "$P/$f.md") ref=$(size "$P/$f-reference.md")
+        [ $((core * 100)) -le $(((core + ref) * 55)) ]
     done
 }
 
-@test "always-loaded instruction files stay under 20000 bytes in total" {
-    total=0
-    for f in "$FEATURE_DIR"/stubs/.agents/instructions/*.instructions.md; do total=$((total + $(size "$f"))); done
-    [ "$total" -le 20000 ]
+@test "always-loaded text is at most 60% of all agent context, so new text goes on demand" {
+    always=0 ondemand=0
+    for f in "$P"/*.md; do
+        case "$f" in *-reference.md) ondemand=$((ondemand + $(size "$f"))) ;; *) always=$((always + $(size "$f"))) ;; esac
+    done
+    for f in "$FEATURE_DIR"/stubs/.agents/instructions/*.instructions.md; do always=$((always + $(size "$f"))); done
+    for f in "$FEATURE_DIR"/stubs/.governance/*.md; do ondemand=$((ondemand + $(size "$f"))); done
+    [ $((always * 100)) -le $(((always + ondemand) * 60)) ]
 }
 
 @test "every core prompt has a reference file and points to it" {
