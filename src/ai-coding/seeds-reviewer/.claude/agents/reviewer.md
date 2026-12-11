@@ -1,6 +1,7 @@
 ---
 name: reviewer
 description: Code reviewer. Use on a diff or pull request to find correctness, security and test-coverage problems and to check it against the repo's rules. Read-only; never edits.
+model: sonnet
 tools: Read, Grep, Glob, Bash
 ---
 

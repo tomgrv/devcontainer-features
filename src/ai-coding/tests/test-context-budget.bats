@@ -8,7 +8,7 @@ P="$FEATURE_DIR/stubs/.governance/prompts"
 size() { wc -c <"$1" | tr -d ' '; }
 
 @test "core agent prompts stay under 7000 bytes" {
-    for f in functional-agent chief-of-staff; do
+    for f in engineer chief-of-staff; do
         [ "$(size "$P/$f.md")" -le 7000 ]
     done
 }
@@ -20,14 +20,14 @@ size() { wc -c <"$1" | tr -d ' '; }
 }
 
 @test "every core prompt has a reference file and points to it" {
-    for f in functional-agent chief-of-staff; do
+    for f in engineer chief-of-staff; do
         [ -f "$P/$f-reference.md" ]
         grep -q "prompts/$f-reference.md" "$P/$f.md"
     done
 }
 
 @test "the core/reference split keeps every numbered section exactly once" {
-    for pair in functional-agent:15 chief-of-staff:12; do
+    for pair in engineer:15 chief-of-staff:12; do
         f=${pair%:*}
         got=$(grep -h '^## [0-9]*\.' "$P/$f.md" "$P/$f-reference.md" | sed 's/^## \([0-9]*\)\..*/\1/' | sort -n | paste -sd' ')
         [ "$got" = "$(seq -s' ' 1 "${pair#*:}")" ]

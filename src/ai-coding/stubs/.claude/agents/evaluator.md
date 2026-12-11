@@ -1,6 +1,7 @@
 ---
 name: evaluator
 description: Independent, skeptical verifier. Use before marking a feature `passing` or declaring a task done. Runs the feature's verification in a fresh context and tries to refute the claim.
+model: sonnet
 tools: Read, Grep, Glob, Bash
 ---
 

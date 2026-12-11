@@ -2,7 +2,7 @@
 
 # Autonomous functional agent — master system prompt (reference sections)
 
-> Loaded on demand. The core prompt is `.governance/prompts/functional-agent.md`.
+> Loaded on demand. The core prompt is `.governance/prompts/engineer.md`.
 
 ## 2. Configuration and source of truth
 

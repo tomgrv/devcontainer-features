@@ -70,7 +70,7 @@ npm install --save-dev @tomgrv/devcontainer-features-ai-coding
     - `.claude/agents/reviewer.md` (persona `reviewer`) — read-only code reviewer for a diff or PR: bugs, security, missing tests, repo-rule breaches.
     - `.claude/agents/releaser.md` (persona `releaser`) — detects a coherent batch of unreleased commits on develop and releases it via the repo's release workflow, falling back to a gitflow release from develop to main.
 - Agent governance (after the autonomous functional agent master prompt) — opt-in structure for repos worked on by agents:
-    - `.governance/` — `context-policy.md` (30-day freshness, classifications), `decision-policy.md`, `engineering-standards.md`, `agent-context.yaml` (review manifest, all unreviewed), `organisation.md` (from the Chief of Staff prompt, unverified), `strategy.md`/`security-policy.md` as **Missing** placeholders a human fills in, and `prompts/` holding the Chief of Staff and functional-agent master prompts.
+    - `.governance/` — `context-policy.md` (30-day freshness, classifications), `decision-policy.md`, `engineering-standards.md`, `agent-context.yaml` (review manifest, all unreviewed), `organisation.md` (from the Chief of Staff prompt, unverified), `strategy.md`/`security-policy.md` as **Missing** placeholders a human fills in, and `prompts/` holding the Chief of Staff and engineer prompts (core + on-demand reference).
     - `docs/decisions/` — decision-record README and `0000-template.md`.
     - `.agents/instructions/governance.instructions.md` — short always-on rules. Per-repo `agent/` documents (mandate, roadmap, architecture, dependencies, KPIs, procedures) are written locally, not shipped.
 - `CLAUDE.md` — orientation file for Claude Code.
@@ -90,4 +90,6 @@ Skills already work with DeepSeek and any other file-reading coding assistant wi
 
 ## Persona names
 
-Subagents are named by role, one lowercase noun each, so a person or another agent can address them without knowing the repo type: `chief-of-staff`, `engineer`, `reviewer`, `releaser` (chosen with the `persona` option), `evaluator` (all repos). `functional-agent` and `chief-of-staff` stay the names of the two master prompts in `.governance/prompts/`. `harness-evaluator` was renamed `evaluator`; `feature-configure` removes the old stub through `.clean`.
+`stubs/.agents/instructions/team.instructions.md` is the one-screen team contract: who does what, the model tier of each (`model:` in its agent file), what each reads, and the hand-off order engineer → reviewer → evaluator → releaser.
+
+Subagents are named by role, one lowercase noun each, so a person or another agent can address them without knowing the repo type: `chief-of-staff`, `engineer`, `reviewer`, `releaser` (chosen with the `persona` option), `evaluator` (all repos). Each persona with a master prompt shares its name: `.governance/prompts/engineer.md` and `chief-of-staff.md`, each with a `-reference.md` read on demand. `harness-evaluator` was renamed `evaluator`; `feature-configure` removes the old stub through `.clean`.

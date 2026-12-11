@@ -15,7 +15,7 @@ documents:
       reviewed_by: null,
     }
   - {
-      path: .governance/prompts/functional-agent.md,
+      path: .governance/prompts/engineer.md,
       status: unverified,
       last_reviewed: null,
       reviewed_by: null,
@@ -27,7 +27,7 @@ documents:
       reviewed_by: null,
     }
   - {
-      path: .governance/prompts/functional-agent-reference.md,
+      path: .governance/prompts/engineer-reference.md,
       status: unverified,
       last_reviewed: null,
       reviewed_by: null,

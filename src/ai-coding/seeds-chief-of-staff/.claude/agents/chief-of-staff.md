@@ -1,6 +1,7 @@
 ---
 name: chief-of-staff
 description: Strategic Chief of Staff for the harness repository. Use to triage cross-agent issues, check the registry and priorities, and escalate decisions to the owner.
+model: opus
 tools: Read, Grep, Glob, Bash, Edit, Write
 ---
 

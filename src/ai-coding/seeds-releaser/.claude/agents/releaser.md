@@ -1,6 +1,7 @@
 ---
 name: releaser
 description: Release manager. Detects a coherent batch of unreleased commits on develop and releases it through the repo's release workflow, or falls back to a gitflow release from develop to main.
+model: haiku
 tools: Read, Grep, Glob, Bash
 ---
 

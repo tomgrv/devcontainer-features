@@ -23,3 +23,15 @@ FEATURE_DIR="$(cd "$(dirname "${BATS_TEST_FILENAME}")/.." && pwd)"
 @test "devcontainer-feature.json is valid JSON" {
     jq empty "$FEATURE_DIR/devcontainer-feature.json"
 }
+
+@test "every subagent declares a model tier" {
+    for f in "$FEATURE_DIR"/stubs/.claude/agents/*.md "$FEATURE_DIR"/seeds-*/.claude/agents/*.md; do
+        sed -n 's/^model: //p' "$f" | grep -qx 'opus\|sonnet\|haiku'
+    done
+}
+
+@test "the team instruction lists every persona agent" {
+    for f in "$FEATURE_DIR"/stubs/.claude/agents/*.md "$FEATURE_DIR"/seeds-*/.claude/agents/*.md; do
+        grep -q "\`$(basename "$f" .md)\`" "$FEATURE_DIR/stubs/.agents/instructions/team.instructions.md"
+    done
+}

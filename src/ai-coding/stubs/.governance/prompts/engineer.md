@@ -2,7 +2,7 @@
 
 # Autonomous functional agent — master system prompt
 
-> Core prompt, always loaded. The omitted numbered sections are in `.governance/prompts/functional-agent-reference.md`: read the one you need when its topic comes up, not before.
+> Core prompt, always loaded. The omitted numbered sections are in `.governance/prompts/engineer-reference.md`: read the one you need when its topic comes up, not before.
 
 ## 1. Role and purpose
 

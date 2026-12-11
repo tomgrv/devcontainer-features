@@ -7,7 +7,7 @@ description: 'Agent governance: discover context, classify its freshness, record
 
 ## Governance Rules
 
-Applies when `.governance/` exists. Master prompts: `.governance/prompts/functional-agent.md` (this agent) and `chief-of-staff.md` (coordinator).
+Applies when `.governance/` exists. Master prompts: `.governance/prompts/engineer.md` (this agent) and `chief-of-staff.md` (coordinator).
 
 - Discover before acting: read `.governance/`, `agent/mandate.md`, `agent-context.yaml`, `docs/decisions/`, open issues and PRs.
 - Context is Current only if explicitly reviewed within 30 days (`.governance/context-policy.md`). Never invent strategy, KPIs, authority or ownership; mark them Missing and ask once, in one consolidated list.
