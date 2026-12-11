@@ -89,7 +89,7 @@ Skills already work with DeepSeek and any other file-reading coding assistant wi
 
 ## Team workflow
 
-How work moves through the personas. The hub's chief of staff distributes work to the repositories in `registry.yaml`; the engineer there takes it from the queue of issues labelled `persona:engineer`, claims it and delivers a PR that closes it; the reviewer and evaluator gate it, each failed gate sending it back to the engineer. The releaser sits in the hub with a view over every managed repository and releases the coherent ones in `release_after` order.
+How work moves through the personas. The hub's chief of staff distributes work to the repositories in `registry.yaml`; the engineer there is triggered directly by the issue (an `@claude` first line, no queue, no claim step) and delivers a PR that closes it; the reviewer and evaluator gate it, each failed gate sending it back to the engineer. The releaser sits in the hub with a view over every managed repository and triggers the release of the coherent ones in `release_after` order; the release steps themselves run in the managed repository.
 
 ```mermaid
 flowchart TD
@@ -103,23 +103,24 @@ flowchart TD
         cos --> prio
         rel -->|reads repos, release order| reg
     end
-    cos -->|issue: cross-agent + persona:engineer<br/>repo whose scope fits| issue[Issue in managed repo]
-    cos -.->|none or two fit| owner
+    cos -.->|none or two repos fit| owner
+    cos ==>|issue with @claude trigger<br/>repo whose scope fits| eng
     subgraph repo[Managed repository]
-        issue -->|claim: assign + comment| eng[engineer<br/>sonnet]
+        eng[engineer<br/>sonnet]
         eng -->|PR: Closes issue| rev[reviewer<br/>sonnet]
         rev -->|blocking findings| eng
         rev -->|no blockers| ev[evaluator<br/>sonnet]
         ev -->|FAIL, gaps| eng
         ev -->|PASS with evidence| merged[Merged on develop]
+        wf{Release workflow<br/>in this repo?}
+        wf -->|yes| run[gh workflow run, dry run first]
+        wf -->|no| flow[PR develop to main,<br/>merge when checks pass]
+        run --> done([Released and verified on the forge])
+        flow --> done
     end
     merged -->|survey: unreleased commits, CI| rel
-    rel -->|coherent batch| wf{Release workflow<br/>in that repo?}
+    rel ==>|coherent batch: trigger| wf
     rel -.->|not coherent: waits, reports| cos
-    wf -->|yes| run[gh workflow run, dry run first]
-    wf -->|no| flow[PR develop to main,<br/>merge when checks pass]
-    run --> done([Released and verified on the forge])
-    flow --> done
     eng -.->|learning issue| cos
 ```
 

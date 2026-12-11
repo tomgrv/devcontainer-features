@@ -53,14 +53,5 @@ echo "Red CI on the forge = broken baseline: fix it before new work."
 
 echo "### Repo rules (read before editing)"
 ls CLAUDE.md AGENTS.md .agents/instructions/*.instructions.md 2>/dev/null
-case ",$persona," in
-*,engineer,*)
-    echo "### Work queue (issues labelled persona:engineer)"
-    case "$forge" in
-    GitHub) command -v gh >/dev/null 2>&1 && gh issue list --label persona:engineer --limit 5 --json number,title,assignees --jq '.[] | "#\(.number) \(.title) [\(([.assignees[].login] | join(",")) | if . == "" then "unassigned" else . end)]"' 2>/dev/null ;;
-    GitLab) command -v glab >/dev/null 2>&1 && glab issue list --label persona:engineer --per-page 5 2>/dev/null ;;
-    esac
-    ;;
-esac
 echo "### Recent commits"
 git log --oneline -5 2>/dev/null
