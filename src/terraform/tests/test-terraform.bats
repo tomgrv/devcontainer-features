@@ -60,11 +60,7 @@ WF="$DIR/stubs/.github/workflows/release-terraform.yml"
     grep -q 'var-file=tenants/common.tfvars -var-file=$t/tenant.tfvars -out=$t/tenant.tfplan' "$WF"
 }
 
-@test "workflow reads the terraform root from package.json config.terraform.root like tf" {
-    grep -q "config.terraform.root" "$WF"
-}
-
-@test "workflow still reads the legacy config.terraform.path like tf, with a warning" {
-    grep -q "config.terraform.path" "$WF"
-    grep -q "::warning::" "$WF"
+@test "workflow reads the terraform root like tf: zz-key config.terraform.root, then the legacy path" {
+    grep -q "zz-key package.json config.terraform.root config.terraform.path" "$WF"
+    grep -q "setup-scripts@v5" "$WF"
 }

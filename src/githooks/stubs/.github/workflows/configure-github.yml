@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   configure-github:
+    name: Configure repository
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # Secrets cannot be tested in an `if`, but an env var set from one can, at step level.
@@ -50,6 +51,20 @@ jobs:
               delete_branch_on_merge: true,
               has_issues: false,
               has_projects: false,
+            });
+
+      - name: Turn off CodeQL default setup
+        if: ${{ env.KLICKSPLIT_CLIENT_ID != '' }}
+        # Needs the app's code scanning (security_events) write permission; not worth failing the run over.
+        continue-on-error: true
+        uses: actions/github-script@v9
+        with:
+          github-token: ${{ steps.app-token.outputs.token }}
+          script: |
+            await github.request('PATCH /repos/{owner}/{repo}/code-scanning/default-setup', {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'not-configured',
             });
 
       - name: Restrict main to GitHub bot
