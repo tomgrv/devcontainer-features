@@ -39,7 +39,7 @@ deploy() {
 @test "engineer seeds agent docs and agent, not hub files" {
     run deploy engineer
     [ "$status" -eq 0 ]
-    for f in agent/mandate.md agent/roadmap.md agent/kpis.md agent/learnings.md .claude/agents/engineer.md .agents/instructions/persona.instructions.md; do
+    for f in agent/mandate.md agent/roadmap.md agent/kpis.md agent/learnings.md .claude/agents/engineer.md .agents/instructions/persona-engineer.instructions.md; do
         [ -f "$f" ]
     done
     [ ! -e .governance/registry.yaml ] && [ ! -e .claude/agents/chief-of-staff.md ]
@@ -56,8 +56,8 @@ deploy() {
     [ "$(yq .persona .governance/agent-context.yaml)" = chief-of-staff ]
     run yq '.documents[] | select(.path == ".governance/registry.yaml") | .status' .governance/agent-context.yaml
     [ "$output" = missing ]
-    # the registry is valid YAML with no invented agents
-    [ "$(yq '.agents | length' .governance/registry.yaml)" = 0 ]
+    # the registry is valid YAML with no invented repositories
+    [ "$(yq '.repositories | length' .governance/registry.yaml)" = 0 ]
 }
 
 @test "unknown persona fails at install without touching the repo" {
@@ -92,6 +92,15 @@ deploy() {
     [ -f .claude/agents/engineer.md ] && [ -f .claude/agents/reviewer.md ]
     [ ! -e .claude/agents/releaser.md ]
     [ "$(yq .persona .governance/agent-context.yaml)" = engineer,reviewer ]
+}
+
+@test "a repo can hold chief-of-staff and engineer together without file collisions" {
+    run deploy chief-of-staff,engineer
+    [ "$status" -eq 0 ]
+    for f in .governance/mandate.md agent/mandate.md .governance/registry.yaml .claude/agents/chief-of-staff.md .claude/agents/engineer.md .agents/instructions/persona-chief-of-staff.instructions.md .agents/instructions/persona-engineer.instructions.md; do
+        [ -f "$f" ]
+    done
+    [ "$(yq .persona .governance/agent-context.yaml)" = chief-of-staff,engineer ]
 }
 
 @test "option is declared as persona with an engineer default" {

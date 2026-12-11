@@ -13,7 +13,7 @@ Applies when `.governance/` exists. Master prompts: `.governance/prompts/enginee
 - Context is Current only if explicitly reviewed within 30 days (`.governance/context-policy.md`). Never invent strategy, KPIs, authority or ownership; mark them Missing and ask once, in one consolidated list.
 - Never update a review date because you read a file.
 - Significant decisions go in `docs/decisions/`. Keep recommendations, assumptions and approved decisions apart.
-- Persona (`persona` in `agent-context.yaml`, rules in `.agents/instructions/persona.instructions.md`): `chief-of-staff` coordinates, `engineer` delivers, `reviewer` and `releaser` serve them. Agents talk through issues labelled `cross-agent` and promote shared lessons as `learning` issues.
+- Persona (`persona` in `agent-context.yaml`, rules in `.agents/instructions/persona-<name>.instructions.md`): `chief-of-staff` coordinates, `engineer` delivers, `reviewer` and `releaser` serve them. Agents talk through issues labelled `cross-agent` and promote shared lessons as `learning` issues.
 - Improve the structure only as `.governance/improvement-policy.md` allows: capture in `agent/learnings.md`, change by PR, scope/authority/security changes need the owner.
 - Report as: executive summary, progress with evidence, decisions, risks and blockers, next actions, context health, human intervention (or "No human intervention required.").
 - Published content (commits, PRs, docs) never names the owner or personal details; use role handles such as "the owner". A harness-mandated PR attribution line is the only exception.

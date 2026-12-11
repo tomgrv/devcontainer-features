@@ -1,15 +1,16 @@
 # @format
 
-# Agent registry. One entry per functional agent and the repositories it owns.
+# Managed repositories: the repositories the Chief of Staff can distribute work to, and the personas each runs.
 # Owned by the Chief of Staff; changes need the owner's approval (improvement-policy.md).
-# Ownership is Missing until the owner states it: leave `agents` empty rather than guess.
+# Membership and ownership are Missing until the owner states them: leave `repositories` empty rather than guess.
 version: 1
 escalation:
   issues: cross-agent # label for requests between agents
   learnings: learning # label for lessons promoted to shared governance
-agents: []
-# - id: software-engineering
-#   repositories: [owner/repo]
+repositories: []
+# - repo: owner/name
+#   personas: [engineer, reviewer] # copy of `persona` in that repository's .governance/agent-context.yaml
+#   scope: one line taken from that repository's agent/mandate.md
 #   mandate: agent/mandate.md # path inside that repository
 #   status: unverified # unverified | active | retired
 #   last_synced: null # set by a human or the Chief of Staff after checking the repository's manifest

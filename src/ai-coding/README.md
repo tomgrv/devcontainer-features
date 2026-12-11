@@ -24,10 +24,10 @@ Other features can opt into skills too: `dependsOn` this feature, ship a `stubs/
 "ghcr.io/tomgrv/devcontainer-features/ai-coding:11": { "persona": "chief-of-staff" }
 ```
 
-The option value is the persona name; each name selects the `seeds-<persona>/` and `stubs-<persona>/` folders. A repo can combine personas, for example `engineer,reviewer`.
+The option value is the persona name; each name selects the `seeds-<persona>/` and `stubs-<persona>/` folders. A repo can combine personas, for example `engineer,reviewer` or `chief-of-staff,engineer`: every persona seeds files under its own name, so combining never collides.
 
-- **`engineer`** — a repo that delivers within a mandate. Seeds `agent/` (mandate, roadmap, architecture, dependencies, kpis, operating-procedures, learnings), the `engineer` Claude subagent and `persona.instructions.md`. Governance comes from the hub named in `.governance/agent-context.yaml` (`governance_source.repository`).
-- **`chief-of-staff`** — the governance hub, home of the Strategic Chief of Staff. Seeds `agent/mandate.md` + `learnings.md`, `.governance/registry.yaml` (who owns which repo), `.governance/priorities.md`, the `chief-of-staff` subagent and `persona.instructions.md`.
+- **`engineer`** — a repo that delivers within a mandate. Seeds `agent/` (mandate, roadmap, architecture, dependencies, kpis, operating-procedures, learnings), the `engineer` Claude subagent and `persona-engineer.instructions.md`. Governance comes from the hub named in `.governance/agent-context.yaml` (`governance_source.repository`).
+- **`chief-of-staff`** — the governance hub, home of the Strategic Chief of Staff. Seeds `.governance/mandate.md`, `agent/learnings.md`, `.governance/registry.yaml` (the managed repositories it can distribute work to, each with its personas; the chief opens a `cross-agent` issue in the repository whose scope fits, or escalates to the owner when none or two fit), `.governance/priorities.md`, the `chief-of-staff` subagent and `persona-engineer.instructions.md`.
 - **`reviewer`**, **`releaser`** — seed their subagent only; combine them with one of the two above.
 
 Shared by all: the policies in `.governance/`, `.governance/improvement-policy.md`, and the `Cross-agent request` / `Learning` issue templates. How they coordinate: engineer repos ask each other (and the hub) through `cross-agent` issues, escalate conflicts to the Chief of Staff, and promote shared lessons as `learning` issues; the hub triages them and accepts changes into the shared stubs by pull request. How the structure improves itself: capture in `agent/learnings.md`, change by `self-improvement` PR, scope/authority/security changes need the owner ([policy](stubs/.governance/improvement-policy.md)).

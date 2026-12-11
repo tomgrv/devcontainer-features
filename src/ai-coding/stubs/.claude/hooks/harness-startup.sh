@@ -20,7 +20,7 @@ cd "$root" || exit 0
 }
 # Persona(s) chosen by the ai-coding persona option (engineer, chief-of-staff, reviewer, releaser).
 persona=$(sed -n 's/^persona: *//p' .governance/agent-context.yaml 2>/dev/null | head -n 1)
-[ -n "$persona" ] && echo "## Persona: $persona (rules: .agents/instructions/persona.instructions.md)"
+[ -n "$persona" ] && echo "## Persona: $persona (rules: .agents/instructions/persona-<name>.instructions.md)"
 [ -f .agents/progress.md ] || [ -f .agents/features.json ] || exit 0
 
 echo "## Harness state ($PWD)"
