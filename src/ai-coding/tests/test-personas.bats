@@ -15,7 +15,7 @@ FEATURE_DIR="$(cd "$(dirname "${BATS_TEST_FILENAME}")/.." && pwd)"
     grep -q '^DEL .claude/agents/harness-evaluator.md$' "$FEATURE_DIR/stubs/.clean"
 }
 
-@test "tester and releaser ship for every repo type" {
-    [ -f "$FEATURE_DIR/stubs/.claude/agents/tester.md" ]
+@test "reviewer and releaser ship for every repo type" {
+    [ -f "$FEATURE_DIR/stubs/.claude/agents/reviewer.md" ]
     [ -f "$FEATURE_DIR/stubs/.claude/agents/releaser.md" ]
 }
