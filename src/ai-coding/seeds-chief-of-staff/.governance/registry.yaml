@@ -12,5 +12,6 @@ repositories: []
 #   personas: [engineer, reviewer] # copy of `persona` in that repository's .governance/agent-context.yaml
 #   scope: one line taken from that repository's agent/mandate.md
 #   mandate: agent/mandate.md # path inside that repository
+#   release_after: [] # repos (owner/name) that must be released before this one
 #   status: unverified # unverified | active | retired
 #   last_synced: null # set by a human or the Chief of Staff after checking the repository's manifest
