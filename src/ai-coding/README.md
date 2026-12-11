@@ -86,6 +86,40 @@ Skills already work with DeepSeek and any other file-reading coding assistant wi
 
 `.claude/hooks/configure-skills.sh` requires `jq` on `PATH` (and `npx`/Node.js for the skills-install step); if either is missing, or root `ai-coding.json` isn't found, it logs a warning and exits cleanly rather than failing the session.
 
+## Team workflow
+
+How work moves through the personas. The hub's chief of staff distributes work to the repositories in `registry.yaml`; inside a repository, work passes engineer, reviewer, evaluator, releaser, with each failed gate sending it back to the engineer.
+
+```mermaid
+flowchart TD
+    owner([Owner]) -->|strategy, priorities| cos
+    subgraph hub[Hub repository: chief-of-staff]
+        cos[chief-of-staff<br/>opus]
+        reg[(registry.yaml<br/>managed repos + personas)]
+        prio[priorities.md]
+        cos <--> reg
+        cos --> prio
+    end
+    cos -->|cross-agent issue<br/>repo whose scope fits| issue[Issue in managed repo]
+    cos -.->|none or two fit| owner
+    subgraph repo[Managed repository]
+        issue --> eng[engineer<br/>sonnet]
+        eng -->|PR| rev[reviewer<br/>sonnet]
+        rev -->|blocking findings| eng
+        rev -->|no blockers| ev[evaluator<br/>sonnet]
+        ev -->|FAIL, gaps| eng
+        ev -->|PASS with evidence| merged[Merged on develop]
+        merged --> rel[releaser<br/>haiku]
+    end
+    rel -->|coherent batch| wf{Release workflow<br/>exists?}
+    rel -.->|not coherent: stop, report| eng
+    wf -->|yes| run[Trigger it, dry run first]
+    wf -->|no| flow[git release-beta, then release-prod<br/>develop to main]
+    run --> done([Released and verified on the forge])
+    flow --> done
+    eng -.->|learning issue| cos
+```
+
 ## Persona names
 
 `stubs/.agents/instructions/team.instructions.md` is the one-screen team contract: who does what, the model tier of each (`model:` in its agent file), what each reads, and the hand-off order engineer → reviewer → evaluator → releaser.
