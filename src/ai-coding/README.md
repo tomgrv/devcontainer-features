@@ -134,6 +134,24 @@ flowchart TD
 - **Context budget.** `tests/test-context-budget.bats` caps ratios, not sizes: a core prompt is at most 55% of its core plus reference text, and always-loaded text at most 60% of all agent context, so new text has to go on demand.
 - **Not covered yet.** Token and cost per run are not recorded (only invocations and attempts), and cross-repo dispatch needs that user-owned token.
 
+## One source, every tool
+
+The persona files live once, in `.claude/agents/<name>.md`. `persona-sync` (run by `configure-persona.sh`, or by hand; `-c` only checks) generates the rest, and a test fails when they drift:
+
+| Tool           | What it reads                                          | How it is covered                                                                                                                                                   |
+| -------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude Code    | `.claude/agents/`                                      | the source                                                                                                                                                          |
+| Cursor         | `.cursor/agents/`, and `.claude/agents/` as a fallback | the source, no copy needed ([docs](https://cursor.com/docs/subagents))                                                                                              |
+| GitHub Copilot | `.github/agents/<name>.agent.md`, `AGENTS.md`          | generated, tools mapped to Copilot aliases (`read`, `search`, `execute`, `edit`) ([docs](https://docs.github.com/en/copilot/reference/custom-agents-configuration)) |
+| Antigravity    | `AGENTS.md`, `GEMINI.md`, `.agents/rules/`             | the generated `AGENTS.md` persona index ([docs](https://antigravity.google/docs/rules))                                                                             |
+| Mistral Vibe   | not verified                                           | not covered                                                                                                                                                         |
+
+Antigravity documents no agent-definition schema, so for it a persona is an index entry that points at the source file. The Copilot tool aliases and the Cursor fallback come from documentation snippets and have not been exercised against the tools.
+
+## GitHub and GitLab
+
+The hub scripts go through `agent-forge-*` (tag, subjects, ci, blockers, attempts, issue, manifest), which use `gh` or `glab` per repository: `AGENT_FORGE`, else the registry entry's `forge`, else `github`. Survey, routing, registry sync and dispatch therefore work on both. Not covered on GitLab: the agent trigger (`agent-issue.yml` and `Review PR` are GitHub Actions) has no shipped equivalent, so a dispatched issue there needs a CI job or webhook of your own to start the persona, and the release gate runs the same way.
+
 ## Reviewer or evaluator
 
 |            | reviewer                                  | evaluator                                                                                                 |

@@ -18,7 +18,7 @@ registry=${registry:-.governance/registry.yaml}
 now=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 for r in $(yq '.repositories[].repo' "$registry"); do
-    manifest=$(gh api "repos/$r/contents/.governance/agent-context.yaml" --jq .content 2>/dev/null | base64 -d 2>/dev/null || true)
+    manifest=$(agent-forge-manifest "$r" 2>/dev/null || true)
     persona=$(printf '%s\n' "$manifest" | yq '.persona // ""' 2>/dev/null || true)
     if [ -z "$persona" ]; then
         zz-log w "{B $r}: no persona in its manifest, entry left unchanged"

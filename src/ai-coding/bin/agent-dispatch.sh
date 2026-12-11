@@ -24,7 +24,7 @@ log=${log:-.agents/usage.jsonl}
     exit 1
 }
 
-attempts=$(gh issue list -R "$repo" --state all --search "\"agent-task: $key\" in:body" --json number --jq length 2>/dev/null || echo 0)
+attempts=$(agent-forge-attempts "$repo" "$key")
 if [ "$attempts" -ge "$max" ]; then
     zz-log e "Task {B $key} already has $attempts attempts (cap $max): escalate to the owner"
     exit 3
@@ -41,7 +41,7 @@ trap 'rm -f "$tmp"' EXIT
     echo "<!-- agent-task: $key attempt: $attempt -->"
 } >"$tmp"
 
-url=$(gh issue create -R "$repo" --title "$title" --label cross-agent --body-file "$tmp")
+url=$(agent-forge-issue "$repo" "$title" "$tmp")
 mkdir -p "$(dirname "$log")"
 printf '{"ts":"%s","repo":"%s","persona":"%s","key":"%s","attempt":%s,"issue":"%s"}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$repo" "$persona" "$key" "$attempt" "$url" >>"$log"
 echo "$url"
