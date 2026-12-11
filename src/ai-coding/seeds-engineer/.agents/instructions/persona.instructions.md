@@ -1,11 +1,11 @@
 ---
 applyTo: '**'
-description: 'This repository is functional: it delivers within its mandate and reports to the hub.'
+description: 'This repository has the engineer persona: it delivers within its mandate and reports to the hub.'
 ---
 
 <!-- @format -->
 
-## Repository type: functional
+## Persona: engineer
 
 - Follow `.governance/prompts/functional-agent.md`. Your scope is `agent/mandate.md`; never act outside it.
 - Governance, strategy and shared priorities live in the hub (`governance_source.repository`). If it is null, say so in the clarification request instead of guessing.

@@ -15,7 +15,11 @@ FEATURE_DIR="$(cd "$(dirname "${BATS_TEST_FILENAME}")/.." && pwd)"
     grep -q '^DEL .claude/agents/harness-evaluator.md$' "$FEATURE_DIR/stubs/.clean"
 }
 
-@test "reviewer and releaser ship for every repo type" {
-    [ -f "$FEATURE_DIR/stubs/.claude/agents/reviewer.md" ]
-    [ -f "$FEATURE_DIR/stubs/.claude/agents/releaser.md" ]
+@test "reviewer and releaser ship as personas of their own" {
+    [ -f "$FEATURE_DIR/seeds-reviewer/.claude/agents/reviewer.md" ]
+    [ -f "$FEATURE_DIR/seeds-releaser/.claude/agents/releaser.md" ]
+}
+
+@test "devcontainer-feature.json is valid JSON" {
+    jq empty "$FEATURE_DIR/devcontainer-feature.json"
 }

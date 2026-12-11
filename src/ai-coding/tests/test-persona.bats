@@ -1,6 +1,6 @@
 #!/usr/bin/env bats
-# Covers the repoType option end to end: install.sh passes it to feature-install -v, feature-configure
-# deploys seeds/ + seeds-<type>/ (copy-if-absent), configure-repotype.sh records the type in the manifest.
+# Covers the persona option end to end: install.sh passes it to feature-install -v, feature-configure
+# deploys seeds/ + seeds-<persona>/ (copy-if-absent), configure-persona.sh records the persona in the manifest.
 # Needs the zz-* suite, feature-install/feature-configure with variant support (tomgrv/scripts) and mikefarah yq.
 
 FEATURE_DIR="$(cd "$(dirname "${BATS_TEST_FILENAME}")/.." && pwd)"
@@ -12,7 +12,7 @@ setup() {
     SRC="$TEST_DIR/src" # the feature as devcontainers unpacks it, minus stubs and the skills script
     TARGET="$TEST_DIR/share" # stands in for /usr/local/share/ai-coding
     mkdir -p "$SRC" "$TEST_DIR/repo"
-    cp -a "$FEATURE_DIR"/seeds "$FEATURE_DIR"/seeds-* "$FEATURE_DIR"/configure-repotype.sh "$SRC/"
+    cp -a "$FEATURE_DIR"/seeds "$FEATURE_DIR"/seeds-* "$FEATURE_DIR"/configure-persona.sh "$SRC/"
     unset REPOTYPE
     cd "$TEST_DIR/repo"
     git init -q
@@ -32,42 +32,48 @@ deploy() {
         feature-configure -s "$TARGET" ai-coding >/dev/null
 }
 
-@test "install.sh passes repoType (default functional) to feature-install" {
-    grep -q 'feature-install -v "${REPOTYPE:-functional}"' "$FEATURE_DIR/install.sh"
+@test "install.sh passes the persona to feature-install, repoType is a deprecated alias" {
+    grep -q 'feature-install -v "$persona"' "$FEATURE_DIR/install.sh"
+    run env -u PERSONA -u REPOTYPE sh -c "sed 's/^feature-install/echo/' '$FEATURE_DIR/install.sh' | sh"
+    [[ "$output" == "-v engineer"* ]]
+    run env REPOTYPE=harness sh -c "sed 's/^feature-install/echo/' '$FEATURE_DIR/install.sh' | sh"
+    [[ "$output" == "-v chief-of-staff"* ]]
+    run env REPOTYPE=harness PERSONA=reviewer sh -c "sed 's/^feature-install/echo/' '$FEATURE_DIR/install.sh' | sh"
+    [[ "$output" == "-v reviewer"* ]]
 }
 
-@test "functional seeds agent docs and agent, not hub files" {
-    run deploy functional
+@test "engineer seeds agent docs and agent, not hub files" {
+    run deploy engineer
     [ "$status" -eq 0 ]
-    for f in agent/mandate.md agent/roadmap.md agent/kpis.md agent/learnings.md .claude/agents/engineer.md .agents/instructions/repo-type.instructions.md; do
+    for f in agent/mandate.md agent/roadmap.md agent/kpis.md agent/learnings.md .claude/agents/engineer.md .agents/instructions/persona.instructions.md; do
         [ -f "$f" ]
     done
     [ ! -e .governance/registry.yaml ] && [ ! -e .claude/agents/chief-of-staff.md ]
-    [ "$(yq .repo_type .governance/agent-context.yaml)" = functional ]
+    [ "$(yq .persona .governance/agent-context.yaml)" = engineer ]
 }
 
-@test "harness seeds registry, priorities and chief of staff, listed in the manifest" {
-    run deploy harness
+@test "chief-of-staff seeds registry, priorities and chief of staff, listed in the manifest" {
+    run deploy chief-of-staff
     [ "$status" -eq 0 ]
     for f in .governance/registry.yaml .governance/priorities.md .claude/agents/chief-of-staff.md agent/learnings.md; do
         [ -f "$f" ]
     done
     [ ! -e .claude/agents/engineer.md ]
-    [ "$(yq .repo_type .governance/agent-context.yaml)" = harness ]
+    [ "$(yq .persona .governance/agent-context.yaml)" = chief-of-staff ]
     run yq '.documents[] | select(.path == ".governance/registry.yaml") | .status' .governance/agent-context.yaml
     [ "$output" = missing ]
     # the registry is valid YAML with no invented agents
     [ "$(yq '.agents | length' .governance/registry.yaml)" = 0 ]
 }
 
-@test "unknown type fails at install without touching the repo" {
+@test "unknown persona fails at install without touching the repo" {
     run feature-install -s "$SRC" -t "$TARGET" -v nope "$SRC/install.sh"
     [ "$status" -ne 0 ]
     [ ! -e agent ]
 }
 
 @test "idempotent: never overwrites edits or review fields, no duplicate manifest entries" {
-    deploy functional
+    deploy engineer
     echo "# mine" >>agent/mandate.md
     yq -i '(.documents[] | select(.path == "agent/learnings.md") | .last_reviewed) = "2026-12-01"' .governance/agent-context.yaml
     run feature-configure -s "$TARGET" ai-coding
@@ -77,16 +83,25 @@ deploy() {
     [ "$(yq '.documents[] | select(.path == "agent/learnings.md") | .last_reviewed' .governance/agent-context.yaml)" = 2026-12-01 ]
 }
 
-@test "startup hook prints the repo type" {
-    deploy functional
+@test "startup hook prints the persona" {
+    deploy engineer
     mkdir -p .claude/hooks
     cp "$FEATURE_DIR"/stubs/.claude/hooks/harness-startup.sh .claude/hooks/
     echo x >seed && git add seed && git commit -qm seed
     run sh .claude/hooks/harness-startup.sh
-    [[ "$output" == *"Repository type: functional"* ]]
+    [[ "$output" == *"Persona: engineer"* ]]
 }
 
-@test "option is declared with both values and a functional default" {
-    run jq -r '.options.repoType | "\(.default) \(.enum | join(","))"' "$FEATURE_DIR/devcontainer-feature.json"
-    [ "$output" = "functional functional,harness" ]
+@test "personas combine: engineer plus reviewer seeds both agents" {
+    run deploy engineer,reviewer
+    [ "$status" -eq 0 ]
+    [ -f .claude/agents/engineer.md ] && [ -f .claude/agents/reviewer.md ]
+    [ ! -e .claude/agents/releaser.md ]
+    [ "$(yq .persona .governance/agent-context.yaml)" = engineer,reviewer ]
+}
+
+@test "option is declared as persona with an engineer default, repoType kept as alias" {
+    run jq -r '"\(.options.persona.default) \(.options.repoType.default)"' "$FEATURE_DIR/devcontainer-feature.json"
+    [ "$status" -eq 0 ]
+    [ "$output" = "engineer functional" ]
 }

@@ -4,7 +4,7 @@
 
 Status: **Missing**. Placeholder: the owner or the Chief of Staff states the facts below; agents do not invent them. Changes need human approval ([improvement policy](../.governance/improvement-policy.md)).
 
-- **Repository type:** functional (owns delivery in this repository; governance comes from the hub).
+- **Persona:** engineer (owns delivery in this repository; governance comes from the hub).
 - **Mission:** Missing.
 - **Scope and explicit exclusions:** Missing.
 - **Decision authority:** Missing. Default: act within the repository, escalate everything else.
