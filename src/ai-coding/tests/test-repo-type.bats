@@ -39,7 +39,7 @@ deploy() {
 @test "functional seeds agent docs and agent, not hub files" {
     run deploy functional
     [ "$status" -eq 0 ]
-    for f in agent/mandate.md agent/roadmap.md agent/kpis.md agent/learnings.md .claude/agents/functional-agent.md .agents/instructions/repo-type.instructions.md; do
+    for f in agent/mandate.md agent/roadmap.md agent/kpis.md agent/learnings.md .claude/agents/engineer.md .agents/instructions/repo-type.instructions.md; do
         [ -f "$f" ]
     done
     [ ! -e .governance/registry.yaml ] && [ ! -e .claude/agents/chief-of-staff.md ]
@@ -52,7 +52,7 @@ deploy() {
     for f in .governance/registry.yaml .governance/priorities.md .claude/agents/chief-of-staff.md agent/learnings.md; do
         [ -f "$f" ]
     done
-    [ ! -e .claude/agents/functional-agent.md ]
+    [ ! -e .claude/agents/engineer.md ]
     [ "$(yq .repo_type .governance/agent-context.yaml)" = harness ]
     run yq '.documents[] | select(.path == ".governance/registry.yaml") | .status' .governance/agent-context.yaml
     [ "$output" = missing ]
