@@ -21,6 +21,18 @@ documents:
       reviewed_by: null,
     }
   - {
+      path: .governance/prompts/chief-of-staff-reference.md,
+      status: unverified,
+      last_reviewed: null,
+      reviewed_by: null,
+    }
+  - {
+      path: .governance/prompts/functional-agent-reference.md,
+      status: unverified,
+      last_reviewed: null,
+      reviewed_by: null,
+    }
+  - {
       path: .governance/organisation.md,
       status: unverified,
       last_reviewed: null,
