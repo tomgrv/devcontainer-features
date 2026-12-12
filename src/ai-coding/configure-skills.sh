@@ -33,12 +33,18 @@ if [ -f "$source/config/skills.json" ]; then
     master_agents=$(jq -r '.agents // [] | join(",")' "$source/config/skills.json")
 
     # list all skills in skills.json as "skill global"
-    for entry in $(jq -r '.skills[] | "\(.package);\(.global);\(.agents // [] | join(","))"' "$source/config/skills.json"); do
+    for entry in $(jq -r '.skills[] | "\(.package);\(.global);\(.agents // [] | join(","));\(.skills // [] | join(","))"' "$source/config/skills.json"); do
         
         # Extract package, global, and sub_agents from the entry
         package=$(echo "$entry" | cut -d';' -f1)
         global=$(echo "$entry" | cut -d';' -f2)
         sub_agents=$(echo "$entry" | cut -d';' -f3)
+        # Optional "skills" list: install only these skills from the package instead of all of them
+        only=$(echo "$entry" | cut -d';' -f4)
+        skill_args="--skill *"
+        if [ -n "$only" ]; then
+            skill_args=$(echo "$only" | tr ',' '\n' | sed 's/^/--skill /' | tr '\n' ' ')
+        fi
 
         if echo "$installed_skills" | grep -q "^$package$"; then
             zz-log i "Skill {B $package} is already installed, skipping..."
@@ -82,7 +88,9 @@ if [ -f "$source/config/skills.json" ]; then
         fi
 
         zz-log i "Installing skill {B $package} in {Purple ${scope:-project}} scope with agents: {Cyan $agents}..."
-        npx --yes skills add "$package" ${scope} --yes  --skill '*' --agent $agents
+        set -f # keep the literal "*" in $skill_args from globbing
+        npx --yes skills add "$package" ${scope} --yes $skill_args --agent $agents
+        set +f
         zz-log - "Installed skill {B $package} in {Purple ${scope:-project}} scope"
       
     done
