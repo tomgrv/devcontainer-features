@@ -1,5 +1,20 @@
 # Changelog
 
+## 11.17.0 (2026-12-12)
+
+*Commits from: v11.16.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v11.16.0' into develop ([70b08eb](https://github.com/tomgrv/devcontainer-features/commit/70b08eb5ad760b351f292d796034058d34eb72b7))
+### 📦 devcontainer-features-ai-coding changes
+
+#### Bug Fixes
+
+- 🐛 tag feature releases on main, not develop (#298) ([16325e2](https://github.com/tomgrv/devcontainer-features/commit/16325e2948765b66c36e59e67634b1cffaaa135c))
+
 ## 11.16.0 (2026-12-12)
 
 *Commits from: v11.15.0..HEAD*
@@ -2915,6 +2930,7 @@ _Commits from: v5.25.0..HEAD_
 
 - ✨ add githook ([ab4c1fc](https://github.com/tomgrv/devcontainer-features/commit/ab4c1fc5eb4f712ed2009baf9a3cadb11097c7b5))
 - add features ([4b26d9d](https://github.com/tomgrv/devcontainer-features/commit/4b26d9d876caffb15078a6baaabf76d1a2707e6f))
+
 
 
 
