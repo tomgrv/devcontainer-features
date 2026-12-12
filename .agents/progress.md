@@ -6,8 +6,8 @@ Session log for long-running agent work (harness: `.agents/skills/harness`). Rea
 
 - Standard startup: `SessionStart` hook (prints this state and the forge CI status; deps come from the devcontainer features)
 - Standard verification: CI on the forge (`Tests green` in `.github/workflows/test-workspaces.yaml` runs every workspace); locally `bats -r tests src`
-- Active feature: `gov-001` (governance structure, in review). Highest-priority actionable feature otherwise: `release-001` (`ci-001` is blocked on repo secrets)
-- Current blocker: `KLICKSPLIT_CLIENT_ID` / `KLICKSPLIT_APP_KEY` not set, so `configure-github` cannot make `Tests green` required on `develop`
+- Active feature: `gov-001` (governance structure, in review). Highest-priority actionable feature otherwise: `release-001` (`ci-001` is blocked on the Klicksplit service)
+- Current blocker: the Klicksplit service (flekskit module, `KLICKSPLIT_URL` repository variable) is not deployed or configured, so `configure-github` cannot make `Tests green` required on `develop`. The workflows no longer read `KLICKSPLIT_CLIENT_ID` / `KLICKSPLIT_APP_KEY`
 
 ## Session Log
 
@@ -68,4 +68,4 @@ Session log for long-running agent work (harness: `.agents/skills/harness`). Rea
 - Known risk or unresolved issue: `Stop` hook blocks once per stop on a dirty tree without a progress update
 - Follow-up (same session): generic conventions (minimal changes, Conventional Commits, branch/PR, format, tests) added to `harness.instructions.md`.
 - Follow-up: state moved to `.agents/progress.md` + `.agents/features.json`; `init.sh` removed. Per review, the startup hook no longer runs repo-controlled commands: it prints the branch's CI status from the dev forge (`gh` / `glab` / `az`) instead of a `baseline` command. Harness skill registered in `src/ai-coding/config/skills.json` for consumers.
-- Next best step: set the Klicksplit secrets (or the branch rule by hand), then loop-engineering skill (`harness-002`)
+- Next best step: deploy the flekskit Klicksplit module and set `KLICKSPLIT_URL` (or the branch rule by hand), then loop-engineering skill (`harness-002`)

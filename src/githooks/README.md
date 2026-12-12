@@ -98,7 +98,7 @@ Consumer repos get these deployed workflows under `.github/workflows/`. Each has
 - `validate-pr-vulnerabilities.yml` — scans the PR with [Trivy](https://github.com/aquasecurity/trivy-action) (dependencies, IaC misconfigurations, secrets) when the PR is marked ready for review, and fails on fixable HIGH/CRITICAL findings, which it lists in the job log and run summary. It then uploads a SARIF report to the Security tab; that upload is non-fatal, so private repos without GitHub Advanced Security stay green when the scan is clean. The action is pinned to a commit.
 - `update-labels.yml` — weekly sync of `.github/labels.json` to the repository labels (needs only `issues: write`).
 - `clean-branches.yml` — weekly deletion of branches whose pull request is closed.
-- `configure-github.yml` — weekly restriction of `main` to the GitHub Actions bot.
+- `configure-github.yml` — weekly restriction of `main` to the GitHub Actions bot. It, and the gitutils monorepo workflows, get their GitHub App token from the Klicksplit service (flekskit) through `tomgrv/actions/klicksplit-token`: set the repository variable `KLICKSPLIT_URL`; without it they skip. No app secret lives in the repository.
 
 ## Customizations
 
