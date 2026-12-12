@@ -1,0 +1,4 @@
+# yaml-merge matches a step by `id` when the stub's step has one, so the `id: create-pr` added to
+# "Create pull request" would land as a second copy of that step. Drop the old steps so the merge
+# writes the stub's, in order.
+KEY .github/workflows/update-features.yml ["jobs","update-features","steps"]
