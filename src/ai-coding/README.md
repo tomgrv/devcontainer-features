@@ -79,7 +79,7 @@ Skills follow the `name`/`description` frontmatter convention in `SKILL.md`. `.a
 
 ## Setup
 
-After installing, add a repository secret named `ANTHROPIC_API_KEY` (Settings → Secrets and variables → Actions → New repository secret) containing a valid Anthropic API key, so the `claude.yml` workflow can authenticate. Without this secret, `@claude` mentions will not trigger a response.
+After installing, add a repository secret named `ANTHROPIC_API_KEY` (Settings → Secrets and variables → Actions → New repository secret) containing a valid Anthropic API key, so the `claude.yml` workflow can authenticate. Without this secret, `@claude` mentions will not trigger a response. A secret value cannot be set automatically; `configure-agents.yml` only warns when it is missing.
 
 Likewise, add a repository secret named `DEEPSEEK_CHAT_TOKEN` containing a valid DeepSeek API key, so the `deepseek-review.yml` workflow can authenticate. Without this secret, DeepSeek review comments will not be posted.
 
@@ -125,7 +125,7 @@ flowchart TD
 ## Trust, limits and scripts
 
 - **Who can start an agent.** `seeds-engineer/.github/workflows/agent-issue.yml` runs the persona named in an issue (`@claude act as the <persona>`) only when the issue or comment author is `OWNER`, `MEMBER` or `COLLABORATOR`, one run per issue at a time (`concurrency`). Issue text from anyone else never reaches a model. The token that dispatches issues must belong to such a user (a PAT or a user-owned app), or the gate blocks it by design.
-- **Who can promote.** Required CI checks are the hard gate; the evaluator is advisory. The releaser promotes only when the repo's `release_autonomy` in the registry is `full`; the default `assisted` stops before promotion and asks the owner. Protect `main` and create a `production` environment with the owner as required reviewer, so the forge enforces it too.
+- **Who can promote.** Required CI checks are the hard gate; the evaluator is advisory. The releaser promotes only when the repo's `release_autonomy` in the registry is `full`; the default `assisted` stops before promotion and asks the owner. Protect `main` (the githooks `configure-github.yml` does) and keep a `production` environment with the owner as required reviewer, so the forge enforces it too; `configure-agents.yml` creates that environment when absent (weekly or `workflow_dispatch`, same `KLICKSPLIT_*` app as `configure-github.yml`), and `stubs/.github/labels.json` adds the `cross-agent`, `blocker` and `learning` labels to the list `update-labels.yml` syncs (which deletes labels not in that list).
 - **Deterministic first, model second.** `bin/` holds the rules as scripts, so the cheap model only handles the exceptions:
     - `agent-survey` (with `agent-survey-classify`) turns each registered repo's commits, CI and blockers into READY or WAIT with the failing rule.
     - `agent-route "<work>"` picks the repo from registry `keywords`: one match routes, none or several exit 2 (escalate).
