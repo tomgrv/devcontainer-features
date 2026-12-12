@@ -32,3 +32,6 @@ case ",$personas," in *,chief-of-staff,*) docs="$docs .governance/registry.yaml:
 for entry in $docs; do
     P=${entry%:*} S=${entry#*:} yq -i '.documents += (if ([.documents[].path] | contains([strenv(P)])) then [] else [{"path": strenv(P), "status": strenv(S), "last_reviewed": null, "reviewed_by": null}] end)' "$manifest"
 done
+
+### Regenerate the other tools' persona files (Copilot agents, AGENTS.md index) from .claude/agents/.
+command -v persona-sync >/dev/null 2>&1 && persona-sync || true

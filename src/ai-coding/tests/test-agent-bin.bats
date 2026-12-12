@@ -104,3 +104,30 @@ GH
     run agent-usage
     [[ "$output" == *"| engineer | 1 | 1 |"* ]]
 }
+
+@test "gitlab: dispatch counts attempts and creates the issue through glab" {
+    cat >"$T/bin/glab" <<'GL'
+#!/bin/sh
+case "$*" in
+*"-X POST"*) echo '{"web_url":"https://gitlab.com/acme/api/-/issues/4"}' ;;
+*issues*search*) echo "${FAKE_ATTEMPTS:-0}" | sed 's/^/[/;s/$/]/' | sed 's/\[0\]/[]/;s/\[3\]/[1,2,3]/' ;;
+esac
+GL
+    chmod +x "$T/bin/glab"
+    echo "do it" >body.md
+    AGENT_FORGE=gitlab run agent-dispatch -r acme/api -t "Do it" -b body.md -k task-2
+    [ "$status" -eq 0 ]
+    [ "$output" = "https://gitlab.com/acme/api/-/issues/4" ]
+    AGENT_FORGE=gitlab FAKE_ATTEMPTS=3 run agent-dispatch -r acme/api -t "Do it" -b body.md -k task-2
+    [ "$status" -eq 3 ]
+}
+
+@test "gitlab: ci state maps pipeline status" {
+    cat >"$T/bin/glab" <<'GL'
+#!/bin/sh
+echo '[{"status":"failed"}]'
+GL
+    chmod +x "$T/bin/glab"
+    AGENT_FORGE=gitlab run agent-forge-ci acme/api
+    [ "$output" = failure ]
+}
