@@ -1,5 +1,24 @@
 # Changelog
 
+## 11.16.0 (2026-12-12)
+
+*Commits from: v11.15.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v11.15.0' into develop ([2e7def8](https://github.com/tomgrv/devcontainer-features/commit/2e7def83d23447808395fd2755f4a0a26883a918))
+### 📦 devcontainer-features-ai-coding changes
+
+#### Features
+
+- ✨ auto-configure production environment and agent labels (#296) ([e01a098](https://github.com/tomgrv/devcontainer-features/commit/e01a098f716b2fb1695f81454d857f55f752cc3b))
+- ✨ gate agent triggers, script release steps, cap loops (#294) ([cb8b5fb](https://github.com/tomgrv/devcontainer-features/commit/cb8b5fbf15bad48419b058ec15b29edf2b34115a))
+- ✨ persona option, role names, reviewer and releaser (#292) ([f484045](https://github.com/tomgrv/devcontainer-features/commit/f48404582b3c66223c1ba6cd7160c87b442f4200))
+- ✨ persona-sync adapters and GitLab parity (#295) ([7768447](https://github.com/tomgrv/devcontainer-features/commit/7768447696d6a75af99c58ebfc62ec9d23c9a060))
+- ✨ split agent prompts into core and reference (#291) ([7083dcf](https://github.com/tomgrv/devcontainer-features/commit/7083dcfbf55c6e87f7e3207560b6e3e75154e266))
+
 ## 11.15.0 (2026-12-11)
 
 *Commits from: v11.14.0..HEAD*
@@ -2925,5 +2944,6 @@ _Commits from: v5.25.0..HEAD_
 
 
 
+
 ---
-*Generated on 2026-12-11 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
+*Generated on 2026-12-12 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
