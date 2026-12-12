@@ -33,11 +33,11 @@
             "id": "ci-003",
             "priority": 0,
             "area": "ci",
-            "title": "Klicksplit workflows skip cleanly without secrets",
-            "user_visible_behavior": "manage-monorepo-merge, manage-monorepo-split and configure-github print a notice and succeed when KLICKSPLIT_CLIENT_ID is unset.",
+            "title": "Klicksplit workflows skip cleanly without the service URL",
+            "user_visible_behavior": "manage-monorepo-merge, manage-monorepo-split and configure-github print a notice and succeed when the KLICKSPLIT_URL variable is unset.",
             "status": "passing",
             "verification": [
-                "Workflow YAML guards on env.KLICKSPLIT_CLIENT_ID in stub and repo copy."
+                "Workflow YAML guards on env.KLICKSPLIT_URL in stub and repo copy."
             ],
             "evidence": [
                 "PR #226 merged (guards for merge/configure-github; split already guarded)",
@@ -53,11 +53,11 @@
             "user_visible_behavior": "A PR to develop cannot merge while any test job is red.",
             "status": "blocked",
             "verification": [
-                "Run configure-github on develop with the Klicksplit secrets set.",
+                "Run configure-github on develop with the KLICKSPLIT_URL variable set.",
                 "Open a PR with a failing test and confirm merge is blocked."
             ],
             "evidence": [],
-            "notes": "Blocked: KLICKSPLIT_CLIENT_ID / KLICKSPLIT_APP_KEY secrets missing, so configure-github cannot apply the rule. The Tests green job and the develop-protection step shipped (PR #226, released in v11.2.0). Alternative: set the rule by hand in Settings > Branches."
+            "notes": "Blocked: the Klicksplit service (flekskit module) is not deployed, so configure-github cannot get a token to apply the rule. The Tests green job and the develop-protection step shipped (PR #226, released in v11.2.0). Alternative: set the rule by hand in Settings > Branches."
         },
         {
             "id": "harness-001",
