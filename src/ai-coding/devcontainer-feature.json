@@ -15,27 +15,16 @@
         "ghcr.io/tomgrv/devcontainer-features/common-utils:11": {}
     },
     "name": "AI Coding",
-    "version": "11.11.0",
+    "version": "11.14.0",
     "postCreateCommand": {
         "config": "feature-configure ai-coding"
     },
     "options": {
-        "repoType": {
+        "persona": {
             "type": "string",
-            "enum": ["functional", "harness"],
-            "default": "functional",
-            "description": "Repository role: 'functional' (delivers within a mandate, reports to the hub) or 'harness' (governance hub / Chief of Staff). Selects the deployed agent structure."
+            "default": "engineer",
+            "proposals": ["engineer", "chief-of-staff", "reviewer", "releaser"],
+            "description": "Persona name(s), comma separated: 'engineer' (delivers within a mandate), 'chief-of-staff' (governance hub), 'reviewer', 'releaser'. Selects the deployed agents, seeds and structure."
         }
     }
-  },
-  "description": "Agent-agnostic AI coding skills (.github/skills) plus the Claude Code GitHub Action for @claude mentions.",
-  "id": "ai-coding",
-  "dependsOn": {
-    "ghcr.io/tomgrv/devcontainer-features/common-utils:11": {}
-  },
-  "name": "AI Coding",
-  "version": "11.14.0",
-  "postCreateCommand": {
-    "config": "feature-configure ai-coding"
-  }
 }
