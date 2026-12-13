@@ -8,8 +8,8 @@ setup() {
   FEATURE_DIR="$(cd "${BATS_TEST_DIRNAME}/.." && pwd)"
 }
 
-@test "labels.json defines the parked label" {
-  run jq -e 'any(.[]; .name == "parked")' "$FEATURE_DIR/stubs/.github/labels.json"
+@test "githooks labels.json defines the parked label" {
+  run jq -e 'any(.[]; .name == "parked")' "$FEATURE_DIR/../githooks/stubs/.github/labels.json"
   [ "$status" -eq 0 ]
 }
 

@@ -15,8 +15,8 @@
         "name": "learning"
     },
     {
-        "color": "bfd4f2",
-        "description": "Parked by the owner: agents skip it until the label is removed",
-        "name": "parked"
+        "color": "0e8a16",
+        "description": "Pull request that improves the agent structure (see improvement-policy)",
+        "name": "self-improvement"
     }
 ]
