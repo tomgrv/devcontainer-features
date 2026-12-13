@@ -19,7 +19,9 @@ zz-log i "Restoring skills from lockfile..."
 npx --yes skills experimental_install
 
 zz-log i "Get list of installed skills..."
-installed_skills=$(npx --yes skills list --json | jq -r '.[] | .source' | sort -u)
+installed_json=$(npx --yes skills list --json)
+installed_skills=$(echo "$installed_json" | jq -r '.[] | .source' | sort -u)
+installed_names=$(echo "$installed_json" | jq -r '.[] | .name' | sort -u)
 
 zz-log i "Installing skills in {Purple ${scope:-project}} scope..."
 
@@ -46,7 +48,17 @@ if [ -f "$source/config/skills.json" ]; then
             skill_args=$(echo "$only" | tr ',' '\n' | sed 's/^/--skill /' | tr '\n' ' ')
         fi
 
-        if echo "$installed_skills" | grep -q "^$package$"; then
+        # With a skills list, compare by skill name: the recorded source is the canonical owner/repo,
+        # not the package URL, and a newly added name must still be installed.
+        installed=true
+        if [ -n "$only" ]; then
+            for name in $(echo "$only" | tr ',' ' '); do
+                echo "$installed_names" | grep -qx "$name" || installed=false
+            done
+        elif ! echo "$installed_skills" | grep -q "^$package$"; then
+            installed=false
+        fi
+        if [ "$installed" = true ]; then
             zz-log i "Skill {B $package} is already installed, skipping..."
             continue
         fi
