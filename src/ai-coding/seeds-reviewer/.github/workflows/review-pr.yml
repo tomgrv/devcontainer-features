@@ -19,7 +19,7 @@ concurrency:
 jobs:
   review:
     name: Review ready PR
-    if: github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository && !contains(github.event.pull_request.labels.*.name, 'parked')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

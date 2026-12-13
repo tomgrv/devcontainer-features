@@ -56,5 +56,10 @@
         "color": "fef2c0",
         "description": "Tasks that are in progress",
         "name": "21 wip"
+    },
+    {
+        "color": "bfd4f2",
+        "description": "Parked by the owner: agents skip it until the label is removed",
+        "name": "parked"
     }
 ]
