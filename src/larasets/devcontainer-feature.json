@@ -43,7 +43,7 @@
     "ghcr.io/tomgrv/devcontainer-features/sops:11": {}
   },
   "name": "Laravel settings",
-  "version": "11.14.0",
+  "version": "11.15.0",
   "legacyIds": [
     "larasets"
   ],

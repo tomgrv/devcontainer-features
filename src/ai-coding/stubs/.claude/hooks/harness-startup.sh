@@ -18,9 +18,9 @@ cd "$root" || exit 0
     echo "## Ponytail mode active, level: full (switch with /ponytail lite|ultra, off with 'stop ponytail')"
     awk '/^---$/ && n < 2 { n++; next } n >= 2' .agents/skills/ponytail/SKILL.md
 }
-# Repo type chosen by the ai-coding repoType option (harness hub or functional repo).
-repo_type=$(sed -n 's/^repo_type: *//p' .governance/agent-context.yaml 2>/dev/null | head -n 1)
-[ -n "$repo_type" ] && echo "## Repository type: $repo_type (rules: .agents/instructions/repo-type.instructions.md)"
+# Persona(s) chosen by the ai-coding persona option (engineer, chief-of-staff, reviewer, releaser).
+persona=$(sed -n 's/^persona: *//p' .governance/agent-context.yaml 2>/dev/null | head -n 1)
+[ -n "$persona" ] && echo "## Persona: $persona (rules: .agents/instructions/persona-<name>.instructions.md)"
 [ -f .agents/progress.md ] || [ -f .agents/features.json ] || exit 0
 
 echo "## Harness state ($PWD)"

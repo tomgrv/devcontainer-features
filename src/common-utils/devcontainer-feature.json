@@ -32,6 +32,7 @@
         "editor.indentSize": "tabSize",
         "editor.detectIndentation": true,
         "editor.tabSize": 4,
+        "sops.creationEnabled": true,
         "files.associations": {
           ".env.sops": "dotenv"
         }
@@ -51,7 +52,7 @@
       "type": "string"
     }
   },
-  "version": "11.14.0",
+  "version": "11.15.0",
   "postCreateCommand": {
     "config": "feature-configure common-utils"
   }

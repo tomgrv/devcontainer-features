@@ -32,7 +32,7 @@
     "ghcr.io/tomgrv/devcontainer-features/gitversion:11": {}
   },
   "name": "Git Aliases",
-  "version": "11.14.0",
+  "version": "11.15.0",
   "postCreateCommand": {
     "config": "feature-configure gitutils"
   },

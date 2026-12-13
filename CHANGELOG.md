@@ -1,5 +1,80 @@
 # Changelog
 
+## 11.17.0 (2026-12-12)
+
+*Commits from: v11.16.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v11.16.0' into develop ([70b08eb](https://github.com/tomgrv/devcontainer-features/commit/70b08eb5ad760b351f292d796034058d34eb72b7))
+### 📦 devcontainer-features-ai-coding changes
+
+#### Bug Fixes
+
+- 🐛 tag feature releases on main, not develop (#298) ([16325e2](https://github.com/tomgrv/devcontainer-features/commit/16325e2948765b66c36e59e67634b1cffaaa135c))
+
+## 11.16.0 (2026-12-12)
+
+*Commits from: v11.15.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v11.15.0' into develop ([2e7def8](https://github.com/tomgrv/devcontainer-features/commit/2e7def83d23447808395fd2755f4a0a26883a918))
+### 📦 devcontainer-features-ai-coding changes
+
+#### Features
+
+- ✨ auto-configure production environment and agent labels (#296) ([e01a098](https://github.com/tomgrv/devcontainer-features/commit/e01a098f716b2fb1695f81454d857f55f752cc3b))
+- ✨ gate agent triggers, script release steps, cap loops (#294) ([cb8b5fb](https://github.com/tomgrv/devcontainer-features/commit/cb8b5fbf15bad48419b058ec15b29edf2b34115a))
+- ✨ persona option, role names, reviewer and releaser (#292) ([f484045](https://github.com/tomgrv/devcontainer-features/commit/f48404582b3c66223c1ba6cd7160c87b442f4200))
+- ✨ persona-sync adapters and GitLab parity (#295) ([7768447](https://github.com/tomgrv/devcontainer-features/commit/7768447696d6a75af99c58ebfc62ec9d23c9a060))
+- ✨ split agent prompts into core and reference (#291) ([7083dcf](https://github.com/tomgrv/devcontainer-features/commit/7083dcfbf55c6e87f7e3207560b6e3e75154e266))
+
+## 11.15.0 (2026-12-11)
+
+*Commits from: v11.14.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v11.14.0' into develop ([0c42cb4](https://github.com/tomgrv/devcontainer-features/commit/0c42cb41b44292ee280fb9ac526b63f4e4ced779))
+### 📦 devcontainer-features-ai-coding changes
+
+#### Features
+
+- ✨ Add repoType option (harness or functional) (#284) ([ff267f4](https://github.com/tomgrv/devcontainer-features/commit/ff267f4699fff6c12c123d3a9bd1db3642348516))
+
+### 📦 devcontainer-features-githooks changes
+
+#### Bug Fixes
+
+- 🐛 install npm deps when node_modules is missing (#286) ([f66111a](https://github.com/tomgrv/devcontainer-features/commit/f66111aec7753bb398e663c05d3ec46583a455a0))
+
+#### Features
+
+- ✨ Turn off CodeQL default setup in Configure GitHub (#287) ([5fa75c3](https://github.com/tomgrv/devcontainer-features/commit/5fa75c3bc03902dd5e159ca157ddb975971a6599))
+
+#### Other changes
+
+- ♻️ 💄 Give workflows readable names and regroup PR checks (#288) ([7a23611](https://github.com/tomgrv/devcontainer-features/commit/7a23611c758fd11aaf33955196700fba20ffa0de))
+
+### 📦 devcontainer-features-sops changes
+
+#### Features
+
+- 🔐 Save *.priv-sops.<ext> text files as whole-file sops in VS Code (#290) ([11a3982](https://github.com/tomgrv/devcontainer-features/commit/11a398298ef4fd233a938083bae2ec9cb9334f52))
+
+### 📦 devcontainer-features-terraform changes
+
+#### Other changes
+
+- ♻️ read the terraform root with zz-key (#285) ([a07e97e](https://github.com/tomgrv/devcontainer-features/commit/a07e97e9224d310dc27c0351335f1980bae78e8a))
+
 ## 11.14.0 (2026-12-09)
 
 *Commits from: v11.13.0..HEAD*
@@ -2883,5 +2958,8 @@ _Commits from: v5.25.0..HEAD_
 
 
 
+
+
+
 ---
-*Generated on 2026-12-09 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
+*Generated on 2026-12-12 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*

@@ -1,0 +1,17 @@
+[
+    {
+        "color": "5319e7",
+        "description": "Issue opened by one agent for another",
+        "name": "cross-agent"
+    },
+    {
+        "color": "b60205",
+        "description": "Blocks delivery, counted by the survey",
+        "name": "blocker"
+    },
+    {
+        "color": "c5def5",
+        "description": "Lesson learned by an agent",
+        "name": "learning"
+    }
+]
