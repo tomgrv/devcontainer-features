@@ -1,11 +1,14 @@
 {
   "name": "@tomgrv/devcontainer-features-ai-coding",
-  "version": "11.9.0",
+  "version": "11.16.0",
   "description": "Agent-agnostic AI coding skills plus the Claude Code GitHub Action",
   "files": [
-    "configure-skills.sh",
+    "bin/**/*",
+    "configure-*.sh",
     "config/**/*",
     "install.sh",
+    "seeds/**/*",
+    "seeds-*/**/*",
     "stubs/**/*"
   ],
   "repository": {

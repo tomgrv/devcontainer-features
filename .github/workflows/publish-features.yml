@@ -10,7 +10,8 @@ on:
       - package.json
       - .github/workflows/publish-features.yml
   # release-promote pushes with GITHUB_TOKEN, and a push made with that token does not
-  # trigger the push workflows. Run once a release has completed instead.
+  # trigger the push workflows. A workflow_run run has GITHUB_SHA = develop HEAD, and
+  # devcontainers/action tags that sha, so it only re-dispatches this workflow on main.
   workflow_run:
     workflows:
       - 'Release Prod'
@@ -27,8 +28,22 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  dispatch-on-main:
+    name: Re-run on main
+    if: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Dispatch on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish-features.yml --ref main --repo '${{ github.repository }}'
+
   publish-devcontainer:
-    if: ${{ (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') }}
+    name: Publish features
+    if: ${{ github.event_name != 'workflow_run' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -38,7 +53,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.sha }}
+          ref: ${{ github.sha }}
 
       - name: 'Publish Features'
         uses: devcontainers/action@v1
@@ -49,7 +64,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   detect-npm-packages:
-    if: ${{ (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') }}
+    name: Detect npm packages
+    if: ${{ github.event_name != 'workflow_run' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -59,7 +75,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.sha }}
+          ref: ${{ github.sha }}
 
       - name: List unpublished feature packages
         id: list
@@ -69,6 +85,7 @@ jobs:
           filter: '.private == false and (.path | test("(^|/)src/")) and (.registry.npmjs.published | not)'
 
   publish-npm-packages:
+    name: Publish npm packages
     needs: detect-npm-packages
     if: ${{ needs.detect-npm-packages.outputs.matrix != '[]' }}
     runs-on: ubuntu-latest
@@ -83,9 +100,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.sha }}
+          ref: ${{ github.sha }}
 
       - name: Publish ${{ matrix.package.name }}
+        id: publish
         uses: tomgrv/actions/publish-npm@v5
         with:
           path: ${{ matrix.package.path }}
+
+      - name: Hint on publish failure
+        if: ${{ failure() && steps.publish.outcome == 'failure' }}
+        run: |
+          pkg='${{ matrix.package.name }}'
+          repo='${{ github.repository }}'
+          echo "::error title=npm publish failed for ${pkg}::Authentication or authorization to npm was refused (ENEEDAUTH, E401, E403 or E404 in the log above).%0A%0ATrusted publishing (OIDC) must match this run exactly. On https://www.npmjs.com/package/${pkg}/access under Trusted Publisher, check:%0A- repository: ${repo}%0A- workflow filename: publish-features.yml%0A- environment: empty%0A%0AThe package settings page only exists once the package has been published at least once. For a brand new package, publish it once manually (npm publish --access public from its folder), then add the trusted publisher.%0A%0AThen re-run the failed job."

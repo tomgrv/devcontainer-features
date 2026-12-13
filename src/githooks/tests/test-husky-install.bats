@@ -98,3 +98,14 @@ teardown() {
     run sh .husky/install.sh
     [ "$status" -eq 0 ]
 }
+
+@test "install.sh: npm installs deps only when node_modules is missing" {
+    echo '{}' >package.json
+    run sh .husky/install.sh
+    grep -q '^npm install --ignore-scripts' "$CALLS"
+
+    : >"$CALLS"
+    mkdir node_modules
+    run sh .husky/install.sh
+    ! grep -q '^npm install' "$CALLS"
+}

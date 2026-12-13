@@ -2,7 +2,9 @@
   "customizations": {
     "vscode": {
       "extensions": [
-        "Anthropic.claude-code"
+        "Anthropic.claude-code",
+        "Finch13.ponytail-dietrichgebert-sync",
+        "google.google-antigravity"
       ],
       "settings": {}
     }
@@ -13,8 +15,21 @@
     "ghcr.io/tomgrv/devcontainer-features/common-utils:11": {}
   },
   "name": "AI Coding",
-  "version": "11.9.0",
+  "version": "11.16.0",
   "postCreateCommand": {
     "config": "feature-configure ai-coding"
+  },
+  "options": {
+    "persona": {
+      "type": "string",
+      "default": "engineer",
+      "proposals": [
+        "engineer",
+        "chief-of-staff",
+        "reviewer",
+        "releaser"
+      ],
+      "description": "Persona name(s), comma separated: 'engineer' (delivers within a mandate), 'chief-of-staff' (governance hub), 'reviewer', 'releaser'. Selects the deployed agents, seeds and structure."
+    }
   }
 }

@@ -1,0 +1,1 @@
+../../src/ai-coding/stubs/docs/decisions/0000-template.md

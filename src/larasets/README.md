@@ -32,7 +32,7 @@ npm install --save-dev @tomgrv/devcontainer-features-larasets
 - Ships a single environment-aware `🚀 Start` VS Code task plus optimize, migrate refresh, install, and IDE helper tasks.
 - Starts the dev environment in order: optimize, serve, logs, schedule, then smee.
 - Supports Laravel Sail for containerized development (wrappers auto-target the Sail container when it is running).
-- Loads secrets into `art`/`run`/`srv`/`serve`/`smee`/`dep` via `secret`: Doppler when available, else `.env` (`seed` inherits this through `art`).
+- Loads secrets into `art`/`run`/`srv`/`serve`/`smee`/`dep` via `secret`: sops-age `.env.sops` when present, else `.env` (`seed` inherits this through `art`).
 - Installs necessary extensions and tools for Laravel development.
 - Installs Pest's browser testing plugin (Playwright-backed, per [Livewire's browser testing docs](https://livewire.laravel.com/docs/4.x/testing)) and its browser binaries.
 
@@ -46,11 +46,9 @@ The following environment variables are set by default (`containerEnv`):
 - `SAIL_XDEBUG_CONFIG`: `client_host=host.docker.internal idekey=vscode`
 - `XDEBUG_CONFIG`: `client_host=localhost idekey=vscode`
 
-### Options
+### Secrets
 
-- `doppler` (string, default empty): Doppler config name exported as
-  `DOPPLER_CONFIG` for the `dep`/`secret` helpers. Leave empty to let Doppler
-  resolve the config on its own — no personal config is shipped by default.
+The `sops` feature (a dependency) installs age + sops and migrates Doppler secrets into `.env.sops` on first start (see its `doppler` option). Encrypt secrets with sops + age into a root `.env.sops` (dotenv format); `secret` decrypts it with `sops exec-env`. The age key comes from `SOPS_AGE_KEY`, `SOPS_AGE_KEY_FILE` or sops' default `~/.config/sops/age/keys.txt`. Doppler is a temporary dependency of `sops`.
 
 ## Customizations
 
@@ -62,7 +60,7 @@ The feature also includes the following VS Code customizations:
     - `bmewburn.vscode-intelephense-client`
     - `christian-kohler.npm-intellisense`
     - `davidanson.vscode-markdownlint`
-    - `doppler.doppler-vscode`
+    - `signageos.signageos-vscode-sops`
     - `entexa.tall-stack`
     - `formulahendry.auto-close-tag`
     - `formulahendry.auto-rename-tag`
@@ -76,8 +74,8 @@ The feature also includes the following VS Code customizations:
 - Deployed `.vscode/` stubs:
     - `tasks.json`: `🚀 Start` (env-aware full dev environment, started sequentially: optimize, serve, logs, schedule, smee), Optimize, Refresh, Install, IDE Helper, and the save-triggered `art-cache-*` tasks.
     - `launch.json`: `Listen for XDebug` launch configuration (port 9003).
-    - `mcp.json`: `laravel-boost` + headless `playwright` MCP servers (also deployed as root `.mcp.json` for Claude Code).
-    - `settings.json`: Doppler autocomplete/hover defaults and `triggerTaskOnSave` cache refresh.
+    - `mcp.json`: `laravel-boost` + headless `playwright` MCP servers.
+    - `settings.json`: `triggerTaskOnSave` cache refresh.
 
 - Save-triggered cache refresh (`triggerTaskOnSave.tasks`, via `gruntfuggly.triggertaskonsave`):
     - `art-cache-config` (`art config:cache`): `**/config.php`, `config/*.php`, `.env`
@@ -102,7 +100,7 @@ The following utilities are included by default:
     - Use `run <...>` as you would do with `<sail> npm run <...>`
 - `smee` - Forward smee.io webhook deliveries to the local app (`APP_URL`/`SMEE_TARGET`, channel `SMEE_CHANNEL`).
 - `dep` - Run Deployer (`dep`) with the SSH key loaded and secrets injected via `secret`.
-- `secret` - Run any command with the SSH agent loaded and secrets injected: Doppler when available, else `.env`, else run as-is.
+- `secret` - Run any command with the SSH agent loaded and secrets injected: sops-age `.env.sops` when present, else `.env`, else run as-is.
 
 `art`, `run`, `srv`, `serve`, `smee`, and `dep` all run their underlying command through `secret`, so the environment is loaded before it starts, without changing how you call them (`seed` gets this for free by calling `art`).
 
@@ -132,6 +130,8 @@ Tests are placed by part so a PR only runs the suites it can impact:
 - Every part with tests has a `phpunit.xml` testsuite pointing at its `tests` directory.
 
 The deployed `validate-pr-php.yml` runs `tomgrv/actions/list-php-parts` to build a matrix and runs one `run-php-tests` job per affected part (`paths: <part>/tests`) (a core/shared change — `app/`, `config/`, `composer.*`, `phpunit.xml`, … — runs everything). Locally, `composer test-changed` does the same, and `php-test-layout` reports tests that break the placement rules.
+
+The deployed `validate-pr-browser.yml` runs the Pest browser tests in `tests/Browser` (skipped when the repository has none) and posts their screenshots in a single PR comment, updated on each push. The images live on the orphan `ci-screenshots` branch so they render inline, and the PR's folder there is cleared when it closes. Fork PRs keep the screenshots as an artifact but get no comment.
 
 ## Contributing
 

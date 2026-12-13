@@ -5,7 +5,7 @@
 
 set -eu
 
-ZZ_SCRIPTS_REF="${ZZ_SCRIPTS_REF:-main}"
+ZZ_SCRIPTS_REF="${ZZ_SCRIPTS_REF:-v6}"
 ZZ_SCRIPTS_SETUP_URL="${ZZ_SCRIPTS_SETUP_URL:-https://raw.githubusercontent.com/tomgrv/scripts/${ZZ_SCRIPTS_REF}/setup.sh}"
 
 # Downloaded to a temp file rather than piped straight into sh: a
@@ -14,7 +14,7 @@ ZZ_SCRIPTS_SETUP_URL="${ZZ_SCRIPTS_SETUP_URL:-https://raw.githubusercontent.com/
 ZZ_SCRIPTS_SETUP_TMP=$(mktemp)
 trap 'rm -f "$ZZ_SCRIPTS_SETUP_TMP"' EXIT
 curl -fsSL "$ZZ_SCRIPTS_SETUP_URL" -o "$ZZ_SCRIPTS_SETUP_TMP"
-sh "$ZZ_SCRIPTS_SETUP_TMP" "$ZZ_SCRIPTS_REF"
+ZZ_ORIGIN_REF="$ZZ_SCRIPTS_REF" sh "$ZZ_SCRIPTS_SETUP_TMP"
 
 ZZ_SCRIPTS_SETUP_DIR=$(cd "$(dirname "$0")" 2>/dev/null && pwd) || ZZ_SCRIPTS_SETUP_DIR=""
 

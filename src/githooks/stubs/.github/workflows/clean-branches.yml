@@ -17,6 +17,7 @@ concurrency:
 
 jobs:
   clean-branches:
+    name: Clean branches
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

@@ -4,7 +4,7 @@
 
 MCP server that lets an agent query this repo directly to set up **another** repo's dev environment — no need to read `README.md` or crawl `src/` by hand.
 
-Root `.mcp.json` wires it for Claude Code auto-load on session start.
+Root `.vscode/mcp.json` wires it for VS Code auto-load on session start.
 
 ## Tools
 
@@ -26,14 +26,13 @@ node .mcp/server.js
 
 ```json
 {
-    "mcpServers": {
+    "servers": {
         "devcontainer-features": {
             "command": "node",
-            "args": [".mcp/server.js"],
-            "cwd": "/path/to/devcontainer-features"
+            "args": ["${workspaceFolder}/.mcp/server.js"]
         }
     }
 }
 ```
 
-Point the agent's MCP config (`.vscode/mcp.json`, Claude Desktop/Code config, etc.) at a local clone of this repo, then ask it to set up a target project: it calls `inspect_target_repo` to see what fits, `preview_feature_install` to check what a feature would touch before committing to it, and runs the command `get_setup_command` returns from inside the target repo.
+Point `.vscode/mcp.json` at a local clone of this repo, then ask it to set up a target project: it calls `inspect_target_repo` to see what fits, `preview_feature_install` to check what a feature would touch before committing to it, and runs the command `get_setup_command` returns from inside the target repo.

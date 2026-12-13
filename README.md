@@ -28,11 +28,14 @@ Rebuild the container and they are ready. The id is always
 | [GitHooks](./src/githooks/README.md)         | `githooks`     | Commit hooks: commitlint, prettier, lint-staged                           |
 | [GitVersion](./src/gitversion/README.md)     | `gitversion`   | Semantic versioning via GitVersion                                        |
 | [Act](./src/act/README.md)                   | `act`          | Run GitHub Actions locally via nektos/act                                 |
+| [Ansible](./src/ansible/README.md)           | `ansible`      | Ansible + community.sops on the sops feature                              |
 | [Larasets](./src/larasets/README.md)         | `larasets`     | Laravel-specific development utilities                                    |
 | [Common Utils](./src/common-utils/README.md) | `common-utils` | Shared utilities (`jq`, `dos2unix`, ...) used by other features           |
 | [Gateway](./src/gateway/README.md)           | `gateway`      | SSL inspection certs for corporate networks; also installable on the host |
 | [Minikube](./src/minikube/README.md)         | `minikube`     | Local Kubernetes cluster via Minikube                                     |
 | [Scripting](./src/scripting/README.md)       | `scripting`    | Standard root `setup.sh` bootstrapping `zz-use` and the repo entrypoint   |
+| [SOPS](./src/sops/README.md)                 | `sops`         | age + sops secrets, one-time migration from Doppler                       |
+| [Terraform](./src/terraform/README.md)       | `terraform`    | Terraform with sops secrets, plan on develop / apply on main workflow     |
 | [AI Coding](./src/ai-coding/README.md)       | `ai-coding`    | Agent-agnostic AI coding skills + Claude Code GitHub Action               |
 
 Each feature has its own README with its options and commands.

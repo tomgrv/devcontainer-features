@@ -27,11 +27,16 @@ if [ -z "$ZZ_SECRET" ]; then
         zz-log w "No root .env found. Skipping dotenv injection."
     fi
 
-    if command -v doppler >/dev/null 2>&1; then
-        zz-log i "Doppler installed. Injecting secrets."
-        set -- doppler run -- "$@"
+    if [ -f ./.env.sops ] && command -v sops >/dev/null 2>&1; then
+        zz-log i "Decrypting .env.sops with sops/age. Injecting secrets."
+        #### sops exec-env takes one command string, so single-quote each argument to keep it intact
+        cmd=
+        for arg in "$@"; do
+            cmd="$cmd '$(printf %s "$arg" | sed "s/'/'\\\\''/g")'"
+        done
+        set -- sops exec-env ./.env.sops "exec$cmd"
     else
-        zz-log w "Doppler not installed. Skipping secret injection."
+        zz-log w "No .env.sops (or sops not installed). Skipping secret injection."
     fi
 fi
 

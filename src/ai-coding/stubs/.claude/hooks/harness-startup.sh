@@ -8,10 +8,19 @@
 # Dependencies are not installed here: the devcontainer features' own install
 # (feature-install / postCreateCommand) already did that.
 # Stdout is added to the session context. Silent unless the repo opted in by
-# having .agents/progress.md or .agents/features.json.
+# having .agents/progress.md or .agents/features.json, or has the ponytail skill
+# (always-on at its default level, full: the skill body is printed every session).
 
 root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
 cd "$root" || exit 0
+# Skill body minus its frontmatter; "Active for the whole session" is the skill's own wording.
+[ -f .agents/skills/ponytail/SKILL.md ] && {
+    echo "## Ponytail mode active, level: full (switch with /ponytail lite|ultra, off with 'stop ponytail')"
+    awk '/^---$/ && n < 2 { n++; next } n >= 2' .agents/skills/ponytail/SKILL.md
+}
+# Persona(s) chosen by the ai-coding persona option (engineer, chief-of-staff, reviewer, releaser).
+persona=$(sed -n 's/^persona: *//p' .governance/agent-context.yaml 2>/dev/null | head -n 1)
+[ -n "$persona" ] && echo "## Persona: $persona (rules: .agents/instructions/persona-<name>.instructions.md)"
 [ -f .agents/progress.md ] || [ -f .agents/features.json ] || exit 0
 
 echo "## Harness state ($PWD)"

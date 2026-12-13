@@ -11,3 +11,4 @@ CHANGELOG.md export-ignore
 .devcontainer export-ignore
 .github export-ignore
 .vscode export-ignore
+.env.sops diff=sopsdiffer

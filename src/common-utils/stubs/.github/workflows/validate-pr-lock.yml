@@ -21,6 +21,8 @@ concurrency:
 jobs:
   validate-lock:
     name: Validate lock coherence
+    # Drafts skip this check; it runs when the pull request is marked ready for review.
+    if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
