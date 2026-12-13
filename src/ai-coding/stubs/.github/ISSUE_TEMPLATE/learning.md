@@ -1,7 +1,7 @@
 ---
 name: Learning
 about: Promote a lesson from one repository to the shared governance (see .governance/improvement-policy.md)
-labels: learning
+labels: "41 learning"
 ---
 
 <!-- @format -->
