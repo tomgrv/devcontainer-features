@@ -7,8 +7,8 @@ Status: **Unverified**. Mirrors `.agents/features.json` (harness state, last upd
 | ID          | Objective                                               | Status (per features.json) | Evidence                |
 | ----------- | ------------------------------------------------------- | -------------------------- | ----------------------- |
 | ci-000      | Tests green gate job; repo tests only on ready PRs      | passing                    | `.agents/features.json` |
-| ci-003      | Klicksplit workflows skip cleanly without secrets       | passing                    | `.agents/features.json` |
-| ci-001      | Tests green is a required check on `develop`            | blocked (repo secrets)     | `.agents/progress.md`   |
+| ci-003      | Klicksplit workflows skip cleanly without service URL   | passing                    | `.agents/features.json` |
+| ci-001      | Tests green is a required check on `develop`            | blocked (service)          | `.agents/progress.md`   |
 | harness-001 | Opt-in harness ships to consumers and runs here         | passing                    | `.agents/features.json` |
 | release-001 | Harness released to `main` for consumers                | not_started                | `.agents/features.json` |
 | harness-002 | Loop engineering skill                                  | not_started                | `.agents/features.json` |

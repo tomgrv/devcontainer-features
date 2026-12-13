@@ -19,24 +19,26 @@ jobs:
     name: Configure repository
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    # Secrets cannot be tested in an `if`, but an env var set from one can, at step level.
+    permissions:
+      contents: read
+      id-token: write
+    # Skipped until the Klicksplit service URL (repository variable) is set.
     env:
-      KLICKSPLIT_CLIENT_ID: ${{ secrets.KLICKSPLIT_CLIENT_ID }}
+      KLICKSPLIT_URL: ${{ vars.KLICKSPLIT_URL }}
     steps:
       - name: Skip notice
-        if: ${{ env.KLICKSPLIT_CLIENT_ID == '' }}
-        run: echo "::notice::KLICKSPLIT_CLIENT_ID is not set, skipping the GitHub configuration."
+        if: ${{ env.KLICKSPLIT_URL == '' }}
+        run: echo "::notice::KLICKSPLIT_URL is not set, skipping the GitHub configuration."
 
       - name: Generate a token
-        if: ${{ env.KLICKSPLIT_CLIENT_ID != '' }}
+        if: ${{ env.KLICKSPLIT_URL != '' }}
         id: app-token
-        uses: actions/create-github-app-token@v3
+        uses: tomgrv/actions/klicksplit-token@v5
         with:
-          client-id: ${{ secrets.KLICKSPLIT_CLIENT_ID }}
-          private-key: ${{ secrets.KLICKSPLIT_APP_KEY }}
+          url: ${{ vars.KLICKSPLIT_URL }}
 
       - name: Configure repository settings
-        if: ${{ env.KLICKSPLIT_CLIENT_ID != '' }}
+        if: ${{ env.KLICKSPLIT_URL != '' }}
         uses: actions/github-script@v9
         with:
           github-token: ${{ steps.app-token.outputs.token }}
@@ -54,7 +56,7 @@ jobs:
             });
 
       - name: Turn off CodeQL default setup
-        if: ${{ env.KLICKSPLIT_CLIENT_ID != '' }}
+        if: ${{ env.KLICKSPLIT_URL != '' }}
         # Needs the app's code scanning (security_events) write permission; not worth failing the run over.
         continue-on-error: true
         uses: actions/github-script@v9
@@ -68,7 +70,7 @@ jobs:
             });
 
       - name: Restrict main to GitHub bot
-        if: ${{ env.KLICKSPLIT_CLIENT_ID != '' }}
+        if: ${{ env.KLICKSPLIT_URL != '' }}
         uses: actions/github-script@v9
         with:
           github-token: ${{ steps.app-token.outputs.token }}
@@ -90,7 +92,7 @@ jobs:
             });
 
       - name: Require the Tests green check on develop
-        if: ${{ env.KLICKSPLIT_CLIENT_ID != '' }}
+        if: ${{ env.KLICKSPLIT_URL != '' }}
         uses: actions/github-script@v9
         with:
           github-token: ${{ steps.app-token.outputs.token }}

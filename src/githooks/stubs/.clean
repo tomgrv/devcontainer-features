@@ -20,3 +20,5 @@ KEY package.json ["devDependencies","git-hook-prepush"]
 KEY .github/workflows/validate-pr-vulnerabilities.yml ["jobs","validate-pr-vulnerabilities","steps"]
 # Workflows renamed for readable checks: drop the old names so the merge writes the new ones.
 KEY .github/workflows/validate-pr-vulnerabilities.yml ["name"]
+# Token now comes from the Klicksplit service (tomgrv/actions/klicksplit-token) instead of the KLICKSPLIT_* secrets: drop the old job so the merge writes the new one.
+KEY .github/workflows/configure-github.yml ["jobs","configure-github"]
