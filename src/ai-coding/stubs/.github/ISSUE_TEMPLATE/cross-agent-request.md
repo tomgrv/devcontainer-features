@@ -1,7 +1,7 @@
 ---
 name: Cross-agent request
 about: Ask another agent (or the Chief of Staff) for work, a decision or an interface change
-labels: cross-agent
+labels: "40 cross-agent"
 ---
 
 <!-- @format -->
