@@ -1,5 +1,34 @@
 # Changelog
 
+## 11.18.0 (2026-12-13)
+
+*Commits from: v11.17.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v11.17.0' into develop ([9b03604](https://github.com/tomgrv/devcontainer-features/commit/9b03604d578abb44e082e27112fd9eac54e0f16a))
+- 🔧 update features (#283) ([dda6449](https://github.com/tomgrv/devcontainer-features/commit/dda644961428f658027ca35c389b2099aaac8738))
+### 📦 deps changes
+
+#### Other changes
+
+- bump the npm group across 1 directory with 11 updates (#289) ([010ee6e](https://github.com/tomgrv/devcontainer-features/commit/010ee6e728bd621ed9627d4dccec652dd382cef9))
+
+### 📦 devcontainer-features-ai-coding changes
+
+#### Features
+
+- ✨ Add Agent SOP skills and governance-review skill (#280) ([487980f](https://github.com/tomgrv/devcontainer-features/commit/487980ff8cbb66f3082c19aa97e8f4b670b743aa))
+- ✨ 🏷️ number agent labels, add parked, fix commitizen (#299) ([38681bf](https://github.com/tomgrv/devcontainer-features/commit/38681bf1f601b20712ba4c1901dab26ca702c51c))
+
+### 📦 devcontainer-features-gitutils changes
+
+#### Bug Fixes
+
+- 🐛 Let monorepo workflows run in repos without workspaces (#265) ([c2277a1](https://github.com/tomgrv/devcontainer-features/commit/c2277a1342f5757ca3bc8a41a795bb70f38e9c43))
+
 ## 11.17.0 (2026-12-12)
 
 *Commits from: v11.16.0..HEAD*
@@ -2961,5 +2990,6 @@ _Commits from: v5.25.0..HEAD_
 
 
 
+
 ---
-*Generated on 2026-12-12 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
+*Generated on 2026-12-13 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
