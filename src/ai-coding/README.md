@@ -55,6 +55,7 @@ npm install --save-dev @tomgrv/devcontainer-features-ai-coding
 - `.github/workflows/deepseek-review.yml` — runs [DeepSeek Code Review](https://github.com/hustcer/deepseek-review) on every PR open/reopen/sync, and on demand via an `@deepseek` mention in a PR comment, posting an automated review.
 - `.agents/skills/caveman*` — ultra-compressed communication mode skills (terse mode, commit messages, PR reviews, markdown compression, help reference). Symlinked from `.github/skills/`; installed live for Claude Code and GitHub Copilot.
 - `.agents/skills/pm/*` — product-management workflow skills: research synthesis, roadmap prioritization brief, PRD drafting, metrics digest, release notes generation. Symlinked from `.github/skills/`; installed live for Claude Code and GitHub Copilot.
+- `.agents/skills/github-actions-to-gitlab-ci/` — [GitLab's](https://gitlab.com/gitlab-org/ci-cd/github-actions-to-gitlab-ci) (MIT) GitHub Actions to GitLab CI/CD translator, vendored unchanged. Symlinked from `.github/skills/`.
 - `.agents/skills/feature-ai-coding/` — self-doc skill for this feature.
 - `.agents/skills/governance-review/` — read-only review of `.governance/agent-context.yaml` against the 30-day freshness policy (written in the [Agent SOP](https://github.com/strands-agents/agent-sop) style). Symlinked from `.github/skills/`.
 - [Agent SOP](https://github.com/strands-agents/agent-sop) skills `codebase-summary` and `code-task-generator`, installed live from its `skills-dist` branch. A `skills` list on a `config/skills.json` entry installs only those skills from the package instead of all of them; `code-assist` and `pdd` are left out because they keep their own `progress.md` and commit on their own, which clashes with the harness.
@@ -171,3 +172,9 @@ The reviewer is cheap and always on; the evaluator is costly and runs once per r
 `stubs/.agents/instructions/team.instructions.md` is the one-screen team contract: who does what, the model tier of each (`model:` in its agent file), what each reads, and the hand-off order engineer → reviewer → evaluator → releaser.
 
 Subagents are named by role, one lowercase noun each, so a person or another agent can address them without knowing the repo type: `chief-of-staff`, `engineer`, `reviewer`, `releaser` (chosen with the `persona` option), `evaluator` (all repos). Each persona with a master prompt shares its name: `.governance/prompts/engineer.md` and `chief-of-staff.md`, each with a `-reference.md` read on demand. `harness-evaluator` was renamed `evaluator`; `feature-configure` removes the old stub through `.clean`.
+
+## GitLab CI
+
+Each workflow above has a GitLab counterpart, deployed as a fragment merged into the repository's `.gitlab-ci.yml` (`stubs/_<workflow>...gitlab-ci.yml`). `tomgrv/actions` steps run through `zz-use -x tomgrv/actions/<name>`, with the action inputs set as environment variables.
+
+- `review-deepseek`: pending, manual merge request job (GitLab pipelines do not run on comments); `confirm-pr-comment` and the DeepSeek review still target GitHub.
