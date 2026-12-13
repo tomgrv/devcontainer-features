@@ -16,3 +16,4 @@ CHANGELOG.md export-ignore
 .gemini export-ignore
 *.[cC][mM][dD] text eol=crlf
 *.[bB][aA][tT] text eol=crlf
+.env.sops diff=sopsdiffer
