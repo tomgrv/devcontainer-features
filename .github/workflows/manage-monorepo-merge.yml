@@ -1,7 +1,6 @@
 # @format
 
 name: Merge Monorepo
-
 on:
   workflow_dispatch:
     inputs:
@@ -15,14 +14,11 @@ on:
         required: false
         default: .github,.devcontainer,.git
         type: string
-
 permissions:
   contents: read
-
 concurrency:
   group: ${{ github.workflow }}
   cancel-in-progress: false
-
 jobs:
   list-packages:
     name: List packages
@@ -33,22 +29,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-
       - name: Set up PHP
         uses: tomgrv/actions/setup-php@v5
         with:
-          options: '--no-dev'
-
+          options: --no-dev
       - name: Set up Node.js
         uses: tomgrv/actions/setup-node@v5
         with:
-          # list-packages reads package.json alone; `npm ci --workspaces` fails in a repo without workspaces.
           bare: 'true'
-
       - name: List packages
         id: list
         uses: tomgrv/actions/list-packages@v5
-
   degit-packages:
     name: Degit package
     runs-on: ubuntu-latest
@@ -64,11 +55,9 @@ jobs:
     steps:
       - name: Checkout monorepo
         uses: actions/checkout@v7
-
       - name: Skip notice
         if: ${{ env.KLICKSPLIT_CLIENT_ID == '' }}
         run: echo "::notice::KLICKSPLIT_CLIENT_ID is not set, skipping the degit."
-
       - name: Generate a token
         if: ${{ env.KLICKSPLIT_CLIENT_ID != '' }}
         id: app-token
@@ -78,14 +67,12 @@ jobs:
           private-key: ${{ secrets.KLICKSPLIT_APP_KEY }}
           owner: ${{ matrix.package.org }}
           repositories: ${{ matrix.package.name }}
-
       - name: Configure bot identity
         if: ${{ env.KLICKSPLIT_CLIENT_ID != '' }}
         uses: tomgrv/actions/config-bot@v5
         with:
           github-token: ${{ steps.app-token.outputs.token }}
           github-app-slug: ${{ steps.app-token.outputs.app-slug }}
-
       - name: Degit package content
         if: ${{ env.KLICKSPLIT_CLIENT_ID != '' }}
         id: degit
@@ -97,13 +84,11 @@ jobs:
           target-subdir: ${{ matrix.package.location }}
           source-branch: ${{ inputs.source-branch }}
           exclude-paths: ${{ inputs.exclude-paths }}
-
       - name: Create or update pull request
         if: ${{ steps.degit.outputs.has-changes == 'true' }}
         uses: tomgrv/actions/create-pr@v5
         with:
           github-token: ${{ steps.app-token.outputs.token }}
-          repository: ${{ matrix.package.org }}/${{ matrix.package.name }}
           head-branch: ${{ steps.degit.outputs.degit-branch }}
           workdir: ${{ steps.degit.outputs.degit-workdir }}
           commit-message: 'sync: degit from ${{ matrix.package.org }}/${{ matrix.package.name }}@${{ steps.degit.outputs.source-branch }}'
@@ -113,3 +98,4 @@ jobs:
 
             - Source branch: `${{ steps.degit.outputs.source-branch }}`
             - Source commit: `${{ steps.degit.outputs.source-sha }}`
+          repository: ${{ matrix.package.org }}/${{ matrix.package.name }}
