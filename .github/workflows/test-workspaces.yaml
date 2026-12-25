@@ -16,7 +16,7 @@ concurrency:
 jobs:
   list-packages:
     name: List workspaces
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 10
     outputs:
       packages: ${{ steps.list.outputs.packages }}
@@ -84,7 +84,7 @@ jobs:
     name: Tests green
     needs: [list-packages, test, repo-tests]
     if: always()
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 5
     steps:
       - name: Fail unless all tests are green
