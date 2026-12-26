@@ -17,6 +17,51 @@
             "package": "https://github.com/strands-agents/agent-sop/tree/skills-dist",
             "global": false,
             "skills": ["codebase-summary", "code-task-generator"]
+        },
+        {
+            "package": "anthropics/skills",
+            "global": false,
+            "skills": ["frontend-design"]
+        },
+        {
+            "package": "prathameshagrawal/design-anti-slop",
+            "global": false,
+            "skills": ["design-anti-slop"]
+        },
+        {
+            "package": "pbakaus/impeccable",
+            "global": false,
+            "skills": ["impeccable"]
+        },
+        {
+            "package": "nextlevelbuilder/ui-ux-pro-max-skill",
+            "global": false,
+            "skills": ["ui-ux-pro-max"]
+        },
+        {
+            "package": "Leonxlnx/taste-skill",
+            "global": false,
+            "skills": ["design-taste-frontend"]
+        },
+        {
+            "package": "LeoStehlik/no-slop-ui",
+            "global": false,
+            "skills": ["no-slop-ui"]
+        },
+        {
+            "package": "agshinrajabov/no-slop-design",
+            "global": false,
+            "skills": ["no-slop-design"]
+        },
+        {
+            "package": "Nutlope/hallmark",
+            "global": false,
+            "skills": ["hallmark"]
+        },
+        {
+            "package": "emilkowalski/skills",
+            "global": false,
+            "skills": ["emil-design-eng", "review-animations", "animation-performance"]
         }
     ]
 }
