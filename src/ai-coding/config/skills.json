@@ -24,11 +24,6 @@
             "skills": ["frontend-design"]
         },
         {
-            "package": "prathameshagrawal/design-anti-slop",
-            "global": false,
-            "skills": ["design-anti-slop"]
-        },
-        {
             "package": "pbakaus/impeccable",
             "global": false,
             "skills": ["impeccable"]
@@ -49,19 +44,9 @@
             "skills": ["no-slop-ui"]
         },
         {
-            "package": "agshinrajabov/no-slop-design",
-            "global": false,
-            "skills": ["no-slop-design"]
-        },
-        {
-            "package": "Nutlope/hallmark",
-            "global": false,
-            "skills": ["hallmark"]
-        },
-        {
             "package": "emilkowalski/skills",
             "global": false,
-            "skills": ["emil-design-eng", "review-animations", "animation-performance"]
+            "skills": ["emil-design-eng"]
         }
     ]
 }
