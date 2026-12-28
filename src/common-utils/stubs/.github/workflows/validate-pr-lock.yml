@@ -23,7 +23,7 @@ jobs:
     name: Validate lock coherence
     # Drafts skip this check; it runs when the pull request is marked ready for review.
     if: github.event.pull_request.draft == false
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7

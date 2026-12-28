@@ -1,5 +1,30 @@
 # Changelog
 
+## 11.19.0 (2026-12-28)
+
+*Commits from: v11.18.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v11.18.0' into develop ([796ba33](https://github.com/tomgrv/devcontainer-features/commit/796ba338b773ce347c53a8cf7ec9b28fcf1ca03b))
+- update features (#300) ([4199f4a](https://github.com/tomgrv/devcontainer-features/commit/4199f4a91c38f9ba221c74c6b14214f18d468cf9))
+- 🔧 point governance source to deskale hub (#302) ([26c43ce](https://github.com/tomgrv/devcontainer-features/commit/26c43ce6607c4557802d42db4a7d1147f20eb99d))
+- 🔧 update features ([70cfb90](https://github.com/tomgrv/devcontainer-features/commit/70cfb90babb90c4569ed0f26bb4b19290d389804))
+### 📦 deps changes
+
+#### Other changes
+
+- bump the npm group across 1 directory with 5 updates (#304) ([c660a16](https://github.com/tomgrv/devcontainer-features/commit/c660a16284664b61832614e50818d32251f5576d))
+
+### 📦 devcontainer-features-githooks changes
+
+#### Other changes
+
+- ♻️ fix lint staged ([648f687](https://github.com/tomgrv/devcontainer-features/commit/648f687007f1217af12524ccc4e506c04fd1b9ec))
+- 👷 run light workflows on ubuntu-slim (#305) ([8bf85e6](https://github.com/tomgrv/devcontainer-features/commit/8bf85e6b0483f49cafe3bb5255dbc894b2ce4831))
+
 ## 11.18.0 (2026-12-13)
 
 *Commits from: v11.17.0..HEAD*
@@ -2991,5 +3016,6 @@ _Commits from: v5.25.0..HEAD_
 
 
 
+
 ---
-*Generated on 2026-12-13 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
+*Generated on 2026-12-28 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
