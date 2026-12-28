@@ -31,7 +31,7 @@
     "ghcr.io/tomgrv/devcontainer-features/gitutils:11": {}
   },
   "name": "Git Hooks",
-  "version": "11.19.0",
+  "version": "11.20.0",
   "postCreateCommand": {
     "config": "feature-configure githooks"
   }

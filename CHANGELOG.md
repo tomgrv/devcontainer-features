@@ -1,5 +1,34 @@
 # Changelog
 
+## 11.20.0 (2026-12-28)
+
+*Commits from: v11.19.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v11.19.0' into develop ([f8f823c](https://github.com/tomgrv/devcontainer-features/commit/f8f823cbd9eefeea0fa41aea2317d65425ab1f05))
+- update features (#307) ([41fd82d](https://github.com/tomgrv/devcontainer-features/commit/41fd82d77b846ab621aa4afca8b3ce7a24bdf297))
+### 📦 devcontainer-features-ai-coding changes
+
+#### Features
+
+- ✨ releaser updates open PRs (#301) ([4600551](https://github.com/tomgrv/devcontainer-features/commit/4600551c9bb2a8a2fdebcaf91aef139822314365))
+- ✨ 🎨 Add UI design and Anthropic skills (#306) ([1e10373](https://github.com/tomgrv/devcontainer-features/commit/1e10373cb016e91c25ebcd05c514e361a4f2a2da))
+
+### 📦 devcontainer-features-common-utils changes
+
+#### Features
+
+- ✨ 🔒️ ignore common secret files in .gitignore (#308) ([cd48686](https://github.com/tomgrv/devcontainer-features/commit/cd486865f97e03d780a8587bcea9be6bdb41da78))
+
+### 📦 devcontainer-features-githooks changes
+
+#### Bug Fixes
+
+- 🐛 pin commitizen to ^4.3.0 (#309) ([3473daa](https://github.com/tomgrv/devcontainer-features/commit/3473daa018e6a95cd41c9a9390890e78343402f8))
+
 ## 11.19.0 (2026-12-28)
 
 *Commits from: v11.18.0..HEAD*
@@ -2984,6 +3013,7 @@ _Commits from: v5.25.0..HEAD_
 
 - ✨ add githook ([ab4c1fc](https://github.com/tomgrv/devcontainer-features/commit/ab4c1fc5eb4f712ed2009baf9a3cadb11097c7b5))
 - add features ([4b26d9d](https://github.com/tomgrv/devcontainer-features/commit/4b26d9d876caffb15078a6baaabf76d1a2707e6f))
+
 
 
 
