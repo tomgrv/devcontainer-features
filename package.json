@@ -1,7 +1,7 @@
 {
     "name": "@tomgrv/devcontainer-features",
     "description": "Configure dev environment with devcontainer, gitflow, gitversion, git aliases & hooks. Can be used a devcontainer features",
-    "version": "11.18.0",
+    "version": "11.19.0",
     "type": "module",
     "config": {
         "commitizen": {
@@ -129,10 +129,10 @@
         "semver"
     ],
     "lint-staged": {
-        "!(*schema|package-lock).json": [
+        "!(*schema|*lock).json": [
             "json-normalize -c -w -a -i -t 4 -f local -l true"
         ],
-        "!(templates/**/*|.agents/**|**/package-lock|package-lock).{js,jsx,ts,tsx,md,html,css,vue,yaml,yml,json}": [
+        "!(templates/**/*|.agents/**|**/*lock|*lock).{js,jsx,ts,tsx,md,html,css,vue,yaml,yml,json}": [
             "npx --yes prettier --write"
         ],
         "*.php": [
