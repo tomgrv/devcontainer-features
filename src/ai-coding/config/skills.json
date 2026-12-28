@@ -17,6 +17,41 @@
             "package": "https://github.com/strands-agents/agent-sop/tree/skills-dist",
             "global": false,
             "skills": ["codebase-summary", "code-task-generator"]
+        },
+        {
+            "package": "anthropics/skills",
+            "global": false,
+            "skills": ["frontend-design"]
+        },
+        {
+            "package": "pbakaus/impeccable",
+            "global": false,
+            "skills": ["impeccable"]
+        },
+        {
+            "package": "nextlevelbuilder/ui-ux-pro-max-skill",
+            "global": false,
+            "skills": ["ui-ux-pro-max"]
+        },
+        {
+            "package": "Leonxlnx/taste-skill",
+            "global": false,
+            "skills": ["design-taste-frontend"]
+        },
+        {
+            "package": "LeoStehlik/no-slop-ui",
+            "global": false,
+            "skills": ["no-slop-ui"]
+        },
+        {
+            "package": "emilkowalski/skills",
+            "global": false,
+            "skills": ["emil-design-eng"]
+        },
+        {
+            "package": "anthropics/knowledge-work-plugins",
+            "global": false,
+            "skills": ["architecture", "system-design", "debug", "testing-strategy", "tech-debt", "accessibility-review", "design-system", "design-handoff", "ux-copy"]
         }
     ]
 }
