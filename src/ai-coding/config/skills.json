@@ -47,6 +47,11 @@
             "package": "emilkowalski/skills",
             "global": false,
             "skills": ["emil-design-eng"]
+        },
+        {
+            "package": "anthropics/knowledge-work-plugins",
+            "global": false,
+            "skills": ["architecture", "system-design", "debug", "testing-strategy", "tech-debt", "accessibility-review", "design-system", "design-handoff", "ux-copy"]
         }
     ]
 }
