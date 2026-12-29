@@ -3,20 +3,7 @@
 name: 'Split Monorepo'
 
 on:
-  push:
-    branches:
-      - main
-    tags:
-      - '*'
-  # release-promote pushes with GITHUB_TOKEN, and a push made with that token does not
-  # trigger the push workflows. Run once a release has completed instead.
-  workflow_run:
-    workflows:
-      - 'Release Prod'
-    types:
-      - completed
   workflow_dispatch:
-
 permissions:
   contents: read
 
