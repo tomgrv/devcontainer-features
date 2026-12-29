@@ -32,6 +32,11 @@ updates:
       npm:
         patterns:
           - '*'
+    # commitizen 6 conflicts with @commitlint/cz-commitlint (peer ^4.0.3): drop
+    # this when cz-commitlint accepts it.
+    ignore:
+      - dependency-name: commitizen
+        update-types: ['version-update:semver-major']
     commit-message:
       prefix: chore
       include: scope

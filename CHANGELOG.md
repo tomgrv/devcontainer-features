@@ -1,5 +1,21 @@
 # Changelog
 
+## 11.21.0 (2026-12-29)
+
+*Commits from: v11.20.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v11.20.0' into develop ([d836644](https://github.com/tomgrv/devcontainer-features/commit/d836644f15de08bb0b901ec2d78c3ddc30ec4e1a))
+### 📦 devcontainer-features-githooks changes
+
+#### Other changes
+
+- 👷 🔧 make Klicksplit workflows manual-only (#311) ([00c3563](https://github.com/tomgrv/devcontainer-features/commit/00c35638d54a74fb81e9171dc51e43e6a0be6f1e))
+- 🔧 ignore commitizen major bumps in Dependabot (#310) ([0b9d5e2](https://github.com/tomgrv/devcontainer-features/commit/0b9d5e247455cedaebf06f8a706a7965c3d2a1a1))
+
 ## 11.20.0 (2026-12-28)
 
 *Commits from: v11.19.0..HEAD*
@@ -3047,5 +3063,6 @@ _Commits from: v5.25.0..HEAD_
 
 
 
+
 ---
-*Generated on 2026-12-28 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
+*Generated on 2026-12-29 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*

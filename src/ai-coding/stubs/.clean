@@ -5,3 +5,4 @@ KEY .github/workflows/review-deepseek.yml ["jobs","deepseek-review","if"]
 DEL .claude/agents/harness-evaluator.md
 DEL .governance/prompts/functional-agent.md
 DEL .governance/prompts/functional-agent-reference.md
+KEY .github/workflows/configure-agents.yml ["on","schedule"]
