@@ -180,7 +180,7 @@ jobs:
             [ $((n % 2)) = 0 ] && table="${table}</tr>"
           done
           [ $((n % 2)) = 1 ] && table="${table}</tr>"
-          if [ "$n" -gt 0 ]; then table="<table>${table}</table>"; else table='_No screenshots were captured._'; fi
+          if [ "$n" -gt 0 ]; then table="<details><summary>${n} screenshot(s)</summary><table>${table}</table></details>"; else table='_No screenshots were captured._'; fi
 
           {
             echo 'body<<EOF_BODY'
