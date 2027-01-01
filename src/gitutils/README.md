@@ -90,7 +90,10 @@ git config merge.yaml.driver 'yaml-merge %A %B'
 With these registered, `git merge`/`git rebase`/`git cherry-pick` resolve
 conflicts on JSON/YAML files by recursively merging objects and
 deduping/unioning arrays (via [`json-merge`/`yaml-merge`](https://github.com/tomgrv/scripts))
-instead of falling back to a line-based 3-way merge.
+instead of falling back to a line-based 3-way merge. On conflicting values
+"theirs" wins. The common ancestor is not read, so a value changed only on your
+side is replaced too. Feature installs do the opposite (`-k`, the file in your
+repository wins).
 
 ## Diff Drivers
 
