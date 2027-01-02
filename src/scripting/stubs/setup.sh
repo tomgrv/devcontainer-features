@@ -5,7 +5,7 @@
 
 set -eu
 
-ZZ_SCRIPTS_REF="${ZZ_SCRIPTS_REF:-v6}"
+ZZ_SCRIPTS_REF="${ZZ_SCRIPTS_REF:-v7}"
 ZZ_SCRIPTS_SETUP_URL="${ZZ_SCRIPTS_SETUP_URL:-https://raw.githubusercontent.com/tomgrv/scripts/${ZZ_SCRIPTS_REF}/setup.sh}"
 
 # Downloaded to a temp file rather than piped straight into sh: a

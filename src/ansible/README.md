@@ -8,7 +8,7 @@ Adds the `community.sops` collection on top of the published [`devcontainers-ext
 
 ```json
 "features": {
-    "ghcr.io/tomgrv/devcontainer-features/ansible:11": {}
+    "ghcr.io/tomgrv/devcontainer-features/ansible:12": {}
 }
 ```
 

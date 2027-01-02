@@ -8,7 +8,7 @@ This feature provides common utilities for the devcontainer features.
 
 ```json
 "features": {
-    "ghcr.io/tomgrv/devcontainer-features/common-utils:11": {
+    "ghcr.io/tomgrv/devcontainer-features/common-utils:12": {
         "utils": "jq dos2unix"
     }
 }
@@ -131,7 +131,7 @@ Consumer repos get these deployed workflows under `.github/workflows/`:
       a newer run on the same ref cancels the one still in progress.
 - `update-features.yml` — deployed with the repository's root `stubs/` by
   `npx tomgrv/devcontainer-features -- init`, not by this feature. Nightly (and
-  on demand) it runs `npm exec -- tomgrv/devcontainer-features update -a` and
+  on demand) it runs `npm exec -- tomgrv/devcontainer-features#main update -a`, so it follows releases, and
   opens a pull request when the installed features changed. Runs are queued,
   never overlapped. Opening the pull request needs either the repository
   setting "Allow GitHub Actions to create and approve pull requests" or an

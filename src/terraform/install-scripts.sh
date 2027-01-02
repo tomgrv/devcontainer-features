@@ -7,6 +7,6 @@
 
 ### tf first shipped in tomgrv/scripts v6.1.0; every installer pins the same major.
 ### Override with ZZ_ORIGIN_REF.
-export ZZ_ORIGIN_REF="${ZZ_ORIGIN_REF:-v6}"
+export ZZ_ORIGIN_REF="${ZZ_ORIGIN_REF:-v7}"
 
 zz-use tf

@@ -63,6 +63,6 @@ in_ctr() {
 @test "install-ansible.sh: depends on the published ansible feature and on sops, installing neither" {
     run jq -r '.dependsOn | keys[]' "$BATS_TEST_DIRNAME/../devcontainer-feature.json"
     [[ "$output" == *"devcontainers-extra/features/ansible:2"* ]]
-    [[ "$output" == *"tomgrv/devcontainer-features/sops:11"* ]]
+    [[ "$output" == *"tomgrv/devcontainer-features/sops:12"* ]]
     ! grep -qE 'apt-get|pipx|releases/download' "$BATS_TEST_DIRNAME/../install-ansible.sh"
 }

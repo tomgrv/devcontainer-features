@@ -2,10 +2,10 @@
   "description": "Ensures a standard root setup.sh is present, installing zz-use + the common zz-* bundle and execing the repo's package.json \"main\" (or a root main.sh)",
   "id": "scripting",
   "dependsOn": {
-    "ghcr.io/tomgrv/devcontainer-features/common-utils:11": {}
+    "ghcr.io/tomgrv/devcontainer-features/common-utils:12": {}
   },
   "name": "Scripting bootstrap (setup.sh)",
-  "version": "11.14.0",
+  "version": "12.0.0",
   "postStartCommand": {
     "config": "feature-configure scripting"
   }

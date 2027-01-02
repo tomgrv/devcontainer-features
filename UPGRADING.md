@@ -18,7 +18,7 @@ generic core is kept in each repo's `UPGRADING.md`; only section 0 differs.
   `src/common-utils/install.sh`, `.husky/install.sh` and its stub, the
   `install-*.sh` scripts, and the generated `.husky/<hook>` shims) defaults
   `ZZ_ORIGIN_REF` to the `tomgrv/scripts` major this release was built against
-  (today `v6`) and downloads `setup.sh` from that same ref, never `main`.
+  (today `v7`) and downloads `setup.sh` from that same ref, never `main`.
   Unpinned, a rename on `main` breaks installs of every past release (v8 failed
   with `zz_use: not found`, v9 with `resolve-context` not found). Bump the pin
   in all of these together with `scripts-ref`, in the release that adopts the
@@ -239,3 +239,16 @@ Lessons it added to the catalogue:
   discards the merge base of every consumer.
 - **A front door should have no dependencies** (`zz` does not even call
   `zz-log`): it is what you run when nothing else is installed yet.
+
+### Major 12 (scripts v7)
+
+- Feature ids move from `:11` to `:12`. `npx tomgrv/devcontainer-features -- update -a`
+  rewrites them in `devcontainer.json`, keeping their options.
+- Git merges of JSON and YAML are three-way; "theirs" wins where both sides
+  changed a value.
+- **Feature workflows are replaced whole.** Edits made to a deployed
+  `.github/workflows/` file (schedule, runner, timeout, input) are overwritten
+  by the update. Review the update pull request before merging it.
+- In other JSON and YAML files the repository's value still wins, except where a
+  stub says `"!!=x!!"`, which writes `x`.
+- Order: release `tomgrv/scripts` v7, then this repository.

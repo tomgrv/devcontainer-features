@@ -8,7 +8,7 @@ Depends on the published [`devcontainers-extra`](https://github.com/devcontainer
 
 ```json
 "features": {
-    "ghcr.io/tomgrv/devcontainer-features/sops:11": {}
+    "ghcr.io/tomgrv/devcontainer-features/sops:12": {}
 }
 ```
 

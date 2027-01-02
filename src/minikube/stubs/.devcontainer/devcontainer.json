@@ -1,5 +1,5 @@
 {
     "features": {
-        "ghcr.io/tomgrv/devcontainer-features/minikube:11": {}
+        "ghcr.io/tomgrv/devcontainer-features/minikube:12": {}
     }
 }

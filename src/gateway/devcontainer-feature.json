@@ -18,7 +18,7 @@
   "description": "Handling SSL Inspection Gateway while building & using devcontainers",
   "id": "gateway",
   "dependsOn": {
-    "ghcr.io/tomgrv/devcontainer-features/common-utils:11": {
+    "ghcr.io/tomgrv/devcontainer-features/common-utils:12": {
       "utils": "bash ca-certificates curl"
     }
   },
@@ -35,7 +35,7 @@
       "type": "string"
     }
   },
-  "version": "11.10.0",
+  "version": "12.0.0",
   "postCreateCommand": {
     "config": "feature-configure gateway"
   }

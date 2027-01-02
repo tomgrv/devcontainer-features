@@ -5,7 +5,7 @@
     "ghcr.io/devcontainers/features/docker-in-docker:3": {
       "moby": false
     },
-    "ghcr.io/tomgrv/devcontainer-features/common-utils:11": {}
+    "ghcr.io/tomgrv/devcontainer-features/common-utils:12": {}
   },
   "name": "Nektos Act",
   "options": {
@@ -15,7 +15,7 @@
       "type": "string"
     }
   },
-  "version": "11.10.0",
+  "version": "12.0.0",
   "postCreateCommand": {
     "config": "feature-configure act"
   }
