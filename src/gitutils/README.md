@@ -83,17 +83,16 @@ but a driver name is only meaningful once registered in Git config. The
 `configure-mergedrivers.sh` lifecycle script registers both, at repo scope:
 
 ```
-git config merge.json.driver 'json-merge %A %B'
-git config merge.yaml.driver 'yaml-merge %A %B'
+git config merge.json.driver 'json-merge -b %O %A %B'
+git config merge.yaml.driver 'yaml-merge -b %O %A %B'
 ```
 
 With these registered, `git merge`/`git rebase`/`git cherry-pick` resolve
 conflicts on JSON/YAML files by recursively merging objects and
 deduping/unioning arrays (via [`json-merge`/`yaml-merge`](https://github.com/tomgrv/scripts))
-instead of falling back to a line-based 3-way merge. On conflicting values
-"theirs" wins. The common ancestor is not read, so a value changed only on your
-side is replaced too. Feature installs do the opposite (`-k`, the file in your
-repository wins).
+instead of falling back to a line-based 3-way merge. The merge is three-way: a
+value changed on one side only is kept, and "theirs" wins where both sides
+changed it. Feature installs differ (`-k`, the file in your repository wins).
 
 ## Diff Drivers
 
