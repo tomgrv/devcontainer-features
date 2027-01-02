@@ -39,8 +39,8 @@
     "ghcr.io/devcontainers/features/php:1": {
       "version": "8.4"
     },
-    "ghcr.io/tomgrv/devcontainer-features/common-utils:11": {},
-    "ghcr.io/tomgrv/devcontainer-features/sops:11": {}
+    "ghcr.io/tomgrv/devcontainer-features/common-utils:12": {},
+    "ghcr.io/tomgrv/devcontainer-features/sops:12": {}
   },
   "name": "Laravel settings",
   "version": "11.15.0",

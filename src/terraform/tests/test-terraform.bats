@@ -8,7 +8,7 @@ WF="$DIR/stubs/.github/workflows/release-terraform.yml"
 @test "depends on sops" {
     run jq -r '.dependsOn | keys[]' "$DIR/devcontainer-feature.json"
     [ "$status" -eq 0 ]
-    [[ "$output" == *"tomgrv/devcontainer-features/sops:11"* ]]
+    [[ "$output" == *"tomgrv/devcontainer-features/sops:12"* ]]
 }
 
 @test "relies on the published terraform and sops features, installing neither" {

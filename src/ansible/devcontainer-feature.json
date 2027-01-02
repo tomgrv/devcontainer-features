@@ -10,8 +10,8 @@
   "id": "ansible",
   "dependsOn": {
     "ghcr.io/devcontainers-extra/features/ansible:2": {},
-    "ghcr.io/tomgrv/devcontainer-features/common-utils:11": {},
-    "ghcr.io/tomgrv/devcontainer-features/sops:11": {}
+    "ghcr.io/tomgrv/devcontainer-features/common-utils:12": {},
+    "ghcr.io/tomgrv/devcontainer-features/sops:12": {}
   },
   "name": "Ansible feature",
   "options": {},

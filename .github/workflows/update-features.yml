@@ -33,7 +33,7 @@ jobs:
         uses: tomgrv/actions/config-bot@v5
 
       - name: Update features
-        run: npm exec --yes -- tomgrv/devcontainer-features update -a
+        run: npm exec --yes -- tomgrv/devcontainer-features#main update -a
 
       - name: Sync lockfile
         run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
@@ -76,7 +76,7 @@ jobs:
             Automated nightly feature updates.
 
             Command run:
-            - npm exec --yes -- tomgrv/devcontainer-features update -a
+            - npm exec --yes -- tomgrv/devcontainer-features#main update -a
 
       - name: Explain pull request failure
         if: ${{ failure() && steps.create-pr.outcome == 'failure' }}
