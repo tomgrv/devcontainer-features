@@ -16,3 +16,4 @@ KEY package.json ["devDependencies","git-hook-postmerge"]
 KEY package.json ["devDependencies","git-hook-precommit"]
 KEY package.json ["devDependencies","git-hook-preparecommitmsg"]
 KEY package.json ["devDependencies","git-hook-prepush"]
+DEL .github/workflows/configure-github.yml

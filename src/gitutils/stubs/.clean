@@ -2,3 +2,5 @@ DEL .github/workflows/merge-monorepo.yml
 DEL .github/workflows/split-monorepo.yml
 DEL .github/workflows/rebase-pr.yml
 DEL .github/workflows/release-main.yml
+DEL .github/workflows/manage-monorepo-merge.yml
+DEL .github/workflows/manage-monorepo-split.yml

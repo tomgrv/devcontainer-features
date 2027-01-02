@@ -3,3 +3,4 @@ DEL .github/workflows/claude.yml
 DEL .claude/agents/harness-evaluator.md
 DEL .governance/prompts/functional-agent.md
 DEL .governance/prompts/functional-agent-reference.md
+DEL .github/workflows/configure-agents.yml
