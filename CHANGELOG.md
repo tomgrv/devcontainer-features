@@ -1,5 +1,36 @@
 # Changelog
 
+## 12.0.0 (2027-01-02)
+
+*Commits from: v11.21.0..HEAD*
+
+### 💥 BREAKING CHANGES
+
+- 💥 ✨ version 12: scripts v7 and three-way git merges (#316) ([fd7c887](https://github.com/tomgrv/devcontainer-features/commit/fd7c88708e56aa8529a9238aebf14c07becb7e82))
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v11.21.0' into develop ([b6fb7f3](https://github.com/tomgrv/devcontainer-features/commit/b6fb7f37318f60df24a235e785fdda641a5ba47c))
+### 📦 deps changes
+
+#### Other changes
+
+- bump prettier-plugin-sh from 0.20.2 to 0.21.0 in the npm group (#315) ([a94f01d](https://github.com/tomgrv/devcontainer-features/commit/a94f01dc688c49ae055b1f680f60f06dcc1a7fe0))
+- bump the github-actions group with 3 updates (#314) ([8c2c684](https://github.com/tomgrv/devcontainer-features/commit/8c2c6847b7cfbcda30fb608611a609c7bd1d2fc4))
+
+### 📦 devcontainer-features-githooks changes
+
+#### Other changes
+
+- 👷 🔥 remove Klicksplit token workflows (#313) ([f6db0ab](https://github.com/tomgrv/devcontainer-features/commit/f6db0abd440207c4c2fc72feed16dc2dad4902fe))
+
+### 📦 devcontainer-features-larasets changes
+
+#### Features
+
+- ✨ 📸 Collapse browser test screenshots (#312) ([aa2c3b1](https://github.com/tomgrv/devcontainer-features/commit/aa2c3b1677cb4bd6c3c5ee08c6e19ffe83f5690e))
+
 ## 11.21.0 (2026-12-29)
 
 *Commits from: v11.20.0..HEAD*
@@ -3064,5 +3095,6 @@ _Commits from: v5.25.0..HEAD_
 
 
 
+
 ---
-*Generated on 2026-12-29 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
+*Generated on 2027-01-02 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
