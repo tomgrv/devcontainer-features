@@ -29,7 +29,7 @@ This repo dogfoods the `ai-coding` harness (`.agents/skills/harness`). State liv
 
 ## Workflow Naming
 
-Every workflow and every job has a `name:`. Workflow: Title Case, two to four words, verb or scope first (`Validate PR Lock`, `Test Workspaces`). Job: sentence case, says what it does (`Scan for secrets`). `Release Prod` (matched by `workflow_run`) and `Tests green` (the required check) are referenced by name: change them together with their references. A renamed workflow `name` needs a `KEY <file> ["name"]` line in the feature's `.clean`, since yaml-merge keeps the consumer's existing value.
+Every workflow and every job has a `name:`. Workflow: Title Case, two to four words, verb or scope first (`Validate PR Lock`, `Test Workspaces`). Job: sentence case, says what it does (`Scan for secrets`). `Release Prod` (matched by `workflow_run`) and `Tests green` (the required check) are referenced by name: change them together with their references. Workflows under `stubs/` are replaced whole on deploy, so a rename or fix needs no `.clean` line.
 
 ## Feature Pattern
 
@@ -46,6 +46,9 @@ src/<feature>/
   stubs/                       # files deployed as-is to consumer repos; merged into an
                                 # existing file at the same path (JSON via json-merge,
                                 # otherwise git merge-file) when one already exists.
+                                # The existing value wins unless the stub says "!!=x!!"
+                                # (quoted, one line). .github/workflows/ files are
+                                # replaced whole instead.
                                 # A basename starting with "_" marks a qualifier segment
                                 # (up to the first ".") to strip, so several fragments
                                 # (_foo.package.json, _bar.package.json) can all resolve
@@ -62,7 +65,7 @@ src/<feature>/
                                 # (which keep the consumer's existing value) write the
                                 # stub's current one, e.g.
                                 # KEY package.json ["lint-staged","old"] or
-                                # KEY .github/workflows/x.yml ["jobs","a","if"]; a path step
+                                # KEY .vscode/tasks.json ["version"]; a path step
                                 # may be {"name":"..."} to select a list item.
                                 # Never deployed as a stub itself.
   seeds/                       # optional: starter files the repo owns afterwards, deployed

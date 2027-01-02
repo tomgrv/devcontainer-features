@@ -246,4 +246,9 @@ Lessons it added to the catalogue:
   rewrites them in `devcontainer.json`, keeping their options.
 - Git merges of JSON and YAML are three-way; "theirs" wins where both sides
   changed a value.
+- **Feature workflows are replaced whole.** Edits made to a deployed
+  `.github/workflows/` file (schedule, runner, timeout, input) are overwritten
+  by the update. Review the update pull request before merging it.
+- In other JSON and YAML files the repository's value still wins, except where a
+  stub says `"!!=x!!"`, which writes `x`.
 - Order: release `tomgrv/scripts` v7, then this repository.
