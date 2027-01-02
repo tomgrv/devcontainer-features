@@ -13,8 +13,8 @@
   "id": "terraform",
   "dependsOn": {
     "ghcr.io/devcontainers/features/terraform:1": {},
-    "ghcr.io/tomgrv/devcontainer-features/common-utils:11": {},
-    "ghcr.io/tomgrv/devcontainer-features/sops:11": {}
+    "ghcr.io/tomgrv/devcontainer-features/common-utils:12": {},
+    "ghcr.io/tomgrv/devcontainer-features/sops:12": {}
   },
   "name": "Terraform",
   "options": {},

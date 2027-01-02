@@ -99,6 +99,17 @@ count_stubs() {
     find "$_dir" \( -type f -o -type l \) 2>/dev/null | wc -l | tr -d ' '
 }
 
+# Rewrite the previous major in the consumer's feature ids, before the stubs are
+# merged: the merge would otherwise add the new ids next to the old ones. Done
+# with sed so options, comments (JSONC) and formatting survive.
+# shortcut: only the previous major (11), update both numbers at the next one.
+upgrade_features() {
+    for _file in .devcontainer.json .devcontainer/devcontainer.json .devcontainer/*/devcontainer.json; do
+        [ -f "$_file" ] || continue
+        sed -i 's#\(ghcr\.io/tomgrv/devcontainer-features/[a-z-]*\):11"#\1:12"#g' "$_file"
+    done
+}
+
 # Deploy the root devcontainer.json stub (image, name, hooks, default
 # features) on its own, without the other root stubs "init" lays down.
 # Once per run: dependencies re-enter "add" through install-feat.sh, and
@@ -106,6 +117,7 @@ count_stubs() {
 deploy_devcontainer() {
     [ -z "${DEVCONTAINER_STUB_DEPLOYED:-}" ] || return 0
     export DEVCONTAINER_STUB_DEPLOYED=1
+    upgrade_features
     _stub="$source/stubs/.devcontainer/devcontainer.json"
     [ -f "$_stub" ] || return 0
     _tmp=$(mktemp -d)
@@ -146,6 +158,7 @@ cmd_help() {
 
 cmd_init() {
     zz-log i "Deploying $(count_stubs "$source/stubs") root stub(s)..."
+    upgrade_features
     feature-configure -s "$source" .
     zz-log s "Root stubs deployed"
 }

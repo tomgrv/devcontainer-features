@@ -239,3 +239,11 @@ Lessons it added to the catalogue:
   discards the merge base of every consumer.
 - **A front door should have no dependencies** (`zz` does not even call
   `zz-log`): it is what you run when nothing else is installed yet.
+
+### Major 12 (scripts v7)
+
+- Feature ids move from `:11` to `:12`. `npx tomgrv/devcontainer-features -- update -a`
+  rewrites them in `devcontainer.json`, keeping their options.
+- Git merges of JSON and YAML are three-way; "theirs" wins where both sides
+  changed a value.
+- Order: release `tomgrv/scripts` v7, then this repository.

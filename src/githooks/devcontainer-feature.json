@@ -28,7 +28,7 @@
     "ghcr.io/devcontainers/features/node:1": {
       "version": "lts"
     },
-    "ghcr.io/tomgrv/devcontainer-features/gitutils:11": {}
+    "ghcr.io/tomgrv/devcontainer-features/gitutils:12": {}
   },
   "name": "Git Hooks",
   "version": "11.21.0",

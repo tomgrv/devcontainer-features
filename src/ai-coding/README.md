@@ -10,7 +10,7 @@ Other features can opt into skills too: `dependsOn` this feature, ship a `stubs/
 
 ```json
 "features": {
-    "ghcr.io/tomgrv/devcontainer-features/ai-coding:11": {}
+    "ghcr.io/tomgrv/devcontainer-features/ai-coding:12": {}
 }
 ```
 
@@ -21,7 +21,7 @@ Other features can opt into skills too: `dependsOn` this feature, ship a `stubs/
 | `persona` | `engineer`, `chief-of-staff`, `reviewer`, `releaser` (comma separated) | `engineer` |
 
 ```json
-"ghcr.io/tomgrv/devcontainer-features/ai-coding:11": { "persona": "chief-of-staff" }
+"ghcr.io/tomgrv/devcontainer-features/ai-coding:12": { "persona": "chief-of-staff" }
 ```
 
 The option value is the persona name; each name selects the `seeds-<persona>/` and `stubs-<persona>/` folders. A repo can combine personas, for example `engineer,reviewer` or `chief-of-staff,engineer`: every persona seeds files under its own name, so combining never collides.

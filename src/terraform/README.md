@@ -8,7 +8,7 @@ Installs Terraform (via the official `devcontainers/features/terraform` feature)
 
 ```json
 "features": {
-    "ghcr.io/tomgrv/devcontainer-features/terraform:11": {}
+    "ghcr.io/tomgrv/devcontainer-features/terraform:12": {}
 }
 ```
 

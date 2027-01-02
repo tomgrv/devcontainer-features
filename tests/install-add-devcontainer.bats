@@ -15,7 +15,7 @@ setup() {
 
     cp "$REPO_DIR/install.sh" "$SRC/install.sh"
     mkdir -p "$SRC/stubs/.devcontainer" "$SRC/stubs/.vscode"
-    printf '{"image":"img","name":"stub","features":{"ghcr.io/tomgrv/devcontainer-features/githooks:11":{}}}\n' \
+    printf '{"image":"img","name":"stub","features":{"ghcr.io/tomgrv/devcontainer-features/githooks:12":{}}}\n' \
         >"$SRC/stubs/.devcontainer/devcontainer.json"
     printf '{}\n' >"$SRC/stubs/.vscode/settings.json"
     printf '#!/bin/sh\necho "$2" >>"$INSTALLED"\n' >"$SRC/install-feat.sh"
@@ -52,7 +52,7 @@ teardown() {
 
     [ "$(jq -r .name .devcontainer/devcontainer.json)" = mine ]
     [ "$(jq -r .image .devcontainer/devcontainer.json)" = img ]
-    jq -e '.features | has("ghcr.io/devcontainers/features/node:1") and has("ghcr.io/tomgrv/devcontainer-features/githooks:11")' .devcontainer/devcontainer.json
+    jq -e '.features | has("ghcr.io/devcontainers/features/node:1") and has("ghcr.io/tomgrv/devcontainer-features/githooks:12")' .devcontainer/devcontainer.json
 }
 
 @test "add: deploys the stub once however many features are added" {
@@ -63,4 +63,24 @@ teardown() {
     # One log line per deployment, whatever its wording in the zz-* version
     # install.sh pins (one verb per release): count the lines naming the file.
     [ "$(printf '%s\n' "$output" | grep -c 'devcontainer\.json')" -eq 1 ]
+}
+
+@test "add: moves the previous major to the current one, keeping options and comments" {
+    mkdir .devcontainer
+    cat >.devcontainer/devcontainer.json <<'JSON'
+{
+    // mine
+    "features": {
+        "ghcr.io/tomgrv/devcontainer-features/ai-coding:11": { "persona": "x" },
+        "ghcr.io/devcontainers/features/node:1": {}
+    }
+}
+JSON
+    # the merge itself rejects comments: only the rewrite is under test here
+    run env PATH="$TEST_BIN:$PATH" sh "$SRC/install.sh" add myfeature
+
+    grep -q '"ghcr.io/tomgrv/devcontainer-features/ai-coding:12": { "persona": "x" }' .devcontainer/devcontainer.json
+    ! grep -q ':11"' .devcontainer/devcontainer.json
+    grep -q '// mine' .devcontainer/devcontainer.json
+    grep -q 'features/node:1"' .devcontainer/devcontainer.json
 }

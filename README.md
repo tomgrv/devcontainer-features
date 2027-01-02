@@ -12,13 +12,13 @@ Add features to `.devcontainer/devcontainer.json`:
 
 ```json
 "features": {
-    "ghcr.io/tomgrv/devcontainer-features/gitutils:11": {},
-    "ghcr.io/tomgrv/devcontainer-features/githooks:11": {}
+    "ghcr.io/tomgrv/devcontainer-features/gitutils:12": {},
+    "ghcr.io/tomgrv/devcontainer-features/githooks:12": {}
 }
 ```
 
 Rebuild the container and they are ready. The id is always
-`ghcr.io/tomgrv/devcontainer-features/<feature>:11`.
+`ghcr.io/tomgrv/devcontainer-features/<feature>:12`.
 
 ## Features
 
