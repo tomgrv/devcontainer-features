@@ -8,7 +8,7 @@ This feature provides a set of utilities for working with Git repositories.
 
 ```json
 "features": {
-    "ghcr.io/tomgrv/devcontainer-features/gitutils:11": {}
+    "ghcr.io/tomgrv/devcontainer-features/gitutils:12": {}
 }
 ```
 
@@ -83,14 +83,17 @@ but a driver name is only meaningful once registered in Git config. The
 `configure-mergedrivers.sh` lifecycle script registers both, at repo scope:
 
 ```
-git config merge.json.driver 'json-merge %A %B'
-git config merge.yaml.driver 'yaml-merge %A %B'
+git config merge.json.driver 'json-merge -b %O %A %B || git merge-file %A %O %B'
+git config merge.yaml.driver 'yaml-merge -b %O %A %B || git merge-file %A %O %B'
 ```
 
 With these registered, `git merge`/`git rebase`/`git cherry-pick` resolve
 conflicts on JSON/YAML files by recursively merging objects and
 deduping/unioning arrays (via [`json-merge`/`yaml-merge`](https://github.com/tomgrv/scripts))
-instead of falling back to a line-based 3-way merge.
+instead of falling back to a line-based 3-way merge. The merge is three-way: a
+value changed on one side only is kept, and "theirs" wins where both sides
+changed it. When a tool cannot parse a file (JSON with comments, for one), git's
+text merge runs instead. Feature installs differ (`-k`, your file wins).
 
 ## Diff Drivers
 

@@ -34,5 +34,5 @@ jobs:
       - name: Release promote
         uses: tomgrv/actions/release-promote@v5
         with:
-          scripts-ref: v6
+          scripts-ref: v7
           dry-run: ${{ inputs.dry_run == true }}

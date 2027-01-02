@@ -6,7 +6,7 @@ Status: **Unverified**.
 
 | Dependency                              | Direction  | Interface                                                            | Evidence                    |
 | --------------------------------------- | ---------- | -------------------------------------------------------------------- | --------------------------- |
-| `tomgrv/scripts`                        | upstream   | `zz-*` suite, `feature-install`, `feature-configure`, pinned to v6   | `UPGRADING.md`, PR 276      |
+| `tomgrv/scripts`                        | upstream   | `zz-*` suite, `feature-install`, `feature-configure`, pinned to v7   | `UPGRADING.md`, PR 276      |
 | `tomgrv/actions`                        | upstream   | reusable workflows and PR checks (`check-pr-format`)                 | `CLAUDE.md`                 |
 | `tomgrv/devcontainer-template`          | downstream | consumes features via `devcontainer.json`; receives synced workflows | template README, PR 7 there |
 | `tomgrv/devcontainer-terraform`         | downstream | generated from the template; receives synced workflows               | terraform PR 4              |
